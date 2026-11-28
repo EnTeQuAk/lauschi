@@ -165,7 +165,8 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
 
+    # Upload only: internal testers get the build in TestFlight, and you
+    # submit it for review by hand in App Store Connect.
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_app_store: true

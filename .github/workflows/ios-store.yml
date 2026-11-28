@@ -2,19 +2,21 @@ name: iOS Store Release
 
 # Triggered when a GitHub Release is published. Calls Codemagic API
 # to start the ios-store workflow which builds with Spotify + Sentry
-# disabled and submits to App Store review.
+# disabled and uploads the build to App Store Connect.
 #
 # Required secrets:
 #   CODEMAGIC_API_TOKEN  - Codemagic API key (Settings → Integrations)
 #   CODEMAGIC_APP_ID     - Codemagic app ID (visible in app URL)
 
 on:
+  release:
+    types: [published]
+  # Rebuilds the store build of a tag that already has a release.
   workflow_dispatch:
-    # Disabled until Codemagic secrets are configured.
-    # Change back to release trigger when ready:
-    #   on:
-    #     release:
-    #       types: [published]
+    inputs:
+      tag:
+        description: "Tag to build, e.g. v2026.11.5"
+        required: true
 
 jobs:
   trigger-codemagic:
@@ -32,6 +34,6 @@ jobs:
               "appId": "${{ secrets.CODEMAGIC_APP_ID }}",
               "workflowId": "ios-store",
               "branch": "main",
-              "tag": "${{ github.event.release.tag_name }}"
+              "tag": "${{ github.event.release.tag_name || inputs.tag }}"
             }' \
             https://api.codemagic.io/builds
