@@ -1,6 +1,7 @@
 /// Integration tests for the onboarding flow and parent PIN gate.
 ///
-/// Tests the first-run experience (welcome → PIN setup → kid home)
+/// Tests the first-run experience (welcome → PIN setup → connect
+/// providers when enabled → kid home)
 /// and the parent mode entry/exit cycle.
 library;
 
@@ -27,13 +28,6 @@ void main() {
     await $.tap(startButton);
     await pumpFrames($);
 
-    // If streaming providers are enabled, we land on the providers
-    // page. Tap "Weiter" to skip it.
-    if (find.text('Weiter').evaluate().isNotEmpty) {
-      await $.tap(find.text('Weiter'));
-      await pumpFrames($);
-    }
-
     // Should be on PIN setup page.
     expect(find.text('Eltern-PIN festlegen'), findsOneWidget);
 
@@ -54,6 +48,10 @@ void main() {
     await $.tap(find.text('4'));
     await pumpFrames($, count: 15);
 
+    // With streaming providers, connecting comes after the PIN, so
+    // signing in sits behind the parental gate. Skip it.
+    await skipConnectProviders($);
+
     // Should land on kid home screen.
     expect(find.text('Meine Hörspiele'), findsOneWidget);
 
@@ -69,10 +67,6 @@ void main() {
     // Navigate to PIN setup.
     await $.tap(find.byKey(const Key('onboarding_start')));
     await pumpFrames($);
-    if (find.text('Weiter').evaluate().isNotEmpty) {
-      await $.tap(find.text('Weiter'));
-      await pumpFrames($);
-    }
 
     expect(find.text('Eltern-PIN festlegen'), findsOneWidget);
 
@@ -110,10 +104,6 @@ void main() {
     // Run through onboarding to set PIN 1-2-3-4.
     await $.tap(find.byKey(const Key('onboarding_start')));
     await pumpFrames($);
-    if (find.text('Weiter').evaluate().isNotEmpty) {
-      await $.tap(find.text('Weiter'));
-      await pumpFrames($);
-    }
     for (final d in [1, 2, 3, 4]) {
       await $.tap(find.text('$d'));
     }
@@ -122,6 +112,7 @@ void main() {
       await $.tap(find.text('$d'));
     }
     await pumpFrames($, count: 15);
+    await skipConnectProviders($);
 
     // Should be on kid home now.
     expect(find.text('Meine Hörspiele'), findsOneWidget);
@@ -152,4 +143,13 @@ void main() {
     // Should be back on kid home.
     expect(find.text('Meine Hörspiele'), findsOneWidget);
   });
+}
+
+/// Taps past the connect-providers page, which only builds with streaming
+/// providers enabled.
+Future<void> skipConnectProviders(PatrolIntegrationTester $) async {
+  final next = find.byKey(const Key('onboarding_providers_next'));
+  if (next.evaluate().isEmpty) return;
+  await $.tap(next);
+  await pumpFrames($, count: 15);
 }

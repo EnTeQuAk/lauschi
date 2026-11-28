@@ -9,9 +9,22 @@ import 'package:lauschi/features/onboarding/screens/onboarding/widgets/pin_setup
 import 'package:lauschi/features/onboarding/screens/onboarding/widgets/welcome_page.dart';
 import 'package:lauschi/features/onboarding/screens/onboarding_provider.dart';
 
+enum OnboardingStep { welcome, pin, connectProviders }
+
+/// The steps of the first launch, in order.
+///
+/// The PIN comes before connecting a streaming provider: signing in and
+/// subscription offers belong behind the parental gate (App Review
+/// Guideline 1.3), and the PIN is that gate.
+List<OnboardingStep> onboardingSteps({required bool hasStreamingProviders}) => [
+  OnboardingStep.welcome,
+  OnboardingStep.pin,
+  if (hasStreamingProviders) OnboardingStep.connectProviders,
+];
+
 /// Onboarding for first launch.
 ///
-/// With streaming providers: Welcome → Connect Providers → Set PIN
+/// With streaming providers: Welcome → Set PIN → Connect Providers
 /// Without: Welcome → Set PIN
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -24,17 +37,20 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _pageController = PageController();
   int _currentPage = 0;
 
-  static const _hasStreamingProviders =
-      FeatureFlags.enableSpotify || FeatureFlags.enableAppleMusic;
+  static final _steps = onboardingSteps(
+    hasStreamingProviders:
+        FeatureFlags.enableSpotify || FeatureFlags.enableAppleMusic,
+  );
 
-  // Welcome + PIN, plus the connect-providers page when streaming is enabled.
-  static const _pageCount = _hasStreamingProviders ? 3 : 2;
-
-  List<Widget> get _pages => [
-    WelcomePage(onNext: _next),
-    if (_hasStreamingProviders) ConnectProvidersPage(onNext: _next),
-    PinSetupPage(onComplete: _complete),
-  ];
+  /// The last step finishes onboarding, every other one moves on.
+  Widget _page(OnboardingStep step) {
+    final done = step == _steps.last ? _complete : _next;
+    return switch (step) {
+      OnboardingStep.welcome => WelcomePage(onNext: done),
+      OnboardingStep.pin => PinSetupPage(onComplete: done),
+      OnboardingStep.connectProviders => ConnectProvidersPage(onNext: done),
+    };
+  }
 
   @override
   void dispose() {
@@ -43,7 +59,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   void _next() {
-    if (_currentPage < _pageCount - 1) {
+    if (_currentPage < _steps.length - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
@@ -62,8 +78,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = _pages;
-    const pageCount = _pageCount;
+    final pageCount = _steps.length;
 
     return Scaffold(
       body: SafeArea(
@@ -74,7 +89,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 controller: _pageController,
                 onPageChanged: (page) => setState(() => _currentPage = page),
                 physics: const NeverScrollableScrollPhysics(),
-                children: pages,
+                children: [for (final step in _steps) _page(step)],
               ),
             ),
             Padding(
