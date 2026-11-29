@@ -1,5 +1,10 @@
 # Changelog
 
+## v2026.11.6 (November 2026)
+
+🎯 **Erst die PIN, dann Apple Music**
+Beim ersten Start legt ihr jetzt zuerst die Eltern-PIN fest und verbindet danach Apple Music. So liegt alles, was mit Konten und Abos zu tun hat, von Anfang an hinter der PIN.
+
 ## v2026.11.5 (November 2026)
 
 🎯 **Neueste Geschichten zuerst**
