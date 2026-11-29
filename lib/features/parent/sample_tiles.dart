@@ -20,6 +20,13 @@ const sampleSeriesIds = [
   'dikka',
 ];
 
+/// Albums whose cover a series tile shows, where the catalog's first album
+/// isn't the one the store screenshots show.
+const sampleCoverAlbumIds = {
+  'rolf_zuckowski': '1442553086', // Elbkinder
+  'simone_sommerland': '1504807967', // Die 30 besten Mitmachlieder
+};
+
 /// ARD Sounds shows of the sample tiles: Ohrenbär, Betthupferl and Unser
 /// Sandmännchen.
 const sampleArdShowIds = ['25705746', '7244594', '23667030'];
@@ -59,7 +66,9 @@ Future<void> loadSampleTiles({
     final covers = await source.getAlbumCovers(albumIds);
     await importer.importToGroup(
       groupTitle: series.title,
-      groupCoverUrl: covers.values.firstOrNull,
+      groupCoverUrl:
+          covers[sampleCoverAlbumIds[id]] ??
+          albumIds.map((albumId) => covers[albumId]).nonNulls.firstOrNull,
       cards: catalogSeriesCards(series, source.provider, albumIds, covers),
     );
   }

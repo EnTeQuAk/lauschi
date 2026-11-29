@@ -145,16 +145,20 @@ void main() {
     ]);
   });
 
-  test('every series holds all its albums, with covers', () async {
-    await load();
+  test(
+    'every series holds all its albums, with the screenshot cover',
+    () async {
+      await load();
 
-    for (final id in sampleSeriesIds) {
-      final albums = series(id).albumsForProvider(sampleTilesProvider);
-      final tile = await tiles.findByTitle(series(id).title);
-      expect(await tiles.itemCount(tile!.id), albums.length, reason: id);
-      expect(tile.coverUrl, startsWith('https://covers/'), reason: id);
-    }
-  });
+      for (final id in sampleSeriesIds) {
+        final albums = series(id).albumsForProvider(sampleTilesProvider);
+        final tile = await tiles.findByTitle(series(id).title);
+        expect(await tiles.itemCount(tile!.id), albums.length, reason: id);
+        final coverAlbum = sampleCoverAlbumIds[id] ?? albums.first.id;
+        expect(tile.coverUrl, 'https://covers/$coverAlbum.jpg', reason: id);
+      }
+    },
+  );
 
   test('ARD shows hold every page and play latest first', () async {
     await load();
