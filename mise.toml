@@ -53,7 +53,7 @@ dart pub global run very_good_cli:very_good test --dart-define-from-file=.env.ap
 """
 
 [tasks.dev]
-description = "Run on connected device with all providers + Sentry enabled"
+description = "Run on connected device with all providers, Sentry and sample tiles enabled"
 run = """
   SENTRY_DSN=$(grep SENTRY_DSN .env 2>/dev/null | cut -d= -f2-)
   SPOTIFY_CLIENT_ID=$(grep SPOTIFY_CLIENT_ID .env 2>/dev/null | cut -d= -f2-)
@@ -63,7 +63,8 @@ run = """
     --dart-define=SENTRY_ENVIRONMENT=development \
     --dart-define=ENABLE_SPOTIFY=true \
     --dart-define="SPOTIFY_CLIENT_ID=$SPOTIFY_CLIENT_ID" \
-    --dart-define=ENABLE_APPLE_MUSIC=true
+    --dart-define=ENABLE_APPLE_MUSIC=true \
+    --dart-define=ENABLE_SAMPLE_TILES=true
 """
 
 [tasks.build]

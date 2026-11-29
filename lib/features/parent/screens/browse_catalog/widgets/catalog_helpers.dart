@@ -4,6 +4,7 @@ import 'package:lauschi/core/apple_music/apple_music_catalog_source.dart';
 import 'package:lauschi/core/apple_music/apple_music_session.dart';
 import 'package:lauschi/core/catalog/catalog_service.dart';
 import 'package:lauschi/core/catalog/catalog_source.dart';
+import 'package:lauschi/core/database/content_importer.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/spotify/spotify_catalog_source.dart';
 import 'package:lauschi/core/spotify/spotify_session.dart';
@@ -65,6 +66,35 @@ String? detectBatchSeries(
     if (title != match.series.title) return null;
   }
   return title;
+}
+
+/// The cards that add [albumIds] of [series] on [provider], in that order,
+/// each with its cover from [covers]. An id the series doesn't ship on
+/// [provider] is skipped.
+List<PendingCard> catalogSeriesCards(
+  CatalogSeries series,
+  ProviderType provider,
+  Iterable<String> albumIds,
+  Map<String, String> covers,
+) {
+  final albums = {
+    for (final album in series.albumsForProvider(provider)) album.id: album,
+  };
+  return [
+    for (final albumId in albumIds)
+      if (albums[albumId] case final album?)
+        PendingCard(
+          title: album.title,
+          providerUri: album.uri,
+          cardType: 'album',
+          coverUrl: covers[albumId],
+          episodeNumber: album.episode,
+          spotifyArtistIds:
+              provider == ProviderType.spotify
+                  ? series.spotifyArtistIds
+                  : const [],
+        ),
+  ];
 }
 
 // ── UI helpers ──────────────────────────────────────────────────────────────

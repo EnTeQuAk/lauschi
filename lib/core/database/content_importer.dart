@@ -134,8 +134,8 @@ class ContentImporter extends _$ContentImporter {
   ///
   /// Loads remaining pages from the API if needed, then imports all
   /// playable episodes. Owns the full state lifecycle: idle -> running
-  /// -> done/failed.
-  Future<void> importArdShow({
+  /// -> done/failed, and returns the state the import ends in.
+  Future<ImportState> importArdShow({
     required String showId,
     required String showTitle,
     required String? showImageUrl,
@@ -145,7 +145,7 @@ class ContentImporter extends _$ContentImporter {
     String? tileId,
     bool latestFirst = false,
   }) async {
-    if (state.isImporting) return;
+    if (state.isImporting) return state;
 
     final gen = ++_generation;
     state = ImportRunning(showTitle: showTitle, status: 'Lade $showTitle…');
@@ -197,6 +197,7 @@ class ContentImporter extends _$ContentImporter {
       );
     }
     _autoReset(gen);
+    return state;
   }
 
   /// Import a batch of pre-built cards into a group.

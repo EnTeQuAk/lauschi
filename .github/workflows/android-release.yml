@@ -49,6 +49,7 @@ jobs:
           SPOTIFY_CLIENT_ID=${{ secrets.SPOTIFY_CLIENT_ID }}
           ENABLE_APPLE_MUSIC=true
           ENABLE_SENTRY=true
+          ENABLE_SAMPLE_TILES=true
           SENTRY_DSN=${{ secrets.SENTRY_DSN }}
           SENTRY_ENVIRONMENT=production
           EOF

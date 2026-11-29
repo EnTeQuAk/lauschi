@@ -13,6 +13,7 @@ import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/features/onboarding/screens/onboarding_provider.dart';
 import 'package:lauschi/features/parent/screens/settings/widgets/provider_attribution.dart';
 import 'package:lauschi/features/parent/screens/settings/widgets/provider_row.dart';
+import 'package:lauschi/features/parent/screens/settings/widgets/sample_tiles_tile.dart';
 import 'package:lauschi/features/parent/screens/settings/widgets/support_card.dart';
 import 'package:lauschi/features/parent/widgets/parent_section_header.dart';
 
@@ -260,6 +261,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             onTap: () => _confirmLogout(context),
           ),
+          const SizedBox(height: AppSpacing.lg),
+        ],
+
+        // ── Store screenshots (testers only) ─────────────────────────────────
+        if (FeatureFlags.enableSampleTiles) ...[
+          const ParentSectionHeader(title: 'Für Tester'),
+          const SampleTilesTile(),
           const SizedBox(height: AppSpacing.lg),
         ],
 

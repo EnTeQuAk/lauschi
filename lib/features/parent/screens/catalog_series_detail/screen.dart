@@ -116,33 +116,17 @@ class _CatalogSeriesDetailScreenState
 
     try {
       final albumIds = _selected.toList();
-      final providerAlbums = series.albumsForProvider(widget.provider);
-
       final covers = await source.getAlbumCovers(albumIds);
       if (!mounted) return;
 
       statusNotifier.value = 'Speichere ${series.title}…';
 
-      final cards = <PendingCard>[];
-      for (final albumId in albumIds) {
-        final catalogAlbum =
-            providerAlbums.where((a) => a.id == albumId).firstOrNull;
-        if (catalogAlbum == null) continue;
-
-        cards.add(
-          PendingCard(
-            title: catalogAlbum.title,
-            providerUri: catalogAlbum.uri,
-            cardType: 'album',
-            coverUrl: covers[albumId],
-            episodeNumber: catalogAlbum.episode,
-            spotifyArtistIds:
-                widget.provider == ProviderType.spotify
-                    ? series.spotifyArtistIds
-                    : const [],
-          ),
-        );
-      }
+      final cards = catalogSeriesCards(
+        series,
+        widget.provider,
+        albumIds,
+        covers,
+      );
 
       final firstCoverUrl = covers.values.firstOrNull;
       final result = await importer.importToGroup(

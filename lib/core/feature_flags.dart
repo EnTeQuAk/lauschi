@@ -18,4 +18,9 @@ abstract final class FeatureFlags {
   /// is hidden from settings. Intended for TestFlight/Firebase testers only,
   /// not public store builds.
   static const enableSentry = bool.fromEnvironment('ENABLE_SENTRY');
+
+  /// "Beispiel-Kacheln laden" in parent settings, which fills an empty app
+  /// with the tiles the store screenshots show. For TestFlight/Firebase
+  /// testers only, so public store builds don't ship it.
+  static const enableSampleTiles = bool.fromEnvironment('ENABLE_SAMPLE_TILES');
 }

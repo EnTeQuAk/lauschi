@@ -46,6 +46,7 @@ workflows:
           SPOTIFY_CLIENT_ID=$SPOTIFY_CLIENT_ID
           ENABLE_APPLE_MUSIC=true
           ENABLE_SENTRY=true
+          ENABLE_SAMPLE_TILES=true
           SENTRY_DSN=$SENTRY_DSN
           SENTRY_ENVIRONMENT=$SENTRY_ENVIRONMENT
           EOF

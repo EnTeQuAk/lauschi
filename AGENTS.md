@@ -463,10 +463,11 @@ Copy `.env.example` to `.env` and `.env.app.example` to `.env.app`, then configu
 - `ENABLE_APPLE_MUSIC` — feature flag (default: `false`). No key needed, the app fetches its developer token (see Architecture)
 - `SENTRY_DSN` — optional error tracking
 - `SENTRY_ENVIRONMENT` — defaults to "development"
+- `ENABLE_SAMPLE_TILES`: feature flag (default: `false`), tester builds only. It adds "Beispiel-Kacheln laden" to parent settings, which fills an empty app with the tiles the store screenshots show (`lib/features/parent/sample_tiles.dart`)
 
 All Flutter commands use `--dart-define-from-file=.env.app`.
 
-`mise run dev` overrides flags to enable all providers + Sentry for local testing.
+`mise run dev` overrides flags to enable all providers, Sentry and sample tiles for local testing.
 
 ## Release Flow
 
@@ -482,7 +483,7 @@ Triggers:
 - **GitHub Actions** `android-release.yml` → APK → Firebase App Distribution
 - **Codemagic** `ios-release` → IPA → TestFlight
 
-Both build with `ENABLE_SPOTIFY=true`, `ENABLE_SENTRY=true`.
+Both build with `ENABLE_SPOTIFY=true`, `ENABLE_SENTRY=true`, `ENABLE_SAMPLE_TILES=true`.
 
 ### 2. Store build (GitHub Release)
 
