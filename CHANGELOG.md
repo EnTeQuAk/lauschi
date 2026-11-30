@@ -1,5 +1,13 @@
 # Changelog
 
+## v2026.11.7 (November 2026)
+
+⏳ **Neue Folgen im Katalog**
+Die Folgen aus dem November sind im Katalog, unter anderem von PAW Patrol, Peppa Pig, SpongeBob Schwammkopf, Die Fuchsbande, Gregs Tagebuch, Wendy, Hanni und Nanni, Jan Tenner, Sternenfohlen, Sternenschweif und Kommissar Kugelblitz.
+
+🎵 **Neue Musik**
+Neue Alben gibt es von Der singende Bauernhof, den Honigkuchenpferden, den Lichterkindern, Sing Kinderlieder, Stephen Janetzko, Simone Sommerland, Heavysaurus und Reinhard Horn mit seinem „Weihnachtszauber“.
+
 ## v2026.11.6 (November 2026)
 
 🎯 **Erst die PIN, dann Apple Music**
