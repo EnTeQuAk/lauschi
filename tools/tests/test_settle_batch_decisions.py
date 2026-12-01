@@ -425,6 +425,38 @@ def test_a_persons_decision_on_a_release_holds_for_its_other_copies() -> None:
     assert high_german_moved.exclude_reason == "duplicate"
 
 
+def test_a_copy_a_person_left_out_as_duplicate_keeps_the_other() -> None:
+    """Detektivbüro LasseMaja: Spotify lists Das Mumiengeheimnis twice,
+    and a person excluded the second copy as the duplicate of the one the
+    series ships. That was a call between the copies, so the shipped one
+    stays."""
+    shipped = _copy(
+        "shipped", "Das Mumiengeheimnis, Teil 2 (ungekürzt)", "4066004753126"
+    )
+    second = _copy(
+        "second",
+        "Das Mumiengeheimnis, Teil 2 (ungekürzt)",
+        "4066004753126",
+        include=False,
+        exclude_reason="duplicate",
+    )
+    second.decided_by = "operator"
+    entry = CatalogEntry(
+        id="detektivbuero_lassemaja",
+        title="Detektivbüro LasseMaja",
+        providers={
+            "spotify": ProviderConfig(
+                albums=[{"id": "shipped", "title": shipped.title, "episode": 2}]
+            )
+        },
+    )
+
+    _settle_page([shipped, second], entry)
+
+    assert shipped.include
+    assert not second.include and second.decided_by == "operator"
+
+
 @pytest.mark.parametrize(
     ("first", "second"),
     [

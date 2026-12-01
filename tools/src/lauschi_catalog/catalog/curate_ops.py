@@ -1135,9 +1135,11 @@ def _settle_barcode_twins(
     times under another title (Die Playmos 81 as "Prinzessin in Not" and
     "Prinzessin in höchster Not", Heidi's Swiss German Hörspiele without
     "(Schwizer Dütsch)"). A person's decision on one copy is their call on
-    the release, so an included copy follows it. Without one, the copy the
-    entry ships stays, else the first on the page, and the other included
-    copies are duplicates. Returns how many copies were excluded.
+    the release, so an included copy follows it. Excluding a copy as a
+    duplicate is a call between the copies, not on the release, so it
+    leaves the others as they are. Without a call on the release, the copy
+    the entry ships stays, else the first on the page, and the other
+    included copies are duplicates. Returns how many copies were excluded.
     """
     shipped = (
         {(provider, album_id) for provider, album_id, *_ in _applied_records(entry)}
@@ -1153,7 +1155,12 @@ def _settle_barcode_twins(
         included = [d for d in copies if d.include and d.decided_by != "operator"]
         if len(copies) < 2 or not included:
             continue
-        by_hand = [d for d in copies if d.decided_by == "operator"]
+        by_hand = [
+            d
+            for d in copies
+            if d.decided_by == "operator"
+            and (d.include or d.exclude_reason != "duplicate")
+        ]
         if len({d.include for d in by_hand}) > 1:
             continue  # a person kept one copy and dropped another: theirs to settle
         if by_hand:
