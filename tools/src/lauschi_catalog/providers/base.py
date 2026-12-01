@@ -365,7 +365,8 @@ class CachedHttpProvider(CatalogProvider):
         verified once per TTL, then answered from cache), and a chunk
         that keeps failing splits in half so one bad batch costs a few
         ids instead of twenty. ids that still fail land in
-        [AlbumBatch.unverified], never in "missing".
+        [AlbumBatch.unverified], never in "missing". An id a batch
+        leaves out is asked for alone before it counts as gone.
         """
         batch = AlbumBatch()
         seen: set[str] = set()
@@ -413,6 +414,11 @@ class CachedHttpProvider(CatalogProvider):
                         f"{self.row_cache_prefix}{album.id}", raw, expire=DEFAULT_TTL
                     )
             for gone in set(chunk) - returned:
+                # Apple Music at times leaves an album it holds out of a
+                # batch, so only a lookup of the id alone proves it gone.
+                if len(chunk) > 1:
+                    fetch_missing([gone])
+                    continue
                 if self._use_cache:
                     self._cache.set(
                         f"{self.row_cache_prefix}{gone}", _NOT_FOUND, expire=DEFAULT_TTL

@@ -105,6 +105,27 @@ def test_apple_music_omits_missing_albums():
     assert batch.unverified == []
 
 
+def test_an_album_a_batch_leaves_out_is_asked_for_alone():
+    """Apple Music once answered a lookup of LEGO City's 97 albums with
+    82 of them, and with all 97 the next day. An id a batch leaves out
+    is gone only when a lookup of that id alone leaves it out too."""
+
+    def responder(ids):
+        return {
+            "data": [
+                {"id": i, "attributes": {"name": i, "releaseDate": "2020"}}
+                for i in ids
+                if i != "gone" and (i != "skipped" or len(ids) == 1)
+            ]
+        }
+
+    provider, recorder = _apple_with(responder)
+    batch = provider.albums_by_ids(["alive", "skipped", "gone"])
+    assert sorted(a.id for a in batch.albums) == ["alive", "skipped"]
+    assert batch.unverified == []
+    assert sorted(recorder.calls[1:]) == [["gone"], ["skipped"]]
+
+
 def test_empty_input_makes_no_requests():
     provider, recorder = _spotify_with(lambda ids: {"albums": []})
     batch = provider.albums_by_ids([])
