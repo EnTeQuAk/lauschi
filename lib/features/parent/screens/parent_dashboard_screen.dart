@@ -46,6 +46,7 @@ class ParentDashboardScreen extends ConsumerWidget {
             context.go(AppRoutes.kidHome);
           },
           icon: const Icon(Icons.close_rounded),
+          tooltip: 'Eltern-Bereich verlassen',
         ),
       ),
       body: ListView(
