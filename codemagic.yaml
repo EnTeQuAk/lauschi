@@ -171,3 +171,58 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
+
+  # Started by hand. A simulator build to run on Appetize, for testing on
+  # iPhone and iPad and for the store screenshots. It needs no signing and
+  # publishes nothing. Flutter builds simulator apps only in debug mode.
+  ios-simulator:
+    name: iOS Simulator (Appetize)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+      cocoapods: default
+      vars:
+        AUDIO_SESSION_MICROPHONE: "0"
+        # The build needs only Flutter from mise.toml.
+        MISE_DISABLE_TOOLS: gh,biome,java
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+    scripts:
+      # The providers of the store builds, plus the sample tiles.
+      - name: Write .env.app file
+        script: |
+          cat <<EOF > $CM_BUILD_DIR/.env.app
+          ENABLE_SPOTIFY=false
+          SPOTIFY_CLIENT_ID=unused
+          ENABLE_APPLE_MUSIC=true
+          ENABLE_SENTRY=false
+          ENABLE_SAMPLE_TILES=true
+          SENTRY_DSN=unused
+          SENTRY_ENVIRONMENT=development
+          EOF
+
+      - name: Install Flutter with mise
+        script: |
+          curl -fsSL https://mise.run | MISE_VERSION=v2026.10.3 sh
+          export PATH="$HOME/.local/bin:$PATH"
+          mise trust "$CM_BUILD_DIR/mise.toml"
+          mise install --locked
+          echo "PATH=$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH" >> "$CM_ENV"
+
+      - name: Install dependencies
+        script: flutter pub get
+
+      - name: Run code generation
+        script: mise run codegen
+
+      - name: Build for the simulator
+        script: |
+          flutter build ios --simulator \
+            --dart-define-from-file=$CM_BUILD_DIR/.env.app
+          cd build/ios/iphonesimulator
+          zip -qr lauschi-simulator.zip Runner.app
+
+    artifacts:
+      - build/ios/iphonesimulator/lauschi-simulator.zip
