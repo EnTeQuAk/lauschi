@@ -21,6 +21,8 @@ dependencies:
   drift_flutter: ^0.3.0
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_riverpod: ^3.2.1
   flutter_secure_storage: ^11.2.0
   flutter_svg: ^2.2.3
