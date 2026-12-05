@@ -504,6 +504,34 @@ collects nothing. Report errors and logs through `telemetry` (or `Log`),
 never through Sentry directly: a test keeps every Sentry import inside
 `sentry_telemetry.dart`, and CI analyzes the stripped app on every push.
 
+### Store screenshots on Appetize
+
+[Appetize](https://appetize.io) streams iPhone, iPad and Android devices to
+the browser, and `tool/appetize_screenshots.sh` takes the store screenshots
+there: onboarding with the PIN 1111, "Beispiel-Kacheln laden", then the
+home screen, a series, an ARD show, the player and "Kacheln verwalten".
+They land in `build/screenshots/<device>/`. You need `APPETIZE_API_TOKEN` in
+`.env`, and the plan has 30 minutes a month, about three minutes per run.
+
+1. Build the app with `ENABLE_SAMPLE_TILES=true` and the store build's
+   providers (Apple Music on, Spotify off). For Android that's
+   `flutter build apk --release --target-platform android-arm64,android-x64`
+   with such an env file. For iOS, start the Codemagic workflow
+   `ios-simulator` by hand and download its `lauschi-simulator.zip`, since
+   Appetize runs iOS apps only as simulator builds and those need macOS.
+2. Run the script once per device:
+
+```bash
+mise exec -- tool/appetize_screenshots.sh lauschi-simulator.zip iphone17promax
+mise exec -- tool/appetize_screenshots.sh b_xxxx ipadpro129inch5thgeneration
+mise exec -- tool/appetize_screenshots.sh app-release.apk pixeltablet
+```
+
+A file is uploaded first and the script prints its build id, which later
+runs take instead of the file. The sample tiles need no Apple Music
+account, but playing them does, so the player shows an ARD episode. A
+failed run leaves the screen it stopped on in `failed.png`.
+
 ## Changelog & Release Process
 
 ### Changelog Format
