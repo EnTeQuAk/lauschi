@@ -516,13 +516,16 @@ They land in `build/screenshots/<device>/`. You need `APPETIZE_API_TOKEN` in
 1. Build the app with `ENABLE_SAMPLE_TILES=true` and the store build's
    providers (Apple Music on, Spotify off). For Android that's
    `flutter build apk --release --target-platform android-arm64,android-x64`
-   with such an env file. For iOS, start the Codemagic workflow
-   `ios-simulator` by hand and download its `lauschi-simulator.zip`, since
-   Appetize runs iOS apps only as simulator builds and those need macOS.
+   with such an env file. Appetize runs iOS apps only as simulator builds,
+   and those need macOS, so for iOS run
+   `mise exec -- tool/codemagic_simulator_build.sh`. It starts the Codemagic
+   workflow `ios-simulator`, waits about ten minutes and saves the app to
+   `build/appetize/lauschi-simulator.zip`. It needs `CODEMAGIC_API_TOKEN`
+   and `CODEMAGIC_APP_ID` in `.env`.
 2. Run the script once per device:
 
 ```bash
-mise exec -- tool/appetize_screenshots.sh lauschi-simulator.zip iphone17promax
+mise exec -- tool/appetize_screenshots.sh build/appetize/lauschi-simulator.zip iphone17promax
 mise exec -- tool/appetize_screenshots.sh b_xxxx ipadpro129inch5thgeneration
 mise exec -- tool/appetize_screenshots.sh app-release.apk pixeltablet
 ```
@@ -530,7 +533,9 @@ mise exec -- tool/appetize_screenshots.sh app-release.apk pixeltablet
 A file is uploaded first and the script prints its build id, which later
 runs take instead of the file. The sample tiles need no Apple Music
 account, but playing them does, so the player shows an ARD episode. A
-failed run leaves the screen it stopped on in `failed.png`.
+failed run leaves the screen it stopped on in `failed.png`. The iPhone 17
+Pro Max and the 12.9" iPad take their shots in the sizes App Store Connect
+asks for, 1320×2868 and 2048×2732.
 
 ## Changelog & Release Process
 
