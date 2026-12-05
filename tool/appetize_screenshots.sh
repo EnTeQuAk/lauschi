@@ -38,12 +38,11 @@ pin() { for _ in 1 2 3 4; do tap 1; done; }
 
 # Android's navigation bar has a "Zurück" button of its own, so a back
 # button's label matches twice there, and the device's back key does the
-# same job. On iOS the app's button is tapped: parent screens use the
-# AppBar's "Back", kid screens their "Zurück".
+# same job. On iOS the app's own "Zurück" is tapped.
 back() {
   case "$device" in
     pixel* | galaxy* | nexus*) appetize press back >/dev/null ;;
-    *) tap "$1" ;;
+    *) tap Zurück ;;
   esac
 }
 
@@ -82,16 +81,16 @@ tap '/^Beispiel-Kacheln laden/'
 appetize screenshot "$out/.loaded.png" --timeout 240000 \
   --select-text '/^(Beispiel-Kacheln geladen|Laden fehlgeschlagen.*)$/' >/dev/null
 rm -f "$out/.loaded.png"
-back Back
+back
 tap '/Kacheln verwalten/'
 shot 04_tiles
-back Back
+back
 tap 'Eltern-Bereich verlassen'
 
 shot 01_home
 tap '/^Bibi Blocksberg,/'
 shot 02_series
-back Zurück
+back
 tap '/^Ohrenbär,/'
 shot 06_ard
 
