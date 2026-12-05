@@ -1,6 +1,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lauschi/core/apple_music/apple_music_api.dart';
 import 'package:lauschi/core/ard/ard_api.dart';
 import 'package:lauschi/core/ard/ard_models.dart';
 import 'package:lauschi/core/catalog/catalog_service.dart';
@@ -11,6 +12,8 @@ import 'package:lauschi/core/database/tile_item_repository.dart';
 import 'package:lauschi/core/database/tile_repository.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/features/parent/sample_tiles.dart';
+
+import '../../helpers/fake_http_adapter.dart';
 
 /// Answers cover lookups with a made-up URL per album.
 class _FakeCatalogSource extends CatalogSource {
@@ -168,6 +171,33 @@ void main() {
       expect(await tiles.itemCount(tile!.id), 2, reason: title);
       expect(tile.latestFirst, isTrue, reason: title);
     }
+  });
+
+  test('reads the covers with the published developer token', () async {
+    final apple = FakeHttpAdapter(
+      (_) => {
+        'data': [
+          {
+            'id': '1442553086',
+            'attributes': {
+              'artwork': {'url': 'https://art/{w}x{h}bb.jpg'},
+            },
+          },
+        ],
+      },
+    );
+
+    final source = await sampleTilesSource(
+      developerToken: () async => 'server-token',
+      api: AppleMusicApi(adapter: apple),
+    );
+
+    expect(await source.getAlbumCovers(['1442553086', 'gone']), {
+      '1442553086': 'https://art/300x300bb.jpg',
+    });
+    final request = apple.requests.single;
+    expect(request.headers['Authorization'], 'Bearer server-token');
+    expect(request.uri.path, '/v1/catalog/de/albums');
   });
 
   test('refuses an app that already has tiles', () async {

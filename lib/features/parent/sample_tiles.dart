@@ -1,3 +1,6 @@
+import 'package:lauschi/core/apple_music/apple_music_api.dart';
+import 'package:lauschi/core/apple_music/apple_music_catalog_source.dart';
+import 'package:lauschi/core/apple_music/apple_music_developer_token.dart';
 import 'package:lauschi/core/ard/ard_api.dart';
 import 'package:lauschi/core/catalog/catalog_service.dart';
 import 'package:lauschi/core/catalog/catalog_source.dart';
@@ -34,6 +37,22 @@ const sampleArdShowIds = ['25705746', '7244594', '23667030'];
 /// The provider the sample series come from. The store screenshots show
 /// Apple Music, the provider the store builds ship with.
 const sampleTilesProvider = ProviderType.appleMusic;
+
+/// The Apple Music catalog the sample tiles' covers come from.
+///
+/// Covers only need the developer token the lauschi server publishes, so
+/// loading works without signing in to Apple Music, on a simulator too.
+/// The storefront is German, like the store listing.
+Future<CatalogSource> sampleTilesSource({
+  Future<String> Function()? developerToken,
+  AppleMusicApi? api,
+}) async {
+  final token = await (developerToken ?? AppleMusicDeveloperToken().current)();
+  return AppleMusicCatalogSource(
+    (api ?? AppleMusicApi())
+      ..configure(developerToken: token, storefront: 'de'),
+  );
+}
 
 /// Fills an empty app with the tiles the store screenshots show, so
 /// screenshots on every device show the same content.

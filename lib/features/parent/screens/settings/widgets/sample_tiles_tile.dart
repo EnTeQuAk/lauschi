@@ -9,7 +9,6 @@ import 'package:lauschi/core/database/tile_repository.dart';
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/features/parent/sample_tiles.dart';
-import 'package:lauschi/features/parent/screens/browse_catalog/widgets/catalog_helpers.dart';
 import 'package:lauschi/features/parent/widgets/import_progress_dialog.dart';
 
 const _tag = 'SampleTilesTile';
@@ -33,11 +32,6 @@ class _SampleTilesTileState extends ConsumerState<SampleTilesTile> {
   }
 
   Future<void> _load() async {
-    final source = resolveSourceWidget(ref, sampleTilesProvider.value);
-    if (source == null) {
-      _show('Verbinde zuerst ${sampleTilesProvider.displayName}.');
-      return;
-    }
     final tiles = ref.read(tileRepositoryProvider);
     if ((await tiles.getAllFlat()).isNotEmpty) {
       if (mounted) _show('Geht nur, solange es noch keine Kacheln gibt.');
@@ -61,7 +55,7 @@ class _SampleTilesTileState extends ConsumerState<SampleTilesTile> {
     try {
       await loadSampleTiles(
         catalog: await ref.read(catalogServiceProvider.future),
-        source: source,
+        source: await sampleTilesSource(),
         ard: ref.read(ardApiProvider),
         importer: ref.read(contentImporterProvider.notifier),
         tiles: tiles,
@@ -101,10 +95,9 @@ class _SampleTilesTileState extends ConsumerState<SampleTilesTile> {
           fontSize: 15,
         ),
       ),
-      subtitle: Text(
-        'Die Kacheln der Store-Screenshots, für eine leere App. '
-        'Braucht ${sampleTilesProvider.displayName}.',
-        style: const TextStyle(
+      subtitle: const Text(
+        'Die Kacheln der Store-Screenshots, für eine leere App.',
+        style: TextStyle(
           fontFamily: 'Nunito',
           fontSize: 12,
           color: AppColors.textSecondary,
