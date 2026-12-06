@@ -5,10 +5,12 @@ import 'package:lauschi/core/apple_music/apple_music_session.dart';
 import 'package:lauschi/core/catalog/catalog_service.dart';
 import 'package:lauschi/core/catalog/catalog_source.dart';
 import 'package:lauschi/core/database/content_importer.dart';
+import 'package:lauschi/core/feature_flags.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/spotify/spotify_catalog_source.dart';
 import 'package:lauschi/core/spotify/spotify_session.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
+import 'package:lauschi/features/parent/sample_tiles.dart';
 
 // ── Search result processing ────────────────────────────────────────────────
 
@@ -157,7 +159,7 @@ final albumCoversProvider = FutureProvider.autoDispose
       if (joinedIds.isEmpty) return {};
 
       final albumIds = joinedIds.split(',');
-      final source = resolveSource(ref, providerValue);
+      final source = await _sourceOrSample(ref, providerValue);
       if (source == null) return {};
 
       return await source.getAlbumCovers(albumIds);
@@ -179,7 +181,7 @@ final albumCoverProvider = FutureProvider.autoDispose.family<String?, String>((
   final albumId = key.substring(colonIdx + 1);
   if (albumId.isEmpty) return null;
 
-  final source = resolveSource(ref, providerValue);
+  final source = await _sourceOrSample(ref, providerValue);
   if (source == null) return null;
 
   // Cancel pending cover request when card scrolls off screen.
@@ -188,6 +190,19 @@ final albumCoverProvider = FutureProvider.autoDispose.family<String?, String>((
   final covers = await source.getAlbumCovers([albumId]);
   return covers[albumId];
 });
+
+// WORKAROUND: tester builds read Apple Music covers with the published
+// developer token when nobody is signed in, so the store screenshots can
+// show the catalog. Temporary, reverted once the screenshots are taken.
+Future<CatalogSource?> _sourceOrSample(Ref ref, String providerValue) async {
+  final source = resolveSource(ref, providerValue);
+  if (source != null) return source;
+  if (!FeatureFlags.enableSampleTiles ||
+      providerValue != ProviderType.appleMusic.value) {
+    return null;
+  }
+  return await sampleTilesSource();
+}
 
 /// Build a CatalogSource from session state.
 ///
