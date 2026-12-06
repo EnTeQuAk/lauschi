@@ -509,7 +509,10 @@ never through Sentry directly: a test keeps every Sentry import inside
 [Appetize](https://appetize.io) streams iPhone, iPad and Android devices to
 the browser, and `tool/appetize_screenshots.sh` takes the store screenshots
 there: onboarding with the PIN 1111, "Beispiel-Kacheln laden", then the
-home screen, a series, an ARD show, the player and "Kacheln verwalten".
+parent area's start page, "Kacheln verwalten" and the ARD Sounds tab of
+"Inhalte entdecken", and on the kid's side the home screen, a series, an
+ARD show, the player and the home screen again with the bar of the episode
+that plays.
 They land in `build/screenshots/<device>/`. You need `APPETIZE_API_TOKEN` in
 `.env`, and the plan has 30 minutes a month, about three minutes per run.
 

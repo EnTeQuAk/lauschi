@@ -34,6 +34,14 @@ shot() {
   echo "$out/$1.png"
 }
 
+# Waits until the text shows up, then lets the images settle before the shot.
+shot_when() {
+  appetize screenshot "$out/.wait.png" --timeout 60000 --select-text "$2" >/dev/null
+  rm -f "$out/.wait.png"
+  sleep "${3:-3}"
+  shot "$1"
+}
+
 pin() { for _ in 1 2 3 4; do tap 1; done; }
 
 # Android's navigation bar has a "Zurück" button of its own, so a back
@@ -82,12 +90,17 @@ appetize screenshot "$out/.loaded.png" --timeout 240000 \
   --select-text '/^(Beispiel-Kacheln geladen|Laden fehlgeschlagen.*)$/' >/dev/null
 rm -f "$out/.loaded.png"
 back
-tap '/Kacheln verwalten/'
-shot 04_tiles
-back
-tap 'Eltern-Bereich verlassen'
 
-shot 01_home
+# The parent area: its start page, the tiles and the free ARD shows.
+shot_when 07_parent '/Kacheln verwalten/'
+tap '/Kacheln verwalten/'
+shot_when 04_tiles '/Pettersson/'
+tap 'Hörspiel hinzufügen'
+shot_when 09_discover_ard '/alle sendungen/i' 5
+
+# The kid's side, from a fresh start of the app.
+appetize app restart >/dev/null
+shot_when 01_home '/^Bibi Blocksberg,/'
 tap '/^Bibi Blocksberg,/'
 shot 02_series
 back
@@ -99,3 +112,10 @@ appetize tap --select-position "$first_tile" >/dev/null
 sleep 5
 appetize screenshot "$out/03_player.png" >/dev/null
 echo "$out/03_player.png"
+
+# Home again, now with the bar of the episode that plays.
+back
+back
+sleep 2
+appetize screenshot "$out/01_home_playing.png" >/dev/null
+echo "$out/01_home_playing.png"
