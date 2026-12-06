@@ -4,13 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lauschi/core/apple_music/apple_music_catalog_source.dart';
 import 'package:lauschi/core/apple_music/apple_music_session.dart';
 import 'package:lauschi/core/database/tile_repository.dart';
-import 'package:lauschi/core/feature_flags.dart';
 import 'package:lauschi/core/providers/provider_registry.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/spotify/spotify_catalog_source.dart';
 import 'package:lauschi/core/spotify/spotify_session.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
-import 'package:lauschi/features/parent/sample_tiles.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/screen.dart';
 import 'package:lauschi/features/parent/screens/discover_screen.dart';
 
@@ -277,9 +275,6 @@ class _AppleMusicTab extends ConsumerWidget {
           ref.read(appleMusicSessionProvider.notifier).api,
         ),
       ),
-      AppleMusicUnauthenticated() || AppleMusicError()
-          when FeatureFlags.enableSampleTiles =>
-        _SampleCatalogBrowse(autoAssignTileId: autoAssignTileId),
       AppleMusicUnauthenticated() ||
       AppleMusicError() => _ProviderConnectPrompt(
         type: ProviderType.appleMusic,
@@ -295,33 +290,6 @@ class _AppleMusicTab extends ConsumerWidget {
         },
       ),
     };
-  }
-}
-
-// WORKAROUND: tester builds browse the Apple Music catalog with the
-// published developer token when nobody is signed in, so the store
-// screenshots can show it. Temporary, reverted once they are taken.
-class _SampleCatalogBrowse extends StatelessWidget {
-  const _SampleCatalogBrowse({this.autoAssignTileId});
-
-  final String? autoAssignTileId;
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: sampleTilesSource(),
-      builder: (context, snapshot) {
-        final source = snapshot.data;
-        if (source == null) {
-          return const _ProviderLoadingIndicator(type: ProviderType.appleMusic);
-        }
-        return BrowseCatalogScreen(
-          embedded: true,
-          autoAssignTileId: autoAssignTileId,
-          catalogSource: source,
-        );
-      },
-    );
   }
 }
 
