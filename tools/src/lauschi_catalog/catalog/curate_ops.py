@@ -296,14 +296,13 @@ def build_metadata_prompt(
     line_of: str | None = None,
     sibling_titles: Sequence[str] = (),
     shipped_titles: Sequence[str] = (),
-    pattern: str | list[str] | None = None,
 ) -> str:
     """Assemble the metadata agent's user prompt. Pure.
 
     The sample is drawn from the whole artist page. Where the catalog has
     an entry for the series, the prompt states what it holds: the root a
     split-off line came from (``line_of``), the other entries on the
-    page, the titles the series ships and its pattern. Without them a
+    page and the titles the series ships. Without them a
     line of a shared page cannot tell its own albums from the root's.
     """
     prompt = f"Series: {query!r}\nProviders: {provider_list}\n"
@@ -326,16 +325,6 @@ def build_metadata_prompt(
         prompt += (
             f"The catalog ships {len(own)} {titles} in this series today{among}:\n"
             + "".join(f"  - {t}\n" for t in shown)
-        )
-    if pattern:
-        # One regex per line as it is typed: a printed list doubles every
-        # backslash.
-        patterns = [pattern] if isinstance(pattern, str) else pattern
-        prompt += (
-            "The catalog holds an episode_pattern for this series. The run numbers "
-            "its albums with it whatever you return, so leave episode_pattern "
-            "empty and skip the pattern check:\n"
-            + "".join(f"  {p}\n" for p in patterns)
         )
     return f"{prompt}Sample albums (title | tracks | release_date):\n{sample_lines}"
 
@@ -2203,16 +2192,6 @@ def _series_names(meta: "SeriesMetadata", entry: "CatalogEntry | None") -> list[
     return [meta.title, *(entry.aliases if entry else [])]
 
 
-def _pattern_for_run(
-    entry_pattern: str | list[str] | None, proposed: str | list[str] | None
-) -> str | list[str] | None:
-    """The pattern a run works with: the entry's own pattern from
-    series.json when it has one, else the metadata agent's proposal.
-    The catalog pattern is a fact; the agent proposes only where there
-    is none yet."""
-    return entry_pattern if entry_pattern else proposed
-
-
 #: Share of the series' own titles an episode pattern must number. Below
 #: it the pattern misses its own line, and "no pattern" is the honest
 #: answer for a line of named titles.
@@ -2333,10 +2312,6 @@ def _build_metadata_agent(
         ctx: RunContext[CurateDeps], meta: SeriesMetadata
     ) -> SeriesMetadata:
         """Post-output validation: the pattern was tested and fits."""
-        if ctx.deps.pattern:
-            # The run keeps the catalog's pattern, so a proposal is not used
-            # and there is nothing to hold it to.
-            return meta
         titles = ctx.deps.coverage_titles or ctx.deps.titles
         problem = metadata_problem(
             meta.episode_pattern, titles, checks=ctx.deps._pattern_check_count
@@ -3148,7 +3123,6 @@ async def _run_large(
         providers=providers,
         titles=all_titles,
         coverage_titles=coverage_titles(catalog_entry, all_titles),
-        pattern=entry_pattern,
         on_progress=on_progress,
     )
     if catalog_entry is not None and entry_pattern:
@@ -3175,7 +3149,6 @@ async def _run_large(
             line_of=line_of,
             sibling_titles=sibling_titles,
             shipped_titles=shipped_titles(catalog_entry),
-            pattern=entry_pattern,
         )
         meta = await _run_with_retry(
             lambda: asyncio.wait_for(
@@ -3260,12 +3233,6 @@ async def _run_large(
         discography_span_years=discography_span_years,
         page_reference=page_reference,
     )
-    if entry_pattern and entry_pattern != meta.episode_pattern:
-        on_progress(
-            f"  Pattern from series.json: {entry_pattern!r} "
-            f"(the agent proposed {meta.episode_pattern!r}).\n"
-        )
-    meta.episode_pattern = _pattern_for_run(entry_pattern, meta.episode_pattern)
     shared_deps = CurateDeps(
         providers=providers,
         pattern=meta.episode_pattern,

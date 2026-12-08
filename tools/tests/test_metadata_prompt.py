@@ -5,9 +5,8 @@ and nothing else. Most of them were the main series' episodes, and
 nothing said so. In a full run DeepSeek V4 Pro reasoned in circles over
 that in seven series ("the series is the Adventskalender, but the samples
 are main episodes") until its output budget was gone, and the series was
-lost. The main series, the other entries on the page, the titles the
-series ships and its pattern are all in the catalog before the agent
-starts.
+lost. The main series, the other entries on the page and the titles the
+series ships are all in the catalog before the agent starts.
 """
 
 import pytest
@@ -103,38 +102,18 @@ def test_a_long_series_shows_titles_spread_over_what_it_ships() -> None:
     assert int(listed[-1].split()[2].rstrip(":")) > 180
 
 
-def test_the_catalog_pattern_is_stated_as_settled() -> None:
-    """A list printed by Python doubles every backslash, so each regex
-    is printed as it is typed."""
-    prompt = _prompt(pattern=[r"^(\d{3})/", r"^Folge (\d+):"])
-    assert (
-        "The catalog holds an episode_pattern for this series. The run numbers "
-        "its albums with it whatever you return, so leave episode_pattern "
-        "empty and skip the pattern check:\n"
-        "  ^(\\d{3})/\n"
-        "  ^Folge (\\d+):\n"
-    ) in prompt
-    assert "\\\\d" not in prompt
-
-
-def test_a_single_catalog_pattern_is_printed_the_same_way() -> None:
-    assert "the pattern check:\n  ^Folge (\\d+):\n" in _prompt(pattern=r"^Folge (\d+):")
-
-
 def test_the_facts_come_before_the_sample() -> None:
     prompt = _prompt(
         series_id="hexe_lilli_erstleser",
         line_of="Hexe Lilli",
         sibling_titles=["Hexe Lilli"],
         shipped_titles=["Feiert Geburtstag"],
-        pattern=r"^Folge (\d+):",
     )
     order = [
         prompt.index("Its catalog id"),
         prompt.index("split off from"),
         prompt.index("also carry"),
         prompt.index("The catalog ships"),
-        prompt.index("episode_pattern"),
         prompt.index("Sample albums"),
     ]
     assert order == sorted(order)
@@ -236,41 +215,6 @@ async def test_a_run_tells_the_agent_what_the_catalog_holds(
         "The catalog ships 1 title in this series today:\n  - Folge 1: Geburtstag\n"
     ) in prompt
     assert "  - Hexe Lilli zaubert | " in prompt
-
-
-@pytest.mark.anyio
-async def test_a_series_with_a_catalog_pattern_is_not_asked_for_one() -> None:
-    """The run keeps the catalog's pattern, so a proposal is thrown away.
-    Checking it anyway cost GLM-5.3 the Erstleser line of Hexe Lilli: the
-    catalog's pattern numbers 3 of its 17 titles, the agent returned it as
-    told, and the check refused it three times."""
-    catalog_pattern = r"^Folge (\d+): .*\(Erstlesergeschichten\)"
-
-    def answer(_messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
-        return ModelResponse(
-            parts=[
-                ToolCallPart(
-                    info.output_tools[0].name,
-                    {
-                        "id": "hexe_lilli_erstleser",
-                        "title": "Hexe Lilli: Erstlesergeschichten",
-                        "episode_pattern": catalog_pattern,
-                    },
-                )
-            ]
-        )
-
-    agent = curate_ops._build_metadata_agent(FunctionModel(answer))
-    deps = CurateDeps(
-        providers=[],
-        titles=["Feiert Geburtstag", "Zaubert Hausaufgaben"],
-        coverage_titles=["Feiert Geburtstag", "Zaubert Hausaufgaben"],
-        pattern=catalog_pattern,
-    )
-
-    result = await agent.run("Series: 'Hexe Lilli: Erstlesergeschichten'", deps=deps)
-
-    assert result.output.title == "Hexe Lilli: Erstlesergeschichten"
 
 
 @pytest.mark.anyio

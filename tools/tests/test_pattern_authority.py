@@ -7,7 +7,7 @@ fixed pattern in the catalog was overwritten on apply and four
 title-borne numbers went missing again.
 """
 
-from lauschi_catalog.catalog.curate_ops import _pattern_for_run, pattern_update_impact
+from lauschi_catalog.catalog.curate_ops import pattern_update_impact
 
 INCLUDED = [
     "Alles über Laster (Wieso? Weshalb? Warum? Folge 38",
@@ -15,15 +15,6 @@ INCLUDED = [
 ]
 FIXED = r"\(Wieso\? Weshalb\? Warum\? Folge\s*(\d+)"
 STRICT = r"\(Wieso\? Weshalb\? Warum\? Folge\s*(\d+)\)"
-
-
-def test_the_entry_pattern_wins_over_the_proposal():
-    assert _pattern_for_run(FIXED, STRICT) == FIXED
-
-
-def test_without_an_entry_pattern_the_proposal_is_used():
-    assert _pattern_for_run(None, STRICT) == STRICT
-    assert _pattern_for_run("", None) is None
 
 
 def test_a_revision_of_a_catalog_pattern_may_not_lose_numbers():

@@ -5,7 +5,7 @@ You receive:
 - Provider list with artist IDs
 - What the catalog holds for the series, where it has an entry: its id, the
   series it was split off from, the other catalog entries on its artist
-  pages, the titles it ships today, its episode_pattern
+  pages, the titles it ships today
 - Sample albums (title | total_tracks | release_date), drawn from the whole
   artist page
 
@@ -38,10 +38,6 @@ pattern causes those albums to be excluded as unmatched.
 `episode_pattern=None`.
 
 **Workflow (hoerspiel only):**
-
-Where the prompt gives the catalog's episode_pattern, the pattern is
-settled: the run numbers the albums with it. Leave `episode_pattern` empty
-and skip the steps below.
 
 Step 1: Infer candidate patterns from the series' own titles (the titles it
 ships today, or the sample for a series that ships nothing yet). Look for
