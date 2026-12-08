@@ -2172,6 +2172,25 @@ def _name_as_catalog(
     meta.aliases = list(entry.aliases)
 
 
+def _metadata_of_entry(
+    entry: "CatalogEntry", existing_curation: dict | None
+) -> "SeriesMetadata":
+    """The metadata of a series the catalog holds with its pattern.
+
+    Id, title, aliases and pattern are the entry's. The age note and the
+    curator's notes stay as the last run wrote them.
+    """
+    prior = existing_curation or {}
+    return SeriesMetadata(
+        id=entry.id,
+        title=entry.title,
+        aliases=list(entry.aliases),
+        episode_pattern=entry.episode_pattern,
+        age_note=prior.get("age_note") or "",
+        curator_notes=prior.get("curator_notes") or "",
+    )
+
+
 def _series_names(meta: "SeriesMetadata", entry: "CatalogEntry | None") -> list[str]:
     """The names `core_title` strips from the album titles of a run.
 
@@ -3124,15 +3143,6 @@ async def _run_large(
             years.append(int(str(rd)[:4]))
     discography_span_years = (max(years) - min(years)) if len(years) >= 2 else None
 
-    sample_albums = _stratified_sample(all_albums, 40)
-    provider_list = ", ".join(f"{k}: {v}" for k, v in artist_ids.items())
-
-    metadata_agent = _build_metadata_agent(
-        model,
-        model_name=model_name,
-        content_type=content_type,
-        discography_span_years=discography_span_years,
-    )
     entry_pattern = catalog_entry.episode_pattern if catalog_entry else None
     meta_deps = CurateDeps(
         providers=providers,
@@ -3141,31 +3151,42 @@ async def _run_large(
         pattern=entry_pattern,
         on_progress=on_progress,
     )
-    sample_lines = "\n".join(
-        f"  - {a['name']} | {a['total_tracks']} tracks | {a.get('release_date') or '?'}"
-        for a in sample_albums
-    )
-    metadata_prompt = build_metadata_prompt(
-        query=query,
-        provider_list=provider_list,
-        sample_lines=sample_lines,
-        series_id=catalog_entry.id if catalog_entry else None,
-        line_of=line_of,
-        sibling_titles=sibling_titles,
-        shipped_titles=shipped_titles(catalog_entry),
-        pattern=entry_pattern,
-    )
-    meta = await _run_with_retry(
-        lambda: asyncio.wait_for(
-            _run_agent(metadata_agent, metadata_prompt, deps=meta_deps),
-            timeout=timeout,
-        ),
-        phase="metadata",
-        on_progress=on_progress,
-    )
-
-    if catalog_entry is not None:
-        _name_as_catalog(meta, catalog_entry, on_progress)
+    if catalog_entry is not None and entry_pattern:
+        # Name and pattern are the catalog's, the agent would only add notes.
+        meta = _metadata_of_entry(catalog_entry, existing_curation)
+        on_progress("  The catalog holds the series and its pattern.\n")
+    else:
+        metadata_agent = _build_metadata_agent(
+            model,
+            model_name=model_name,
+            content_type=content_type,
+            discography_span_years=discography_span_years,
+        )
+        sample_lines = "\n".join(
+            f"  - {a['name']} | {a['total_tracks']} tracks | "
+            f"{a.get('release_date') or '?'}"
+            for a in _stratified_sample(all_albums, 40)
+        )
+        metadata_prompt = build_metadata_prompt(
+            query=query,
+            provider_list=", ".join(f"{k}: {v}" for k, v in artist_ids.items()),
+            sample_lines=sample_lines,
+            series_id=catalog_entry.id if catalog_entry else None,
+            line_of=line_of,
+            sibling_titles=sibling_titles,
+            shipped_titles=shipped_titles(catalog_entry),
+            pattern=entry_pattern,
+        )
+        meta = await _run_with_retry(
+            lambda: asyncio.wait_for(
+                _run_agent(metadata_agent, metadata_prompt, deps=meta_deps),
+                timeout=timeout,
+            ),
+            phase="metadata",
+            on_progress=on_progress,
+        )
+        if catalog_entry is not None:
+            _name_as_catalog(meta, catalog_entry, on_progress)
 
     # Discovery artist IDs are the ground truth. The metadata model no
     # longer has access to provider_artist_ids so it cannot override

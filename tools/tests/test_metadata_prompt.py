@@ -161,7 +161,6 @@ async def _run_the_line(
         "Hexe Lilli: Erstlesergeschichten",
         spotify=["a1"],
         split_from="hexe_lilli",
-        episode_pattern=r"^Folge (\d+):",
     )
     line.providers["spotify"].albums = [{"id": "s1", "title": "Folge 1: Geburtstag"}]
     monkeypatch.setattr(curate_ops, "load_catalog", lambda: [main, line])
@@ -236,7 +235,6 @@ async def test_a_run_tells_the_agent_what_the_catalog_holds(
     assert (
         "The catalog ships 1 title in this series today:\n  - Folge 1: Geburtstag\n"
     ) in prompt
-    assert "the pattern check:\n  ^Folge (\\d+):\n" in prompt
     assert "  - Hexe Lilli zaubert | " in prompt
 
 

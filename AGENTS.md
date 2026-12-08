@@ -108,11 +108,13 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    record. Per series: provider discovery (artist IDs from series.json,
    search fallback), prefetch of album details, a metadata agent, batched
    album decisions (~30 per batch), a finalize agent (episode pattern, series
-   facts). The metadata agent samples the whole artist page, so its prompt
-   states what the catalog holds for the series: its id, the series it was
-   split from, the other entries on the page, the titles it ships and its
-   pattern. The entry's `episode_pattern` in series.json is the run's pattern;
-   the agents propose one only where there is none and may extend a catalog
+   facts). The metadata agent runs only for a series the catalog does not
+   hold or that has no `episode_pattern` yet, since the catalog has the rest.
+   It samples the whole artist page, so its prompt states what the catalog
+   holds for the series: its id, the series it was split from, the other
+   entries on the page and the titles it ships. The entry's
+   `episode_pattern` in series.json is the run's pattern; the agents
+   propose one only where there is none and may extend a catalog
    pattern, not narrow it. Episode numbers come from the title pattern, the
    track names, or the same album on the other provider; nothing else. The
    one exception is a number a person sets in the web UI, where a store
