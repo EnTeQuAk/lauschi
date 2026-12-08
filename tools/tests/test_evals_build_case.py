@@ -250,13 +250,28 @@ class TestDecidedRows:
 
         assert [row["album_id"] for row in rows] == ["own"]
 
+    def test_a_decision_carries_the_songs_it_is_given(self) -> None:
+        rows = decided_rows(
+            entry("rolf"),
+            self.CURATION,
+            {("spotify", "asked")},
+            songs={("spotify", "own"): ["Starke Kinder", "Tip Tap"]},
+        )
+
+        assert {row["album_id"]: row.get("songs") for row in rows} == {
+            "own": ["Starke Kinder", "Tip Tap"],
+            "other": None,
+            "by-hand": None,
+        }
+
 
 class TestDump:
     CASE = {
         "question": "?",
         "series": {"id": "s", "ships": [["spotify", "a"], ["spotify", "b"]]},
         "decided": [
-            {"album_id": "a", "title": "Folge 1 [Remaster] {x}", "include": True}
+            {"album_id": "a", "title": "Folge 1 [Remaster] {x}", "include": True},
+            {"album_id": "c", "title": "Lieder", "include": True, "songs": ["A", "B"]},
         ],
         "albums": [
             {
@@ -282,6 +297,18 @@ class TestDump:
 
         assert '    {"name": "Teil 1", "duration_ms": 1},' in lines
         assert '   ["spotify", "a"],' in lines
+
+    def test_a_decided_row_takes_one_line_whatever_its_title_and_songs(self) -> None:
+        lines = dump(self.CASE).splitlines()
+
+        assert (
+            '  {"album_id": "a", "title": "Folge 1 [Remaster] {x}", "include": true},'
+            in lines
+        )
+        assert (
+            '  {"album_id": "c", "title": "Lieder", "include": true, '
+            '"songs": ["A", "B"]}' in lines
+        )
 
 
 def test_evidence_from_two_brands_names_the_brand() -> None:

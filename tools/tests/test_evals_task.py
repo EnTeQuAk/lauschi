@@ -324,3 +324,51 @@ async def test_a_series_with_a_page_of_its_own_is_not(
     await run_batch_curation(inp, model=FunctionModel(script))
 
     assert "public reference index\n<line" not in script.instructions
+
+
+ROLF = SeriesContext(id="rolf", title="Rolf Zuckowski", content_type="music")
+
+
+def _single(album_id: str, song: str) -> dict[str, object]:
+    return {
+        "provider": "spotify",
+        "id": album_id,
+        "title": f"{song} - Single",
+        "release_date": "2020-01-01",
+        "total_tracks": 1,
+        "album_type": "single",
+        "tracks": [{"name": song, "duration_ms": 180000}],
+    }
+
+
+_LEFT_OUT = {"include": False, "exclude_reason": "music_single", "confidence": "high"}
+
+
+async def test_a_music_single_ships_when_no_album_has_its_song() -> None:
+    script = _Script([_decide("kita", **_LEFT_OUT)])
+    inp = BatchInput(series=ROLF, albums=[_single("kita", "Kita ist mehr")])
+
+    result = await run_batch_curation(inp, model=FunctionModel(script))
+
+    assert result.albums[0].include is True
+    assert result.albums[0].decided_by == "only_release"
+
+
+async def test_a_music_single_stays_out_when_an_album_decided_before_has_its_song() -> (
+    None
+):
+    """Only the batch's albums come with full details. The songs of the
+    albums decided before are in the case too, as on a real run's page."""
+    script = _Script([_decide("kita", **_LEFT_OUT)])
+    inp = BatchInput(
+        series=ROLF,
+        albums=[_single("kita", "Kita ist mehr")],
+        decided=[
+            _decided("schule", "Neue Schule", songs=["Kita ist mehr", "Hallo"]),
+        ],
+    )
+
+    result = await run_batch_curation(inp, model=FunctionModel(script))
+
+    by = {d.album_id: d for d in result.albums}
+    assert by["kita"].include is False

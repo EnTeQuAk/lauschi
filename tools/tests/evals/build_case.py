@@ -168,12 +168,15 @@ def decided_rows(
     curation_albums: list[dict[str, Any]],
     asked: set[tuple[str, str]],
     reopened: str | None = None,
+    songs: Mapping[tuple[str, str], list[str]] | None = None,
 ) -> list[dict[str, Any]]:
     """What the run has decided before the batch: the curation's rows
     that are not asked. A sub-series brings only what it includes, since
     it inherits no decision from the main series. ``reopened`` is a regex
     over the title for decisions the case treats as open again, so they
-    do not reach the model as settled."""
+    do not reach the model as settled. ``songs`` holds an album's track
+    names, which a music series needs to tell whether a single's song is
+    on an album."""
     rows: list[dict[str, Any]] = []
     for album in curation_albums:
         if (album["provider"], album["album_id"]) in asked:
@@ -196,6 +199,8 @@ def decided_rows(
                 row["notes"] = album["notes"]
         if album.get("decided_by") == "operator":
             row["decided_by"] = "operator"
+        if songs and (key := (album["provider"], album["album_id"])) in songs:
+            row["songs"] = songs[key]
         rows.append(row)
     return rows
 
@@ -231,14 +236,52 @@ def _page(
 def dump(case: dict[str, Any]) -> str:
     """The case as JSON a diff can be read in: indented, with a track, a
     decided row and a shipped album each on one line."""
-    text = json.dumps(case, ensure_ascii=False, indent=1)
-    flat = re.compile(r"[\[{]\n\s+([^\[\]{}]*?)\n\s+[\]}]")
+    return _dump(case, 0) + "\n"
 
-    def one_line(match: re.Match[str]) -> str:
-        opening, closing = match.group(0)[0], match.group(0)[-1]
-        return opening + re.sub(r"\n\s+", " ", match.group(1)) + closing
 
-    return flat.sub(one_line, text) + "\n"
+def _scalar(value: Any) -> bool:
+    return not isinstance(value, dict | list)
+
+
+def _one_line(value: Any) -> bool:
+    """A list of plain values, or a dict of plain values and such lists."""
+    if isinstance(value, list):
+        return all(_scalar(item) for item in value)
+    if isinstance(value, dict):
+        return all(
+            _scalar(v) or _one_line(v) and isinstance(v, list) for v in value.values()
+        )
+    return True
+
+
+def _dump(value: Any, depth: int) -> str:
+    if _one_line(value):
+        return json.dumps(value, ensure_ascii=False)
+    pad, end = " " * (depth + 1), " " * depth
+    if isinstance(value, dict):
+        items = [
+            f"{pad}{json.dumps(key, ensure_ascii=False)}: {_dump(item, depth + 1)}"
+            for key, item in value.items()
+        ]
+        return "{\n" + ",\n".join(items) + f"\n{end}}}"
+    items = [pad + _dump(item, depth + 1) for item in value]
+    return "[\n" + ",\n".join(items) + f"\n{end}]"
+
+
+def _songs(
+    entry: CatalogEntry,
+    curation_albums: list[dict[str, Any]],
+    providers: list[CatalogProvider],
+) -> dict[tuple[str, str], list[str]]:
+    """The track names of every album in a music series' curation."""
+    if entry.content_type != "music":
+        return {}
+    songs: dict[tuple[str, str], list[str]] = {}
+    for provider in providers:
+        ids = [a["album_id"] for a in curation_albums if a["provider"] == provider.name]
+        for album_id, album in provider.album_details_many(ids).items():
+            songs[(provider.name, album_id)] = [t.name for t in album.tracks]
+    return songs
 
 
 def _today(album: dict[str, Any] | None) -> str:
@@ -352,7 +395,13 @@ def main() -> None:
             asked_keys,
             albums_left_by_lines(entry.id),
         ),
-        "decided": decided_rows(entry, curation, asked_keys, args.reopen),
+        "decided": decided_rows(
+            entry,
+            curation,
+            asked_keys,
+            args.reopen,
+            songs=_songs(entry, curation, providers),
+        ),
         "albums": albums,
     }
     out.parent.mkdir(exist_ok=True)

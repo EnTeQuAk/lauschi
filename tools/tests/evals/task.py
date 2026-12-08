@@ -98,7 +98,8 @@ class BatchInput:
     albums: list[dict]
     #: curation records (album_id, provider, title, include, episode_num,
     #: exclude_reason, release_date) of the albums decided before this
-    #: batch. For a sub-series these are the albums it ships.
+    #: batch. For a sub-series these are the albums it ships. A music
+    #: series' rows also carry ``songs``, the album's track names.
     decided: list[dict] = field(default_factory=list)
 
 
@@ -181,7 +182,17 @@ async def run_batch_curation(
         entry=series.entry(),
         line_of=series.main_series_title,
         series_names=[series.title, *series.aliases],
-        seen_details=seen_details,
+        # A real run has every album's tracks, and a music single ships
+        # only when no album has its song.
+        seen_details=seen_details
+        | {
+            f"{row['provider']}:{row['album_id']}": {
+                "tracks": [{"name": song} for song in row["songs"]]
+            }
+            for row in inp.decided
+            if "songs" in row
+        },
+        content_type=series.content_type,
     )
     return BatchResult(
         albums=[
