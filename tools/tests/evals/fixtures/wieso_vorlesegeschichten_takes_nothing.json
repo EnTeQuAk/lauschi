@@ -563,11 +563,7 @@
    "tracks": [
     {"name": "Meine fünf Sinne", "duration_ms": 142000, "track_number": null}
    ],
-   "expect": {
-    "include": false,
-    "exclude_reason": ["sub_series_bleed", "music_single"],
-    "source": "by hand: a single song of two minutes, the reference index does not list it"
-   }
+   "expect": {"include": false, "exclude_reason": ["sub_series_bleed", "music_single"], "source": "by hand: a single song of two minutes, the reference index does not list it"}
   }
  ]
 }

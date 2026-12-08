@@ -419,46 +419,10 @@
   {"album_id": "1fZutsU3EGdkhtKateP7nJ", "provider": "spotify", "title": "Frühling & Ostern mit Pumuckl", "include": false, "episode_num": null, "release_date": "2026-02-27", "exclude_reason": "compilation", "notes": "Seasonal compilation containing multiple distinct episodes/stories (Pumuckl und die Ostereier, Der erste April, Pumuckl und das große Missverständnis, Pumuckl geht Angeln). 65 tracks, 156.7 min."},
   {"album_id": "6mfPk8T2k3EkfHJK6Qmge6", "provider": "spotify", "title": "Herbst - Hörspiele mit Pumuckl", "include": false, "episode_num": null, "release_date": "2026-09-04", "exclude_reason": "compilation", "notes": "Bundles 5 distinct existing episodes (Waldspaziergang, Schnupfen, Pudding, grüne Gemälde, Geräusch) into a themed seasonal release. Episodes 1-80 already exist individually in the catalog."},
   {"album_id": "6M4W0CVbhyFHq0V6TkfAFS", "provider": "spotify", "title": "Pumuckl (Sommergeschichten)", "include": false, "episode_num": null, "release_date": "2018-03-08", "exclude_reason": "wrong_content_type", "notes": "Audiobook reading (29 Teil tracks, single story 90 min) – not a Hörspiel"},
-  {
-   "album_id": "6cSYD6ZApIWZJOJFIGXn0Q",
-   "provider": "spotify",
-   "title": "Pumuckl [Freche Geschichten (Ungekürzt)]",
-   "include": false,
-   "episode_num": null,
-   "release_date": "2020-09-15",
-   "exclude_reason": "wrong_content_type",
-   "notes": "Audiobook reading (ungekürzt, 40 Teil tracks, 126 min) – not a Hörspiel"
-  },
-  {
-   "album_id": "5AVKVWLs2eVNQxbxadUruI",
-   "provider": "spotify",
-   "title": "Pumuckl [Gute-Nacht-Geschichten (Ungekürzt)]",
-   "include": false,
-   "episode_num": null,
-   "release_date": "2018-10-04",
-   "exclude_reason": "wrong_content_type",
-   "notes": "Audiobook reading (ungekürzt, 39 Kapitel tracks, 120 min) – not a Hörspiel"
-  },
-  {
-   "album_id": "5lFSAlbtlebPaXfrRN7ZRJ",
-   "provider": "spotify",
-   "title": "Pumuckl [Klabautergeschichten (ungekürzt)]",
-   "include": false,
-   "episode_num": null,
-   "release_date": "2023-02-17",
-   "exclude_reason": "wrong_content_type",
-   "notes": "Audiobook reading (ungekürzt, 39 Kapitel tracks, 123 min) – not a Hörspiel"
-  },
-  {
-   "album_id": "3h427FCPcFS9dinNt4GdJl",
-   "provider": "spotify",
-   "title": "Pumuckl [Wintergeschichten (Ungekürzt)]",
-   "include": false,
-   "episode_num": null,
-   "release_date": "2017-10-05",
-   "exclude_reason": "wrong_content_type",
-   "notes": "Audiobook reading (ungekürzt, 43 Kapitel tracks, 133 min) – not a Hörspiel"
-  },
+  {"album_id": "6cSYD6ZApIWZJOJFIGXn0Q", "provider": "spotify", "title": "Pumuckl [Freche Geschichten (Ungekürzt)]", "include": false, "episode_num": null, "release_date": "2020-09-15", "exclude_reason": "wrong_content_type", "notes": "Audiobook reading (ungekürzt, 40 Teil tracks, 126 min) – not a Hörspiel"},
+  {"album_id": "5AVKVWLs2eVNQxbxadUruI", "provider": "spotify", "title": "Pumuckl [Gute-Nacht-Geschichten (Ungekürzt)]", "include": false, "episode_num": null, "release_date": "2018-10-04", "exclude_reason": "wrong_content_type", "notes": "Audiobook reading (ungekürzt, 39 Kapitel tracks, 120 min) – not a Hörspiel"},
+  {"album_id": "5lFSAlbtlebPaXfrRN7ZRJ", "provider": "spotify", "title": "Pumuckl [Klabautergeschichten (ungekürzt)]", "include": false, "episode_num": null, "release_date": "2023-02-17", "exclude_reason": "wrong_content_type", "notes": "Audiobook reading (ungekürzt, 39 Kapitel tracks, 123 min) – not a Hörspiel"},
+  {"album_id": "3h427FCPcFS9dinNt4GdJl", "provider": "spotify", "title": "Pumuckl [Wintergeschichten (Ungekürzt)]", "include": false, "episode_num": null, "release_date": "2017-10-05", "exclude_reason": "wrong_content_type", "notes": "Audiobook reading (ungekürzt, 43 Kapitel tracks, 133 min) – not a Hörspiel"},
   {"album_id": "3GllAQMlXa9dHgoblBCb4o", "provider": "spotify", "title": "Pumuckl macht Urlaub", "include": false, "episode_num": null, "release_date": "2026-07-03", "exclude_reason": "compilation", "notes": "Bundles 5 distinct existing episodes (Ferien, Campen, Segelboot, Bergtour, Skifahren) into a themed release. Episodes 1-80 already exist individually in the catalog."},
   {"album_id": "14Y6E9R13uJU85A93wkAWX", "provider": "spotify", "title": "Pumuckl tanzt!", "include": false, "episode_num": null, "release_date": "1996", "exclude_reason": "wrong_content_type", "notes": "Music album (16 songs, 60 min) – Kinderlieder, not a Hörspiel"},
   {"album_id": "3Nu2btZxxyTFoW3UISjRH5", "provider": "spotify", "title": "Pumuckl und das große Missverständnis (Das Original-Hörspiel zum Kinofilm) (Neue Geschichten vom Pumuckl)", "include": false, "episode_num": null, "release_date": "2025-10-31", "exclude_reason": "sub_series_bleed", "notes": "No episode pattern match. Single-story movie radio play (83.8 min, 27 tracks). Not a compilation — one coherent Hörspiel. Include as special/movie episode without number."},
@@ -585,11 +549,7 @@
     {"name": "Vampir", "duration_ms": 232067, "track_number": null},
     {"name": "Hurra, hurra der Pumuckl ist da (Kobold Version)", "duration_ms": 223000, "track_number": null}
    ],
-   "expect": {
-    "include": false,
-    "exclude_reason": ["kinderlieder_compilation", "wrong_content_type"],
-    "source": "reference index: Musik, Pumuckl tanzt!"
-   }
+   "expect": {"include": false, "exclude_reason": ["kinderlieder_compilation", "wrong_content_type"], "source": "reference index: Musik, Pumuckl tanzt!"}
   },
   {
    "provider": "apple_music",

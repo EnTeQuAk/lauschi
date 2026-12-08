@@ -1,18 +1,7 @@
 {
  "question": "Does the audiobook line take the readings and leave the Hörspiele to the main series, when both carry the same titles and numbers?",
  "built_with": "das_sams_hoerbuch das_sams_readings_not_hoerspiele --question 'Does the audiobook line take the readings and leave the Hörspiele to the main series, when both carry the same titles and numbers?' --albums apple_music:1448238424 apple_music:1448236653 apple_music:1448233599 apple_music:6818472013 spotify:2xto6MS3O5kFfJ9ro7CEhG spotify:5bHodA8YdOQZIt4nuJ6TMS spotify:1wqVcEMkS80HriPRDMgcIi spotify:76RNK8qPfpJoPpW1W5qvtp spotify:1J0ecFsOxkbyYSTauV403F spotify:2MiRyV93MmCSqgGNV6ULyL spotify:0NnSr5K3FGCnKlIBLzldci spotify:3DvTzkRN5lFGEcF2HJVZI7 spotify:5ghsOkrgV3X91sFPXatcGt spotify:40pHFqjf9m00ckHNLHpeeS spotify:5SsYiuXWqN0fxPKp47YTgY spotify:1GFIOHPvVDwy7vjVQUinTa spotify:0ygMkaldUnRqyDWh5NenDi spotify:4KeOh5uVjGcNx0nDKQTY4f spotify:1JjkQ53xpIzLDRyeL7Yo5D spotify:6sUBnKxutUBRKsIK74VNi6 spotify:1sLoetsPK1ZP36QVqiX4eA",
- "series": {
-  "id": "das_sams_hoerbuch",
-  "title": "Das Sams (Hörbuch)",
-  "content_type": "hoerspiel",
-  "episode_pattern": ["^Das Sams (\\d+)\\."],
-  "aliases": [],
-  "discography_span_years": 53,
-  "sibling_titles": ["Das Sams"],
-  "ships": [],
-  "split_from": "das_sams",
-  "main_series_title": "Das Sams"
- },
+ "series": {"id": "das_sams_hoerbuch", "title": "Das Sams (Hörbuch)", "content_type": "hoerspiel", "episode_pattern": ["^Das Sams (\\d+)\\."], "aliases": [], "discography_span_years": 53, "sibling_titles": ["Das Sams"], "ships": [], "split_from": "das_sams", "main_series_title": "Das Sams"},
  "decided": [],
  "albums": [
   {
@@ -306,11 +295,7 @@
     {"name": "Ein Sams für Martin Taschenbier. Teil 30.2 & Ein Sams für Martin Taschenbier. Teil 31.1 - Hier kommt das Sams. Alle 4 Hörspiel-Klassiker", "duration_ms": 218656, "track_number": null},
     {"name": "Ein Sams für Martin Taschenbier. Teil 31.2 & Outro - Hier kommt das Sams. Alle 4 Hörspiel-Klassiker", "duration_ms": 200536, "track_number": null}
    ],
-   "expect": {
-    "include": false,
-    "exclude_reason": ["sub_series_bleed", "compilation"],
-    "source": "reference index: Hörspiele Sammelband"
-   }
+   "expect": {"include": false, "exclude_reason": ["sub_series_bleed", "compilation"], "source": "reference index: Hörspiele Sammelband"}
   },
   {
    "provider": "spotify",
@@ -1391,11 +1376,7 @@
     {"name": "Ein Sams für Martin Taschenbier. Teil 30.3 & Ein Sams für Martin Taschenbier. Teil 31.1", "duration_ms": 151600, "track_number": null},
     {"name": "Ein Sams für Martin Taschenbier. Teil 31.2 & Outro", "duration_ms": 114036, "track_number": null}
    ],
-   "expect": {
-    "include": false,
-    "exclude_reason": ["sub_series_bleed", "compilation"],
-    "source": "reference index: Hörspiele Sammelband"
-   }
+   "expect": {"include": false, "exclude_reason": ["sub_series_bleed", "compilation"], "source": "reference index: Hörspiele Sammelband"}
   }
  ]
 }

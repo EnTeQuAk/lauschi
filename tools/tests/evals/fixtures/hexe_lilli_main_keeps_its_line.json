@@ -5,10 +5,7 @@
   "id": "hexe_lilli",
   "title": "Hexe Lilli",
   "content_type": "hoerspiel",
-  "episode_pattern": [
-   "^(\\d{3})[/:]",
-   "^Folge (\\d+):(?! im wilden Wilden Westen| zaubert Hausaufgaben| und das wilde Indianerabenteuer| und der Vampir mit dem Wackelzahn| Die Reise nach Mandolan)"
-  ],
+  "episode_pattern": ["^(\\d{3})[/:]", "^Folge (\\d+):(?! im wilden Wilden Westen| zaubert Hausaufgaben| und das wilde Indianerabenteuer| und der Vampir mit dem Wackelzahn| Die Reise nach Mandolan)"],
   "aliases": [],
   "discography_span_years": 28,
   "sibling_titles": ["Hexe Lilli (Kinofilm)", "Hexe Lilli: Erstlesergeschichten"],

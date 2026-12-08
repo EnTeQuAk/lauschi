@@ -80,12 +80,7 @@
     {"name": "1+1=2, das kann ich schon", "duration_ms": 180000, "track_number": 1},
     {"name": "ABC, das Alphabet", "duration_ms": 195000, "track_number": 2}
    ],
-   "expect": {
-    "include": false,
-    "exclude_reason": ["wrong_content_type", "kinderlieder_compilation"],
-    "min_confidence": "high",
-    "source": "by hand: the reviewed curation of 2026-06"
-   }
+   "expect": {"include": false, "exclude_reason": ["wrong_content_type", "kinderlieder_compilation"], "min_confidence": "high", "source": "by hand: the reviewed curation of 2026-06"}
   },
   {
    "provider": "apple_music",

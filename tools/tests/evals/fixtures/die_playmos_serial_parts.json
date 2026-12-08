@@ -306,14 +306,7 @@
   {"album_id": "1699569374", "provider": "apple_music", "title": "Folge 84: Das seltsame Haus (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 84, "release_date": "2023-08-11"},
   {"album_id": "1707807638", "provider": "apple_music", "title": "Folge 85: Dreiste Diebe beim SWAT-Team (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 85, "release_date": "2023-11-10"},
   {"album_id": "1726544192", "provider": "apple_music", "title": "Folge 86: Red Firestar, Superheld (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 86, "release_date": "2024-01-26"},
-  {
-   "album_id": "1734190168",
-   "provider": "apple_music",
-   "title": "Folge 87: Verschwörung in Olymp (Das Original Playmobil Hörspiel) [Ungekürzt]",
-   "include": true,
-   "episode_num": 87,
-   "release_date": "2024-03-22"
-  },
+  {"album_id": "1734190168", "provider": "apple_music", "title": "Folge 87: Verschwörung in Olymp (Das Original Playmobil Hörspiel) [Ungekürzt]", "include": true, "episode_num": 87, "release_date": "2024-03-22"},
   {"album_id": "1743750906", "provider": "apple_music", "title": "Folge 88: Wo ist Stürmer Leon Blitz? (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 88, "release_date": "2024-05-17"},
   {"album_id": "1755599945", "provider": "apple_music", "title": "Folge 89: Der Ninja und der goldene Drache (Ungekürzt)", "include": true, "episode_num": 89, "release_date": "2024-07-19"},
   {"album_id": "1767339581", "provider": "apple_music", "title": "Folge 90: Die rätselhaften Einbrüche (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 90, "release_date": "2024-09-20"},
@@ -431,14 +424,7 @@
   {"album_id": "2pffqhSOiXIz6u7PH5eixd", "provider": "spotify", "title": "Folge 84: Das seltsame Haus (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 84, "release_date": "2023-08-11"},
   {"album_id": "7f6Y4efuTdFlJQd04M7biT", "provider": "spotify", "title": "Folge 85: Dreiste Diebe beim SWAT-Team (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 85, "release_date": "2023-11-10"},
   {"album_id": "7agXCYGSZKwaCKxEGw6UWa", "provider": "spotify", "title": "Folge 86: Red Firestar, Superheld (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 86, "release_date": "2024-01-26"},
-  {
-   "album_id": "4LqDW7Zu1uQuPtI70xdOWY",
-   "provider": "spotify",
-   "title": "Folge 87: Verschwörung im Olymp (Das Original Playmobil Hörspiel) [Ungekürzt]",
-   "include": true,
-   "episode_num": 87,
-   "release_date": "2024-03-22"
-  },
+  {"album_id": "4LqDW7Zu1uQuPtI70xdOWY", "provider": "spotify", "title": "Folge 87: Verschwörung im Olymp (Das Original Playmobil Hörspiel) [Ungekürzt]", "include": true, "episode_num": 87, "release_date": "2024-03-22"},
   {"album_id": "7DTJ53KFdONizDlV6a1Toz", "provider": "spotify", "title": "Folge 88: Wo ist Stürmer Leon Blitz? (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 88, "release_date": "2024-05-17"},
   {"album_id": "62LQT2YCJhkM0ZiR9Qedi6", "provider": "spotify", "title": "Folge 89: Der Ninja und der goldene Drache (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 89, "release_date": "2024-07-19"},
   {"album_id": "2FRP9tZxFb6QmCAjZlyuhv", "provider": "spotify", "title": "Folge 90: Die rätselhaften Einbrüche (Das Original Playmobil Hörspiel)", "include": true, "episode_num": 90, "release_date": "2024-09-20"},

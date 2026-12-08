@@ -5,10 +5,7 @@
   "id": "hexe_lilli_erstlesergeschichten",
   "title": "Hexe Lilli: Erstlesergeschichten",
   "content_type": "hoerspiel",
-  "episode_pattern": [
-   "^(\\d{3})/.*\\(Erstlesergeschichten\\)",
-   "^Folge (\\d+): .*\\(Erstlesergeschichten\\)"
-  ],
+  "episode_pattern": ["^(\\d{3})/.*\\(Erstlesergeschichten\\)", "^Folge (\\d+): .*\\(Erstlesergeschichten\\)"],
   "aliases": ["Hexe Lilli Erstlesergeschichten"],
   "discography_span_years": 28,
   "sibling_titles": ["Hexe Lilli", "Hexe Lilli (Kinofilm)"],

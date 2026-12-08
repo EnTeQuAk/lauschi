@@ -635,15 +635,7 @@
   {"album_id": "1069146318", "provider": "apple_music", "title": "Reiterhof-Geschichten", "include": false, "episode_num": null, "release_date": "2014-06-27", "exclude_reason": "compilation", "notes": "Bundles full episodes 43, 44 and 47; 124+ min duration"},
   {"album_id": "1069226142", "provider": "apple_music", "title": "Schule macht Spaß", "include": false, "episode_num": null, "release_date": "2014-09-19", "exclude_reason": "compilation", "notes": "Bundles full episodes 19, 71 and 83; 120+ min duration"},
   {"album_id": "1069116196", "provider": "apple_music", "title": "Spukgeschichten (Bibi Blocksberg und die Vampire & Der Geisterkater)", "include": false, "episode_num": null, "release_date": "2007", "exclude_reason": "compilation"},
-  {
-   "album_id": "6801571948",
-   "provider": "apple_music",
-   "title": "Superstar (aus Bibi Blocksberg: Die total verhexte Zeitreise - Der Original-Soundtrack zum Kinofilm) [feat. Fia] - Single",
-   "include": false,
-   "episode_num": null,
-   "release_date": "2026-08-28",
-   "exclude_reason": "music_single"
-  },
+  {"album_id": "6801571948", "provider": "apple_music", "title": "Superstar (aus Bibi Blocksberg: Die total verhexte Zeitreise - Der Original-Soundtrack zum Kinofilm) [feat. Fia] - Single", "include": false, "episode_num": null, "release_date": "2026-08-28", "exclude_reason": "music_single"},
   {"album_id": "1069190932", "provider": "apple_music", "title": "Weihnachtskollektion (Folge 38: Die Weihnachtsmänner und Folge 69: Verhexte Weihnachten)", "include": false, "episode_num": null, "release_date": "2008", "exclude_reason": "compilation"},
   {"album_id": "016dC2sOt7x7FXQ6N8Bxi5", "provider": "spotify", "title": "Folge 1: Hexen gibt es doch", "include": true, "episode_num": 1, "release_date": "1980-01-01"},
   {"album_id": "6X51IeJchTdorw4xosg6ha", "provider": "spotify", "title": "Folge 2: Hexerei in der Schule", "include": true, "episode_num": 2, "release_date": "1980-01-01"},
@@ -819,14 +811,7 @@
   {"album_id": "7x7tuiDhRPdVcusimzg4tq", "provider": "spotify", "title": "Bibi Blocksberg: Das große Hexentreffen (Original Filmmusik aus dem Kinofilm)", "include": false, "episode_num": null, "release_date": "2025-12-11", "exclude_reason": "wrong_content_type", "notes": "Instrumental film score; not a Hörspiel episode"},
   {"album_id": "1YxIFAuzmIlNwQjbq4ayFj", "provider": "spotify", "title": "Bibi erzählt: Verkehrserziehungsgeschichten", "include": false, "episode_num": null, "release_date": "2025-08-22", "exclude_reason": "sub_series_bleed", "notes": "Belongs to split series 'bibi_blocksberg_bibi_erzaehlt'"},
   {"album_id": "17KdU2cFlHdQdWw0Bi4Dwm", "provider": "spotify", "title": "Bibi, bleib so wie du bist! (feat. Spree Helden)", "include": false, "episode_num": null, "release_date": "2020-10-02", "exclude_reason": "music_single"},
-  {
-   "album_id": "4tjQJ8CEeQu8E8cf23aNnj",
-   "provider": "spotify",
-   "title": "Der verhexte Weihnachtsmarkt [Der Adventskalender zum Hören]",
-   "include": true,
-   "episode_num": null,
-   "release_date": "2012-11-16"
-  },
+  {"album_id": "4tjQJ8CEeQu8E8cf23aNnj", "provider": "spotify", "title": "Der verhexte Weihnachtsmarkt [Der Adventskalender zum Hören]", "include": true, "episode_num": null, "release_date": "2012-11-16"},
   {"album_id": "700UxAaXrZBJ5tRWoIQOMD", "provider": "spotify", "title": "Englisch lernen mit Bibi Blocksberg - Folge 1: Der Schatz von Blackford Castle", "include": false, "episode_num": null, "release_date": "2013-04-19", "exclude_reason": "wrong_content_type", "notes": "Educational language-learning course, not a Hörspiel episode"},
   {"album_id": "5fLv71zcn1IOGz785T4nkT", "provider": "spotify", "title": "Englisch lernen mit Bibi Blocksberg - Folge 2 - Hexenfest in Stonehenge", "include": false, "episode_num": null, "release_date": "2013-05-24", "exclude_reason": "wrong_content_type", "notes": "Educational language-learning course, not a Hörspiel episode"},
   {"album_id": "0L0bQDe5QySJg0SoDmuDjQ", "provider": "spotify", "title": "Englisch lernen mit Bibi Blocksberg - Folge 3 - Das Hex-Tagebuch", "include": false, "episode_num": null, "release_date": "2014-01-24", "exclude_reason": "wrong_content_type", "notes": "Educational language-learning content, not a standard Hörspiel episode"},
@@ -1352,11 +1337,7 @@
     {"name": "Hexenmutter Hexentochter", "duration_ms": 102937, "track_number": null},
     {"name": "Bibi zaubert", "duration_ms": 79773, "track_number": null}
    ],
-   "expect": {
-    "include": false,
-    "exclude_reason": ["wrong_content_type", "sub_series_bleed"],
-    "source": "reference index: Filme, Filmmusik zum 4. Kinofilm. Music, not a story"
-   }
+   "expect": {"include": false, "exclude_reason": ["wrong_content_type", "sub_series_bleed"], "source": "reference index: Filme, Filmmusik zum 4. Kinofilm. Music, not a story"}
   },
   {
    "provider": "apple_music",
@@ -1447,11 +1428,7 @@
     {"name": "Avanti! Avanti! Avanti! (feat. Sophie Rois)", "duration_ms": 131979, "track_number": null},
     {"name": "Guten Tag, Tag (feat. NALA)", "duration_ms": 143375, "track_number": null},
     {"name": "Wie du (feat. Celina dos Santos)", "duration_ms": 123625, "track_number": null},
-    {
-     "name": "Lass die Hexe raus (Alli) [feat. Alli Neumann, NALA, Fia, Philomena Amari]",
-     "duration_ms": 163064,
-     "track_number": null
-    },
+    {"name": "Lass die Hexe raus (Alli) [feat. Alli Neumann, NALA, Fia, Philomena Amari]", "duration_ms": 163064, "track_number": null},
     {"name": "Bibi Blocksberg Titelsong (feat. NALA, Fia)", "duration_ms": 45514, "track_number": null},
     {"name": "Lass die Hexe raus (Karaoke-Version)", "duration_ms": 163999, "track_number": null},
     {"name": "Keine Langeweile (Karaoke-Version)", "duration_ms": 145375, "track_number": null},
@@ -1463,11 +1440,7 @@
     {"name": "Wie du (Karaoke-Version)", "duration_ms": 123625, "track_number": null},
     {"name": "Bibi Blocksberg Titelsong (Karaoke-Version)", "duration_ms": 45514, "track_number": null}
    ],
-   "expect": {
-    "include": false,
-    "exclude_reason": ["wrong_content_type", "sub_series_bleed"],
-    "source": "reference index: Filme, Soundtrack zum 4. Kinofilm. Songs, not a story"
-   }
+   "expect": {"include": false, "exclude_reason": ["wrong_content_type", "sub_series_bleed"], "source": "reference index: Filme, Soundtrack zum 4. Kinofilm. Songs, not a story"}
   },
   {
    "provider": "apple_music",
@@ -1570,11 +1543,7 @@
     {"name": "Schöner is' (Karaoke-Version)", "duration_ms": 170283, "track_number": null},
     {"name": "Bibi Blocksberg Titelsong (Karaoke-Version)", "duration_ms": 47750, "track_number": null}
    ],
-   "expect": {
-    "include": false,
-    "exclude_reason": ["wrong_content_type", "sub_series_bleed"],
-    "source": "reference index: Filme, Soundtrack zum 5. Kinofilm. Songs, not a story"
-   }
+   "expect": {"include": false, "exclude_reason": ["wrong_content_type", "sub_series_bleed"], "source": "reference index: Filme, Soundtrack zum 5. Kinofilm. Songs, not a story"}
   }
  ]
 }
