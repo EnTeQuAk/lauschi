@@ -5,8 +5,8 @@ import pytest
 from pydantic_ai.messages import (
     ModelRequest,
     ModelResponse,
-    RetryPromptPart,
-    TextPart,
+    ToolCallPart,
+    ToolReturnPart,
     UserPromptPart,
 )
 
@@ -25,9 +25,22 @@ def test_the_exchange_and_the_reason_are_written_next_to_the_prompt(
 ) -> None:
     messages = [
         ModelRequest(parts=[UserPromptPart(content="Batch 3/12 (30 albums)")]),
-        ModelResponse(parts=[TextPart(content="{...29 albums...}")]),
+        ModelResponse(
+            parts=[
+                ToolCallPart(
+                    "final_result", '{"albums": "...29 albums..."}', tool_call_id="c1"
+                )
+            ]
+        ),
         ModelRequest(
-            parts=[RetryPromptPart(content="You omitted 1 album(s) from your output.")]
+            parts=[
+                ToolReturnPart(
+                    tool_name="final_result",
+                    content="You omitted 1 album(s) from your output.",
+                    tool_call_id="c1",
+                    outcome="retried",
+                )
+            ]
         ),
     ]
     try:
@@ -45,7 +58,9 @@ def test_the_exchange_and_the_reason_are_written_next_to_the_prompt(
     assert data["prompt"] == "Batch 3/12 ..."
     kinds = [m["kind"] for m in data["messages"]]
     assert kinds == ["request", "response", "request"]
-    assert data["messages"][2]["parts"][0]["part_kind"] == "retry-prompt"
+    retry = data["messages"][2]["parts"][0]
+    assert retry["part_kind"] == "tool-return"
+    assert retry["outcome"] == "retried"
 
 
 def test_a_second_failure_of_the_same_batch_overwrites_the_first(log_dir: Path) -> None:

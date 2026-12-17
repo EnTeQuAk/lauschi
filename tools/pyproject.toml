@@ -10,7 +10,8 @@ dependencies = [
     "rich>=13.7",
     "PyJWT[crypto]>=2.8",
     "pydantic>=2.0",
-    "pydantic-ai-slim[openai]>=2.55.0",
+    "pydantic-ai-slim[openai]>=2.82.0",
+    "pydantic-ai-harness>=0.82.0",
     "tenacity>=9.0",
     "filelock>=3.18",
     "logfire>=5.1",
@@ -18,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 ai = [
-    "pydantic-evals>=2.55.0",
+    "pydantic-evals>=2.82.0",
 ]
 web = [
     "fastapi>=0.136",
