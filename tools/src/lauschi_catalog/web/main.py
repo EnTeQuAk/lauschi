@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
+from lauschi_catalog.observability import configure_observability
 from lauschi_catalog.web.catalog_store import reload_catalog
 from lauschi_catalog.web.flash import flash_context
 from lauschi_catalog.web.jobs import init_db, reap_zombie_jobs
@@ -45,6 +46,10 @@ async def _background_sync() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Curate and audit jobs run in this process, and under --reload
+    # uvicorn serves the app from a spawned worker that never ran the
+    # console script's setup.
+    configure_observability()
     init_db()
     reaped = reap_zombie_jobs()
     if reaped:

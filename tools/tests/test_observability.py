@@ -84,3 +84,25 @@ def test_without_a_credential_nothing_is_sent(
     assert config.send_to_logfire == "if-token-present"
     assert not config.token
     assert config.service_name == "lauschi-catalog"
+
+
+def test_the_web_ui_traces_the_jobs_it_runs_in_process(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    jobs_db: Path,
+    untraced_afterwards: None,
+) -> None:
+    """The web UI runs curate and audit inside its own process. Under
+    `--reload` uvicorn serves the app from a freshly spawned worker, so
+    the app has to turn tracing on itself."""
+    # Deferred: only the web tests need the web extra.
+    from fastapi.testclient import TestClient
+
+    from lauschi_catalog.web.main import app
+
+    monkeypatch.delenv("LOGFIRE_TOKEN", raising=False)
+    monkeypatch.setattr(observability, "checkout_root", lambda: tmp_path)
+    Agent.instrument_all(False)
+
+    with TestClient(app):
+        assert Agent._instrument_default  # pyright: ignore[reportPrivateUsage]

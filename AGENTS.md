@@ -332,7 +332,8 @@ That content is catalog metadata from the provider pages, never user data.
 Without a credential nothing is sent and nobody is asked to log in.
 
 `lauschi_catalog.observability.configure_observability()` turns it on, and
-the `lauschi-catalog` console script and the eval runner call it once. The credential is read
+the `lauschi-catalog` console script, the eval runner and the web UI's startup call
+it once. The credential is read
 from the checkout, so a run against a scratch `LAUSCHI_REPO_ROOT` is traced
 like any other. To keep prompts and responses out, pass
 `include_content=False` to `logfire.instrument_pydantic_ai()` there. The
