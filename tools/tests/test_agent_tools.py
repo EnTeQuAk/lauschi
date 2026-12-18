@@ -183,3 +183,45 @@ def test_a_batch_after_a_busy_batch_has_its_whole_budget() -> None:
     assert all("not configured" in p.content["error"] for p in returns), [
         p.content for p in returns
     ]
+
+
+@pytest.mark.parametrize(
+    ("index", "series_name", "line"),
+    [
+        (
+            lambda: ReferenceIndex(fake_source(), use_cache=False),
+            "Kommissar Kugelblitz",
+            "  lookup_reference_lines('Kommissar Kugelblitz')"
+            " -> 'Kommissar Kugelblitz', 2 line(s)",
+        ),
+        (
+            lambda: ReferenceIndex(fake_source(), use_cache=False),
+            "Gibt es nicht",
+            "  lookup_reference_lines('Gibt es nicht')"
+            " -> error: No series named 'Gibt es nicht' in the index.",
+        ),
+        (
+            ReferenceIndex,
+            "TKKG",
+            "  lookup_reference_lines('TKKG') -> error: The public reference"
+            " index is not configured (REFERENCE_INDEX_SOURCE).",
+        ),
+    ],
+    ids=["found", "not in the index", "not configured"],
+)
+def test_every_reference_lookup_is_written_to_the_transcript(
+    index: Callable[[], ReferenceIndex], series_name: str, line: str
+) -> None:
+    """A lookup that finds nothing is part of why a batch decided as it
+    did, and Otfried Preußler's first batch (2026-11-15) showed one of
+    its five lookups."""
+    lines: list[str] = []
+    deps = CurateDeps()
+    deps.reference = index()
+    deps.on_progress = lines.append
+    call = ToolCallPart("lookup_reference_lines", {"series_name": series_name})
+    agent = _build_batch_agent(FunctionModel(lambda m, i: ModelResponse(parts=[call])))
+
+    asyncio.run(_answer_first_tool_calls(agent, deps))
+
+    assert lines == [line]

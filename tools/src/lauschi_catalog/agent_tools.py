@@ -122,10 +122,6 @@ def build_agent_tools() -> FunctionToolset[AgentDeps]:
         found = index.lines_for(series_name)
         if found is None:
             return {"error": f"No series named {series_name!r} in the index."}
-        ctx.deps.on_progress(
-            f"  lookup_reference_lines({series_name!r}) -> {found.name!r}, "
-            f"{len(found.lines)} line(s)"
-        )
         return {
             "series": found.name,
             "lines": [

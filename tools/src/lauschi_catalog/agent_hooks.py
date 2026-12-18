@@ -1,11 +1,11 @@
 """Shared progress hooks for pipeline agents.
 
 Builds a Hooks capability that reports agent activity via
-deps.on_progress. Captures two things:
+deps.on_progress. Captures three things:
 
 1. Thinking snippets from model responses (>80 chars, truncated to 500)
 2. Shared tool completion summaries for web_search, fetch_page,
-   and get_album_details
+   get_album_details and lookup_reference_lines
 3. Every tool call another capability refused instead of running,
    such as a call past its budget (see agent_tools.build_tool_budgets)
 
@@ -24,8 +24,6 @@ from pydantic_ai.exceptions import SkipToolExecution
 from pydantic_ai.messages import ModelResponse, ThinkingPart, ToolCallPart, ToolReturn
 from pydantic_ai.models import ModelRequestContext
 from pydantic_ai.tools import ToolDefinition
-
-_SHARED_TOOLS = {"web_search", "fetch_page", "get_album_details"}
 
 
 def build_progress_hooks() -> Hooks:
@@ -116,5 +114,16 @@ def _format_tool_progress(name: str, args: dict[str, Any], result: Any) -> str |
         ids = args.get("album_ids", [])
         n = len(result) if isinstance(result, list) else "?"
         return f"  get_album_details({provider}, {len(ids)} ids) -> {n} results"
+
+    if name == "lookup_reference_lines":
+        series_name = args.get("series_name", "?")
+        if "error" in result:
+            return (
+                f"  lookup_reference_lines({series_name!r}) -> error: {result['error']}"
+            )
+        return (
+            f"  lookup_reference_lines({series_name!r}) -> {result['series']!r}, "
+            f"{len(result['lines'])} line(s)"
+        )
 
     return None
