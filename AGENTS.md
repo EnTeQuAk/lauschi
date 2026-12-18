@@ -42,7 +42,7 @@ Spotify and Apple Music. The AI commands (`curate`, `audit`) run pydantic-ai
 agents on an OpenAI-compatible host: Ollama Cloud by default, opencode-zen
 with `LAUSCHI_MODEL_HOST=opencode`. Keys, all in `.env`
 (loaded by mise): `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET` for the provider
-APIs (Apple Music uses the shared MusicKit key `android/app/AuthKey_*.p8`),
+APIs (Apple Music uses the shared MusicKit key `android/app/AuthKey_*.p8` of the checkout, also in a run against a scratch `LAUSCHI_REPO_ROOT`),
 `OLLAMA_API_KEY` (or `OPENCODE_API_KEY`) for model calls, `BRAVE_API_KEY` for the agents' web search
 tool, `REFERENCE_INDEX_SOURCE` (optional, the path of a file outside the repo
 that reads the public reference index, see `lauschi_catalog.reference`) for the index behind the

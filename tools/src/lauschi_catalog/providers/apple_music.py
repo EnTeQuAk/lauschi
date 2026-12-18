@@ -1,11 +1,12 @@
 """Apple Music provider with disk caching."""
 
 import time
+from pathlib import Path
 
 import jwt
 import requests
 
-from lauschi_catalog.catalog.paths import cache_dir, repo_root
+from lauschi_catalog.catalog.paths import cache_dir, checkout_root
 from lauschi_catalog.providers.base import (
     _NOT_FOUND,
     Album,
@@ -16,7 +17,6 @@ from lauschi_catalog.providers.base import (
 )
 
 CACHE_DIR = cache_dir("apple_music")
-KEY_PATH = repo_root() / "android" / "app" / "AuthKey_PWHK2R76T9.p8"
 
 
 def _album_type(attrs: dict) -> str:
@@ -48,6 +48,12 @@ KEY_ID = "PWHK2R76T9"
 STOREFRONT = "de"
 
 
+def _key_path() -> Path:
+    """The MusicKit key belongs to the checkout, not to the catalog data,
+    so a run against a scratch LAUSCHI_REPO_ROOT signs with it too."""
+    return checkout_root() / "android" / "app" / f"AuthKey_{KEY_ID}.p8"
+
+
 class AppleMusicProvider(CachedHttpProvider):
     """Apple Music API with transparent disk caching and auto token refresh."""
 
@@ -65,10 +71,11 @@ class AppleMusicProvider(CachedHttpProvider):
 
     @staticmethod
     def _generate_token() -> str:
-        if not KEY_PATH.exists():
-            msg = f"MusicKit key not found at {KEY_PATH}"
+        key_path = _key_path()
+        if not key_path.exists():
+            msg = f"MusicKit key not found at {key_path}"
             raise FileNotFoundError(msg)
-        key = KEY_PATH.read_text()
+        key = key_path.read_text()
         now = int(time.time())
         return jwt.encode(
             {"iss": TEAM_ID, "iat": now, "exp": now + 3600},
