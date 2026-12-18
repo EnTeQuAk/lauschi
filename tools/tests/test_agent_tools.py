@@ -1,10 +1,32 @@
 """Tests for the shared agent FunctionToolset."""
 
+import asyncio
 import unittest
+from collections.abc import Callable
 from types import SimpleNamespace
+from typing import Any
+
+import pytest
+from pydantic_ai import Agent
+from pydantic_ai.messages import (
+    ModelMessage,
+    ModelRequest,
+    ModelResponse,
+    ToolCallPart,
+    ToolReturnPart,
+)
+from pydantic_ai.models import Model
+from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from lauschi_catalog.agent_deps import AgentDeps
 from lauschi_catalog.agent_tools import build_agent_tools
+from lauschi_catalog.catalog.audit_ops import AuditDeps, _build_audit_agent
+from lauschi_catalog.catalog.curate_ops import (
+    CurateDeps,
+    _build_batch_agent,
+    _build_finalize_agent,
+    _build_metadata_agent,
+)
 from lauschi_catalog.reference import ReferenceIndex
 from tests.test_reference_index import fake_source
 
@@ -23,49 +45,6 @@ class TestBuildAgentTools(unittest.TestCase):
         ts = build_agent_tools()
         for name, tool in ts.tools.items():
             assert tool.function_schema.takes_ctx, f"{name} should take RunContext"
-
-
-class TestBudgetExhaustion(unittest.TestCase):
-    """An exhausted tool budget is an answer, not a malformed call.
-
-    Raising ModelRetry on every call past the budget counts against
-    pydantic-ai's per-tool retry cap, so the third call past the budget
-    killed the whole run (Wieso? Weshalb? Warum? audit, chunk 7,
-    2026-09-06: "Tool 'get_album_details' exceeded max retries count of
-    2"). The tools now return the limit message as a result and the
-    model carries on with what it has.
-    """
-
-    def _ctx(self, **spent: int) -> SimpleNamespace:
-        deps = AgentDeps()
-        for name, value in spent.items():
-            setattr(deps, name, value)
-        return SimpleNamespace(deps=deps)
-
-    def test_details_past_the_budget_return_the_limit_as_a_result(self) -> None:
-        tool = build_agent_tools().tools["get_album_details"].function
-        ctx = self._ctx(_detail_count=AgentDeps._MAX_DETAIL_CALLS)
-        result = tool(ctx, "spotify", ["4KFElrzg5yWmppwtZ84UzG"])
-        assert result == [
-            {"error": "Detail fetch limit reached (40). Decide with what you have."}
-        ]
-        assert ctx.deps._detail_count == AgentDeps._MAX_DETAIL_CALLS
-
-    def test_search_past_the_budget_returns_the_limit_as_a_result(self) -> None:
-        tool = build_agent_tools().tools["web_search"].function
-        result = tool(
-            self._ctx(_search_count=AgentDeps._MAX_SEARCHES), "Kira Kolumna Folge 28"
-        )
-        assert result == [
-            {"error": "Search limit reached (10). Decide with what you have."}
-        ]
-
-    def test_fetch_past_the_budget_returns_the_limit_as_a_result(self) -> None:
-        tool = build_agent_tools().tools["fetch_page"].function
-        result = tool(
-            self._ctx(_fetch_count=AgentDeps._MAX_FETCHES), "https://example.org"
-        )
-        assert result == "Fetch limit reached (2). Decide with what you have."
 
 
 class TestReferenceLookup(unittest.TestCase):
@@ -107,10 +86,100 @@ class TestReferenceLookup(unittest.TestCase):
         ]
         assert "number" not in str(result), "numbers never come from the index"
 
-    def test_lookups_past_the_budget_return_the_limit(self) -> None:
-        tool = build_agent_tools().tools["lookup_reference_lines"].function
-        ctx = self._ctx(None)
-        ctx.deps._reference_count = AgentDeps._MAX_REFERENCE_CALLS
-        assert tool(ctx, "TKKG") == {
-            "error": "Reference lookup limit reached (5). Decide with what you have."
-        }
+
+def _lookups(n: int) -> ModelResponse:
+    return ModelResponse(
+        parts=[
+            ToolCallPart(
+                "lookup_reference_lines",
+                {"series_name": f"Serie {i}"},
+                tool_call_id=f"lookup{i}",
+            )
+            for i in range(n)
+        ]
+    )
+
+
+def _refused(part: ToolReturnPart) -> bool:
+    return (part.metadata or {}).get("origin", "").endswith("tool_budgets.refusal.v1")
+
+
+async def _answer_first_tool_calls(
+    agent: Agent[Any, Any], deps: AgentDeps
+) -> list[ToolReturnPart]:
+    """Run until the model's first tool calls are answered, then stop."""
+    async with agent.iter("go", deps=deps) as run:
+        async for node in run:
+            if Agent.is_model_request_node(node):
+                returns = [
+                    p for p in node.request.parts if isinstance(p, ToolReturnPart)
+                ]
+                if returns:
+                    return returns
+    raise AssertionError("the run ended before any tool call was answered")
+
+
+@pytest.mark.parametrize(
+    ("build", "make_deps"),
+    [
+        (_build_metadata_agent, CurateDeps),
+        (_build_batch_agent, CurateDeps),
+        (_build_finalize_agent, CurateDeps),
+        (_build_audit_agent, AuditDeps),
+    ],
+)
+def test_a_call_past_the_budget_is_answered_and_written_to_the_transcript(
+    build: Callable[[Model], Agent[Any, Any]], make_deps: Callable[[], AgentDeps]
+) -> None:
+    """A spent budget is an answer the model decides with, not a
+    ModelRetry: a retry counts against pydantic-ai's per-tool cap, and
+    the third call past the budget once ended a whole audit (Wieso?
+    Weshalb? Warum?, chunk 7, 2026-09-06). The refusal goes to the
+    transcript like any other tool call, or a run that starved shows
+    nothing of it."""
+    lines: list[str] = []
+    deps = make_deps()
+    deps.on_progress = lines.append
+    agent = build(FunctionModel(lambda messages, info: _lookups(6)))
+
+    returns = asyncio.run(_answer_first_tool_calls(agent, deps))
+
+    assert [p.tool_call_id for p in returns if _refused(p)] == ["lookup5"]
+    assert any(
+        line.startswith("  lookup_reference_lines('Serie 5') -> refused:")
+        for line in lines
+    ), lines
+
+
+def test_a_batch_after_a_busy_batch_has_its_whole_budget() -> None:
+    """Every batch of a series runs on the same deps. A budget counted on
+    the deps ran out for the whole series: Madita's last batch and
+    Otfried Preußler's third (2026-11-15) had no reference lookups left."""
+
+    def respond(messages: list[ModelMessage], info: AgentInfo) -> ModelResponse:
+        last = messages[-1]
+        if isinstance(last, ModelRequest) and any(
+            isinstance(p, ToolReturnPart) for p in last.parts
+        ):
+            return ModelResponse(
+                parts=[ToolCallPart(info.output_tools[0].name, {"albums": []})]
+            )
+        return _lookups(5)
+
+    agent = _build_batch_agent(FunctionModel(respond))
+    deps = CurateDeps(pattern=None, all_decisions=[])
+
+    returns: list[ToolReturnPart] = []
+    for _batch in range(2):
+        result = asyncio.run(agent.run("batch", deps=deps))
+        returns += [
+            p
+            for m in result.new_messages()
+            for p in m.parts
+            if isinstance(p, ToolReturnPart) and p.tool_name == "lookup_reference_lines"
+        ]
+
+    assert len(returns) == 10
+    assert all("not configured" in p.content["error"] for p in returns), [
+        p.content for p in returns
+    ]

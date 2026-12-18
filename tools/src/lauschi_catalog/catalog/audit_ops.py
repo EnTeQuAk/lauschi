@@ -26,7 +26,7 @@ from lauschi_catalog._opencode import (
 )
 from lauschi_catalog.agent_deps import AgentDeps, Progress, _noop
 from lauschi_catalog.agent_hooks import build_progress_hooks
-from lauschi_catalog.agent_tools import build_agent_tools
+from lauschi_catalog.agent_tools import build_agent_tools, build_tool_budgets
 from lauschi_catalog.catalog.analysis import analyze_series, group_by_shape
 from lauschi_catalog.catalog.canonical import album_sort_key, canonicalize
 from lauschi_catalog.catalog.curate_ops import ONLY_RELEASE
@@ -158,7 +158,7 @@ def _build_audit_agent(
         model_settings=get_model_settings("audit", model_name),
         retries={"tools": 2, "output": 2},
         toolsets=[build_agent_tools()],
-        capabilities=[build_progress_hooks()],
+        capabilities=[build_progress_hooks(), build_tool_budgets()],
         end_strategy=END_STRATEGY,
     )
 

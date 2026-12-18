@@ -2,7 +2,8 @@
 
 Builds a FunctionToolset with web_search, fetch_page, get_album_details
 and lookup_reference_lines. All pipeline agents (curate metadata, batch,
-finalize, audit) use these via toolsets=[build_agent_tools()].
+finalize, audit) use these via toolsets=[build_agent_tools()], and cap
+how often each run may call them with build_tool_budgets().
 
 The toolset is typed as FunctionToolset[AgentDeps]. Since pydantic-ai's
 AgentDepsT is contravariant, this is compatible with Agent[CurateDeps]
@@ -10,6 +11,7 @@ and Agent[AuditDeps] where both inherit from AgentDeps.
 """
 
 from pydantic_ai import FunctionToolset, RunContext
+from pydantic_ai_harness import ToolBudgets
 
 from lauschi_catalog.agent_deps import AgentDeps
 from lauschi_catalog.providers._validate import explain_invalid, is_valid_id
@@ -18,14 +20,25 @@ from lauschi_catalog.search import brave_search
 from lauschi_catalog.search import fetch_page as _fetch_page
 
 
-def _limit(what: str, cap: int) -> str:
-    """The message a tool returns once its budget is spent.
+def build_tool_budgets() -> ToolBudgets[AgentDeps]:
+    """How often one agent run may call each of the shared tools.
 
-    Returned as a result, not raised as ModelRetry: a retry counts
-    against pydantic-ai's per-tool cap and the third call past the
-    budget would end the whole run instead of the model's fetching.
+    The budget is per run, so every batch of a series and every retry of
+    a batch starts with all of it. A call past it is answered with how
+    much was used, not raised as ModelRetry: a retry counts against
+    pydantic-ai's per-tool cap, and the third call past the budget would
+    end the whole run. PHASE_metadata.md and PHASE_finalize.md name the
+    search and fetch budgets, so a change here belongs there too.
     """
-    return f"{what} limit reached ({cap}). Decide with what you have."
+    return ToolBudgets(
+        per_tool={
+            "web_search": 10,
+            "fetch_page": 2,
+            # It stops a loop, it does not save calls.
+            "get_album_details": 40,
+            "lookup_reference_lines": 5,
+        }
+    )
 
 
 def build_agent_tools() -> FunctionToolset[AgentDeps]:
@@ -35,17 +48,11 @@ def build_agent_tools() -> FunctionToolset[AgentDeps]:
     @ts.tool
     def web_search(ctx: RunContext[AgentDeps], query: str) -> list[dict]:
         """Search the web for series information (e.g. episode lists, background)."""
-        if ctx.deps._search_count >= ctx.deps._MAX_SEARCHES:
-            return [{"error": _limit("Search", ctx.deps._MAX_SEARCHES)}]
-        ctx.deps._search_count += 1
         return brave_search(query, count=5)
 
     @ts.tool
     def fetch_page(ctx: RunContext[AgentDeps], url: str) -> str:
         """Fetch a web page for detailed information. Max 4000 chars returned."""
-        if ctx.deps._fetch_count >= ctx.deps._MAX_FETCHES:
-            return _limit("Fetch", ctx.deps._MAX_FETCHES)
-        ctx.deps._fetch_count += 1
         return _fetch_page(url, max_chars=4000)
 
     @ts.tool
@@ -55,9 +62,6 @@ def build_agent_tools() -> FunctionToolset[AgentDeps]:
         album_ids: list[str],
     ) -> list[dict]:
         """Fetch full album details (track listing) from a provider."""
-        if ctx.deps._detail_count >= ctx.deps._MAX_DETAIL_CALLS:
-            return [{"error": _limit("Detail fetch", ctx.deps._MAX_DETAIL_CALLS)}]
-        ctx.deps._detail_count += 1
         results: list[dict] = []
         invalid = [aid for aid in album_ids if not is_valid_id(provider, aid)]
         valid_ids = [aid for aid in album_ids if is_valid_id(provider, aid)]
@@ -108,9 +112,6 @@ def build_agent_tools() -> FunctionToolset[AgentDeps]:
         belongs to the index does not say: compare label, running time
         and the form of the title with the titles that are in a line.
         """
-        if ctx.deps._reference_count >= ctx.deps._MAX_REFERENCE_CALLS:
-            return {"error": _limit("Reference lookup", ctx.deps._MAX_REFERENCE_CALLS)}
-        ctx.deps._reference_count += 1
         if ctx.deps.reference is None:
             ctx.deps.reference = ReferenceIndex()
         index = ctx.deps.reference

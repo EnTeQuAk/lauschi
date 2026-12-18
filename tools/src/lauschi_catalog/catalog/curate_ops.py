@@ -31,7 +31,7 @@ from lauschi_catalog._opencode import (
 )
 from lauschi_catalog.agent_deps import AgentDeps, Progress, _noop
 from lauschi_catalog.agent_hooks import build_progress_hooks
-from lauschi_catalog.agent_tools import build_agent_tools
+from lauschi_catalog.agent_tools import build_agent_tools, build_tool_budgets
 from lauschi_catalog.catalog.add_ops import title_to_id
 from lauschi_catalog.catalog.analysis import analyze_series, normalize_title
 from lauschi_catalog.catalog.canonical import album_sort_key, canonicalize
@@ -2300,7 +2300,7 @@ def _build_metadata_agent(
         model_settings=get_model_settings("curate", model_name),
         retries={"tools": 2, "output": 2},
         toolsets=[build_agent_tools()],
-        capabilities=[build_progress_hooks()],
+        capabilities=[build_progress_hooks(), build_tool_budgets()],
         end_strategy=END_STRATEGY,
     )
 
@@ -2426,7 +2426,7 @@ def _build_batch_agent(
         model_settings=get_model_settings("curate", model_name),
         retries={"tools": 2, "output": 2},
         toolsets=[build_agent_tools()],
-        capabilities=[build_progress_hooks()],
+        capabilities=[build_progress_hooks(), build_tool_budgets()],
         end_strategy=END_STRATEGY,
     )
 
@@ -2519,7 +2519,7 @@ def _build_finalize_agent(
         model_settings=get_model_settings("finalize", model_name),
         retries={"tools": 2, "output": 2},
         toolsets=[build_agent_tools()],
-        capabilities=[build_progress_hooks()],
+        capabilities=[build_progress_hooks(), build_tool_budgets()],
         end_strategy=END_STRATEGY,
     )
 

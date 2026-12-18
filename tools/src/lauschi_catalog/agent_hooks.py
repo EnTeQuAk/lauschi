@@ -6,15 +6,22 @@ deps.on_progress. Captures two things:
 1. Thinking snippets from model responses (>80 chars, truncated to 500)
 2. Shared tool completion summaries for web_search, fetch_page,
    and get_album_details
+3. Every tool call another capability refused instead of running,
+   such as a call past its budget (see agent_tools.build_tool_budgets)
 
-Agents attach this via capabilities=[build_progress_hooks()].
+Agents attach this via capabilities=[build_progress_hooks(), ...]. It
+has to come before the capability that refuses a call: a refused call
+never reaches after_tool_execute, and only a capability listed earlier
+wraps the one that refuses it.
 """
 
 from typing import Any
 
 from pydantic_ai import RunContext
+from pydantic_ai.capabilities import WrapToolExecuteHandler
 from pydantic_ai.capabilities.hooks import Hooks
-from pydantic_ai.messages import ModelResponse, ThinkingPart, ToolCallPart
+from pydantic_ai.exceptions import SkipToolExecution
+from pydantic_ai.messages import ModelResponse, ThinkingPart, ToolCallPart, ToolReturn
 from pydantic_ai.models import ModelRequestContext
 from pydantic_ai.tools import ToolDefinition
 
@@ -62,7 +69,31 @@ def build_progress_hooks() -> Hooks:
             on_progress(msg)
         return result
 
+    @hooks.on.tool_execute
+    async def report_refused_call(
+        ctx: RunContext[Any],
+        /,
+        *,
+        call: ToolCallPart,
+        tool_def: ToolDefinition,
+        args: dict[str, Any],
+        handler: WrapToolExecuteHandler,
+    ) -> Any:
+        try:
+            return await handler(args)
+        except SkipToolExecution as refusal:
+            on_progress = getattr(ctx.deps, "on_progress", None)
+            if on_progress:
+                on_progress(_format_refusal(call.tool_name, args, refusal.result))
+            raise
+
     return hooks
+
+
+def _format_refusal(name: str, args: dict[str, Any], result: Any) -> str:
+    answer = result.return_value if isinstance(result, ToolReturn) else result
+    shown = ", ".join(repr(value) for value in args.values())
+    return f"  {name}({shown[:80]}) -> refused: {answer}"
 
 
 def _format_tool_progress(name: str, args: dict[str, Any], result: Any) -> str | None:
