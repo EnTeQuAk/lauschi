@@ -2,7 +2,7 @@
 
 Thinking capture and tool progress are handled by the Hooks capability
 from agent_hooks.build_progress_hooks(), which agents attach via
-capabilities=[build_progress_hooks(), build_tool_budgets()].
+capabilities=agent_tools.build_agent_capabilities().
 """
 
 from typing import Literal

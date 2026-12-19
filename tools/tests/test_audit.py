@@ -913,66 +913,28 @@ def test_audit_request_limit_fits_a_large_series():
 # ── search_included_albums: repeated identical query is a loop ───────────
 
 
-class TestSearchRepeatGuard:
+def test_a_repeated_search_is_answered_and_then_nudged():
     """A model with reasoning off re-ran search_included_albums('Folge
     165') 18 times in a row on Bibi Blocksberg until it exhausted the
-    request budget. An identical query returns an identical answer, so
-    past the allowance the tool refuses with a ModelRetry that tells the
-    model to use the hits it already has or submit its verdict.
-    """
+    request budget. Every search gets its hits, and the third identical
+    answer tells the model it is going in circles."""
+    import asyncio
 
-    def _tool_and_deps(self):
-        from pydantic_ai.models.test import TestModel
+    from pydantic_ai.messages import ModelResponse, ToolCallPart, ToolReturnPart
+    from pydantic_ai.models.function import FunctionModel
 
-        import lauschi_catalog.catalog.audit_ops as audit_mod
+    from lauschi_catalog.catalog.audit_ops import AuditDeps, _build_audit_agent
+    from tests.test_agent_tools import _answers_before_nudge
 
-        agent = audit_mod._build_audit_agent(TestModel(), model_name="test")
-        tool = agent._function_toolset.tools["search_included_albums"]
-        deps = audit_mod.AuditDeps(series_id="s", curation=_curation())
-        return tool, deps
+    call = ToolCallPart("search_included_albums", {"query": "Folge 1"})
+    agent = _build_audit_agent(FunctionModel(lambda m, i: ModelResponse(parts=[call])))
+    deps = AuditDeps(series_id="s", curation=_curation())
 
-    def _call(self, tool, deps, query: str):
-        from pydantic_ai import RunContext
+    answers = asyncio.run(_answers_before_nudge(agent, deps))
 
-        ctx = RunContext(deps=deps, model=None, usage=None, prompt=None)
-        return tool.function(ctx, query)
-
-    def test_allowance_then_refuses_identical_query(self):
-        from pydantic_ai import ModelRetry
-
-        tool, deps = self._tool_and_deps()
-        first = self._call(tool, deps, "Folge 1")
-        second = self._call(tool, deps, "Folge 1")
-        assert first == second
-        try:
-            self._call(tool, deps, "Folge 1")
-        except ModelRetry as e:
-            assert "already searched" in str(e)
-        else:
-            raise AssertionError("third identical query must be refused")
-
-    def test_different_query_is_not_refused(self):
-        tool, deps = self._tool_and_deps()
-        for _ in range(3):
-            self._call(tool, deps, "Folge 1")
-            break
-        # a fresh query has its own allowance regardless of prior queries
-        self._call(tool, deps, "Folge 1")
-        self._call(tool, deps, "Folge 2")
-        self._call(tool, deps, "Folge 2")
-
-    def test_query_match_is_case_insensitive_for_the_counter(self):
-        from pydantic_ai import ModelRetry
-
-        tool, deps = self._tool_and_deps()
-        self._call(tool, deps, "folge 1")
-        self._call(tool, deps, "FOLGE 1")
-        try:
-            self._call(tool, deps, "Folge 1")
-        except ModelRetry:
-            pass
-        else:
-            raise AssertionError("case variants of one query must share the counter")
+    hits = [{"album_id": "a1", "provider": "spotify", "title": "Folge 1: Test"}]
+    assert [type(a) for a in answers] == [ToolReturnPart] * 3
+    assert all(a.content == hits for a in answers)
 
 
 # ── build_prompt: exact output is pinned ─────────────────────────────

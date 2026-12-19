@@ -12,11 +12,13 @@ from pydantic_ai.messages import (
     ModelMessage,
     ModelRequest,
     ModelResponse,
+    RetryPromptPart,
     ToolCallPart,
     ToolReturnPart,
 )
 from pydantic_ai.models import Model
 from pydantic_ai.models.function import AgentInfo, FunctionModel
+from pydantic_ai_harness.detect_loops import LoopNudgePart
 
 from lauschi_catalog.agent_deps import AgentDeps
 from lauschi_catalog.agent_tools import build_agent_tools
@@ -184,6 +186,54 @@ def test_a_batch_after_a_busy_batch_has_its_whole_budget() -> None:
     assert all("not configured" in p.content["error"] for p in returns), [
         p.content for p in returns
     ]
+
+
+async def _answers_before_nudge(
+    agent: Agent[Any, Any], deps: AgentDeps
+) -> list[ToolReturnPart | RetryPromptPart]:
+    """Run until the model is nudged out of a loop, and return what its
+    tool calls got back before that."""
+    async with agent.iter("go", deps=deps) as run:
+        async for _node in run:
+            answers: list[ToolReturnPart | RetryPromptPart] = []
+            for message in run.all_messages():
+                for part in message.parts:
+                    if isinstance(part, LoopNudgePart):
+                        return answers
+                    if isinstance(part, ToolReturnPart | RetryPromptPart):
+                        answers.append(part)
+    raise AssertionError("the run ended without a nudge")
+
+
+@pytest.mark.parametrize(
+    ("build", "make_deps"),
+    [
+        (_build_metadata_agent, CurateDeps),
+        (_build_batch_agent, CurateDeps),
+        (_build_finalize_agent, CurateDeps),
+        (_build_audit_agent, AuditDeps),
+    ],
+)
+def test_a_call_that_keeps_getting_the_same_answer_is_nudged(
+    build: Callable[[Model], Agent[Any, Any]], make_deps: Callable[[], AgentDeps]
+) -> None:
+    """An eval batch asked for the details of one album four times and got
+    the same empty answer each time (2026-12-17). The third identical
+    answer is the cue to tell the model it is going in circles, and the
+    transcript shows that it was told."""
+    lines: list[str] = []
+    deps = make_deps()
+    deps.on_progress = lines.append
+    call = ToolCallPart(
+        "get_album_details",
+        {"provider": "spotify", "album_ids": ["A" * 22]},
+    )
+    agent = build(FunctionModel(lambda m, i: ModelResponse(parts=[call])))
+
+    answers = asyncio.run(_answers_before_nudge(agent, deps))
+
+    assert len(answers) == 3
+    assert any(line.startswith("  [loop] ") for line in lines), lines
 
 
 @pytest.mark.parametrize(

@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent, ModelRetry, RunContext, ToolOutput
+from pydantic_ai import Agent, RunContext, ToolOutput
 from pydantic_ai.messages import ModelMessage, ModelMessagesTypeAdapter
 from pydantic_ai.usage import RunUsage
 
@@ -25,8 +25,7 @@ from lauschi_catalog._opencode import (
     model_api_key,
 )
 from lauschi_catalog.agent_deps import AgentDeps, Progress, _noop
-from lauschi_catalog.agent_hooks import build_progress_hooks
-from lauschi_catalog.agent_tools import build_agent_tools, build_tool_budgets
+from lauschi_catalog.agent_tools import build_agent_capabilities, build_agent_tools
 from lauschi_catalog.catalog.analysis import analyze_series, group_by_shape
 from lauschi_catalog.catalog.canonical import album_sort_key, canonicalize
 from lauschi_catalog.catalog.curate_ops import ONLY_RELEASE
@@ -123,10 +122,6 @@ class AuditDeps(AgentDeps):
     lint_issues: list[str] = field(default_factory=list)
     #: requests and tokens across every chunk of this audit
     usage: RunUsage = field(default_factory=RunUsage)
-    # Query -> how many times search_included_albums has answered it. A
-    # repeated identical query returns an identical answer, so past the
-    # allowance the tool says so instead of re-computing; see the guard.
-    _search_counts: dict[str, int] = field(default_factory=dict, init=False)
 
 
 def _build_audit_agent(
@@ -142,7 +137,6 @@ def _build_audit_agent(
         content_type=content_type,
         discography_span_years=discography_span_years,
     )
-    profile = get_model_profile(model_name)
     agent: Agent[AuditDeps, AuditResult] = Agent(
         model,
         name="audit",
@@ -158,7 +152,7 @@ def _build_audit_agent(
         model_settings=get_model_settings("audit", model_name),
         retries={"tools": 2, "output": 2},
         toolsets=[build_agent_tools()],
-        capabilities=[build_progress_hooks(), build_tool_budgets()],
+        capabilities=build_agent_capabilities(),
         end_strategy=END_STRATEGY,
     )
 
@@ -183,17 +177,6 @@ def _build_audit_agent(
             for a in albums
             if a.get("include") and q in a["title"].lower()
         ]
-        seen = ctx.deps._search_counts.get(q, 0) + 1
-        ctx.deps._search_counts[q] = seen
-        if seen > profile.search_repeat_allowance:
-            ctx.deps.on_progress(
-                f"  search_included_albums({query!r}) -> repeated {seen}x, refused",
-            )
-            raise ModelRetry(
-                f"You already searched {query!r} {seen - 1} times and got the "
-                f"same {len(results)} hit(s) each time; the result cannot change "
-                "within this audit. Use those hits, or submit your verdict."
-            )
         ctx.deps.on_progress(
             f"  search_included_albums({query!r}) -> {len(results)} hits",
         )
@@ -1058,8 +1041,6 @@ async def _audit_chunked(
         on_progress(
             f"  Chunk {i}/{len(chunks)}: {chunk.label} ({len(chunk.albums)} albums)"
         )
-        # Search-repeat allowance is per chunk, not across the whole series.
-        prepared.deps._search_counts = {}
         prompt = _chunk_prompt(overview, chunk, i, len(chunks), partials)
         result = await run_with_attempts(
             lambda p=prompt, i=i: _run_audit_prompt(

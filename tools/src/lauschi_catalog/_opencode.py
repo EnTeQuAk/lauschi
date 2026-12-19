@@ -87,9 +87,6 @@ class ModelProfile:
     """
 
     request_limit: int = 200
-    #: How many times an identical audit query may be answered before the
-    # tool refuses (repeated queries are a reasoning-loop signal).
-    search_repeat_allowance: int = 2
     #: Largest one-shot audit prompt known to produce a verdict, in the
     # same units prompt_size() reports.
     one_shot_max_tokens: int = 14_000
@@ -109,7 +106,6 @@ _PROFILES: dict[str, ModelProfile] = {
     # 60 bounds the narration-driven failure without removing it.
     "minimax-": ModelProfile(
         request_limit=40,
-        search_repeat_allowance=2,
         one_shot_max_tokens=14_000,
         chunk_max_included=60,
     ),

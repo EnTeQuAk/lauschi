@@ -7,8 +7,9 @@ deps.on_progress:
 - a summary of each shared tool call (see _format_tool_progress)
 - every tool call another capability refused instead of running,
   such as a call past its budget (see agent_tools.build_tool_budgets)
+- every nudge DetectLoops sends when the model goes in circles
 
-Agents attach this via capabilities=[build_progress_hooks(), ...]. It
+Agents attach this through agent_tools.build_agent_capabilities(). It
 has to come before the capability that refuses a call: a refused call
 never reaches after_tool_execute, and only a capability listed earlier
 wraps the one that refuses it.
@@ -23,6 +24,7 @@ from pydantic_ai.exceptions import SkipToolExecution
 from pydantic_ai.messages import ModelResponse, ThinkingPart, ToolCallPart, ToolReturn
 from pydantic_ai.models import ModelRequestContext
 from pydantic_ai.tools import ToolDefinition
+from pydantic_ai_harness.detect_loops import LoopNudgePart
 
 
 def build_progress_hooks() -> Hooks:
@@ -47,6 +49,18 @@ def build_progress_hooks() -> Hooks:
             if len(content) > 80:
                 on_progress(f"  [reasoning] {content[:500]}")
         return response
+
+    @hooks.on.before_model_request
+    async def report_nudge(
+        ctx: RunContext[Any], request_context: ModelRequestContext
+    ) -> ModelRequestContext:
+        on_progress = getattr(ctx.deps, "on_progress", None)
+        if not on_progress:
+            return request_context
+        for part in request_context.messages[-1].parts:
+            if isinstance(part, LoopNudgePart):
+                on_progress(f"  [loop] {part.content}")
+        return request_context
 
     @hooks.on.after_tool_execute
     async def report_tool_call(

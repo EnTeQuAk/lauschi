@@ -2,8 +2,9 @@
 
 Builds a FunctionToolset with web_search, fetch_page, get_album_details
 and lookup_reference_lines. All pipeline agents (curate metadata, batch,
-finalize, audit) use these via toolsets=[build_agent_tools()], and cap
-how often each run may call them with build_tool_budgets().
+finalize, audit) use these via toolsets=[build_agent_tools()], and
+attach the capabilities that report and limit their tool calls with
+capabilities=build_agent_capabilities().
 
 The toolset is typed as FunctionToolset[AgentDeps]. Since pydantic-ai's
 AgentDepsT is contravariant, this is compatible with Agent[CurateDeps]
@@ -11,13 +12,26 @@ and Agent[AuditDeps] where both inherit from AgentDeps.
 """
 
 from pydantic_ai import FunctionToolset, RunContext
-from pydantic_ai_harness import ToolBudgets
+from pydantic_ai.capabilities import AbstractCapability
+from pydantic_ai_harness import DetectLoops, ToolBudgets
 
 from lauschi_catalog.agent_deps import AgentDeps
+from lauschi_catalog.agent_hooks import build_progress_hooks
 from lauschi_catalog.providers._validate import explain_invalid, is_valid_id
 from lauschi_catalog.reference import ReferenceIndex
 from lauschi_catalog.search import brave_search
 from lauschi_catalog.search import fetch_page as _fetch_page
+
+
+def build_agent_capabilities() -> list[AbstractCapability[AgentDeps]]:
+    """What every pipeline agent runs with, in this order.
+
+    The progress hooks come first, so they wrap the budgets and see the
+    calls those refuse. `DetectLoops` tells the model when it repeats a
+    tool call that keeps getting the same answer, and the hooks write
+    that nudge to the transcript.
+    """
+    return [build_progress_hooks(), build_tool_budgets(), DetectLoops()]
 
 
 def build_tool_budgets() -> ToolBudgets[AgentDeps]:
