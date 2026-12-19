@@ -125,8 +125,12 @@ def _format_tool_progress(name: str, args: dict[str, Any], result: Any) -> str |
     if name == "get_album_details":
         provider = args.get("provider", "?")
         ids = args.get("album_ids", [])
-        n = len(result) if isinstance(result, list) else "?"
-        return f"  get_album_details({provider}, {len(ids)} ids) -> {n} results"
+        missing = sum("error" in detail for detail in result)
+        found = len(result) - missing
+        summary = (
+            f"{found} found, {missing} without details" if missing else f"{found} found"
+        )
+        return f"  get_album_details({provider}, {len(ids)} ids) -> {summary}"
 
     if name == "lookup_reference_lines":
         series_name = args.get("series_name", "?")

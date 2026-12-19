@@ -167,15 +167,14 @@ class TestToolProgressHook(unittest.TestCase):
         ctx = self._make_ctx()
         call = self._make_call("get_album_details")
         args = {"provider": "spotify", "album_ids": ["a", "b", "c"]}
-        result = [{"id": "a"}, {"id": "b"}]
+        result = [{"id": "a"}, {"id": "b"}, {"id": "c", "error": "gone"}]
         tool_def = MagicMock()
 
         self._run(hook(ctx, call=call, tool_def=tool_def, args=args, result=result))
         msg = ctx.deps.on_progress.call_args[0][0]
-        assert "get_album_details" in msg
-        assert "spotify" in msg
-        assert "3 ids" in msg
-        assert "2 results" in msg
+        assert (
+            msg == "  get_album_details(spotify, 3 ids) -> 2 found, 1 without details"
+        )
 
     def test_unknown_tool_no_progress(self) -> None:
         hooks = build_progress_hooks()

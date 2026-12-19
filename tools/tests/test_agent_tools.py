@@ -29,7 +29,9 @@ from lauschi_catalog.catalog.curate_ops import (
     _build_finalize_agent,
     _build_metadata_agent,
 )
+from lauschi_catalog.providers.base import Album, CatalogProvider
 from lauschi_catalog.reference import ReferenceIndex
+from tests.test_drift_barcodes import _Store
 from tests.test_reference_index import fake_source
 from tests.test_reference_index import index as fake_index
 
@@ -88,6 +90,53 @@ class TestReferenceLookup(unittest.TestCase):
             }
         ]
         assert "number" not in str(result), "numbers never come from the index"
+
+
+class _Shelf(_Store):
+    """A store whose album details are the albums it holds."""
+
+    def album_details(self, album_id: str) -> Album | None:
+        return next((a for a in self.albums if a.id == album_id), None)
+
+
+@pytest.mark.parametrize(
+    ("providers", "provider", "album_id", "error"),
+    [
+        ([], "spotify", "A" * 22, "This run cannot look albums up on spotify."),
+        (
+            [_Shelf([])],
+            "apple_music",
+            "1685880726",
+            "apple_music has no album with this id.",
+        ),
+    ],
+    ids=["no such provider in the run", "the store has no such album"],
+)
+def test_an_album_without_details_is_answered_with_why(
+    providers: list[CatalogProvider], provider: str, album_id: str, error: str
+) -> None:
+    """An eval batch, whose run has no providers, asked for one album four
+    times and got an empty list each time (2026-12-17). An empty list
+    does not say whether the id is wrong or the details are just not
+    there, so every id it asked for comes back with the reason."""
+    tool = build_agent_tools().tools["get_album_details"].function
+    deps = AgentDeps(providers=providers)
+
+    result = tool(SimpleNamespace(deps=deps), provider, [album_id])
+
+    assert result == [{"id": album_id, "error": error}]
+
+
+def test_details_the_run_holds_come_back_without_a_provider() -> None:
+    """An eval case holds its albums' details and runs without providers,
+    so the tool answers from what the run holds before it asks a store."""
+    tool = build_agent_tools().tools["get_album_details"].function
+    detail = {"provider": "spotify", "id": "A" * 22, "name": "Folge 1"}
+    deps = AgentDeps(seen_details={f"spotify:{'A' * 22}": detail})
+
+    result = tool(SimpleNamespace(deps=deps), "spotify", ["A" * 22])
+
+    assert result == [detail]
 
 
 def _lookups(n: int) -> ModelResponse:

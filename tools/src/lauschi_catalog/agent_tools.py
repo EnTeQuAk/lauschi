@@ -83,30 +83,39 @@ def build_agent_tools() -> FunctionToolset[AgentDeps]:
             results.append({"id": bad, "error": explain_invalid(provider, bad)})
 
         target = next((p for p in ctx.deps.providers if p.name == provider), None)
-        if not target:
-            return results or []
         for aid in valid_ids:
             key = f"{provider}:{aid}"
             if key in ctx.deps.seen_details:
                 results.append(ctx.deps.seen_details[key])
                 continue
+            if target is None:
+                results.append(
+                    {
+                        "id": aid,
+                        "error": f"This run cannot look albums up on {provider}.",
+                    }
+                )
+                continue
             album = target.album_details(aid)
-            if album:
-                detail = {
-                    "provider": provider,
-                    "id": album.id,
-                    "name": album.name,
-                    "release_date": album.release_date,
-                    "total_tracks": album.total_tracks,
-                    "label": album.label,
-                    "artists": album.artists,
-                    "tracks": [
-                        {"name": t.name, "duration_ms": t.duration_ms}
-                        for t in album.tracks
-                    ],
-                }
-                ctx.deps.seen_details[key] = detail
-                results.append(detail)
+            if album is None:
+                results.append(
+                    {"id": aid, "error": f"{provider} has no album with this id."}
+                )
+                continue
+            detail = {
+                "provider": provider,
+                "id": album.id,
+                "name": album.name,
+                "release_date": album.release_date,
+                "total_tracks": album.total_tracks,
+                "label": album.label,
+                "artists": album.artists,
+                "tracks": [
+                    {"name": t.name, "duration_ms": t.duration_ms} for t in album.tracks
+                ],
+            }
+            ctx.deps.seen_details[key] = detail
+            results.append(detail)
         return results
 
     @ts.tool
