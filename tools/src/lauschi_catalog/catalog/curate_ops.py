@@ -2347,31 +2347,15 @@ def _build_metadata_agent(
         """
         ctx.deps._pattern_check_count += 1
         if ctx.deps._pattern_check_count > ctx.deps._MAX_PATTERN_CHECKS:
-            ctx.deps.on_progress(
-                f"  check_pattern_coverage limit reached "
-                f"({ctx.deps._pattern_check_count - 1}/{ctx.deps._MAX_PATTERN_CHECKS}). "
-                f"Set episode_pattern=None or commit to your best pattern.",
-            )
             return PatternCoverageReport(
                 limit_reached=True,
                 message=f"Maximum {ctx.deps._MAX_PATTERN_CHECKS} pattern checks reached. "
                 "Set episode_pattern=None if coverage is below 80%, "
                 "or use your best pattern if coverage is acceptable.",
             )
-        report = _pattern_coverage_report(
+        return _pattern_coverage_report(
             ctx.deps.coverage_titles or ctx.deps.titles, pattern, max_samples=15
         )
-        if report.message:
-            ctx.deps.on_progress(
-                f"  check_pattern_coverage({pattern!r}) -> error: {report.message}",
-            )
-        else:
-            ctx.deps.on_progress(
-                f"  check_pattern_coverage({pattern!r}) -> "
-                f"{report.matched}/{report.total} = "
-                f"{report.coverage:.0%}",
-            )
-        return report
 
     return agent
 
@@ -2534,11 +2518,7 @@ def _build_finalize_agent(
         Use this to find album_ids for sub_series proposals and to check
         numbering state without needing get_album_details.
         """
-        results = _search_included_albums(ctx.deps.all_decisions, query)
-        ctx.deps.on_progress(
-            f"  search_included_albums({query!r}) -> {len(results)} hits",
-        )
-        return results
+        return _search_included_albums(ctx.deps.all_decisions, query)
 
     @agent.tool
     def search_excluded_albums(
@@ -2565,11 +2545,7 @@ def _build_finalize_agent(
             by_title[d.title]["album_ids"].append(
                 {"album_id": d.album_id, "provider": d.provider},
             )
-        results = sorted(by_title.values(), key=lambda x: x["title"])
-        ctx.deps.on_progress(
-            f"  search_excluded_albums({query!r}) -> {len(results)} titles",
-        )
-        return results
+        return sorted(by_title.values(), key=lambda x: x["title"])
 
     @agent.tool
     def propose_pattern_update(
@@ -2617,16 +2593,9 @@ def _build_finalize_agent(
             frozen=ctx.deps.pattern_from_catalog,
         )
         if impact["rejected"]:
-            ctx.deps.on_progress(
-                f"  finalize propose_pattern_update rejected: {impact['rejected']}",
-            )
             raise ModelRetry(impact["rejected"])
 
         ctx.deps.pattern = new_pattern
-        ctx.deps.on_progress(
-            f"  finalize propose_pattern_update -> {new_pattern}\n"
-            f"    {impact['report']}",
-        )
         return f"Pattern updated to {new_pattern}. {impact['report']}"
 
     @agent.tool
@@ -2643,10 +2612,7 @@ def _build_finalize_agent(
                 else None
             ),
         )
-        issues = lint_curation(partial_curation)
-        if issues:
-            ctx.deps.on_progress(f"  Finalize lint: {len(issues)} issue(s)")
-        return issues
+        return lint_curation(partial_curation)
 
     @agent.tool
     def propose_series_facts(
@@ -2720,10 +2686,6 @@ def _build_finalize_agent(
 
         if not recorded:
             return "No new facts proposed (all already documented or empty)."
-
-        ctx.deps.on_progress(
-            f"  propose_series_facts -> {', '.join(recorded)}",
-        )
         return f"Recorded {len(recorded)} new fact(s): {', '.join(recorded)}"
 
     return agent

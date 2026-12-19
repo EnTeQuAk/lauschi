@@ -168,7 +168,7 @@ def _build_audit_agent(
         """
         q = query.lower()
         albums = ctx.deps.curation.get("albums", [])
-        results = [
+        return [
             {
                 "album_id": a["album_id"],
                 "provider": a.get("provider", "?"),
@@ -177,17 +177,11 @@ def _build_audit_agent(
             for a in albums
             if a.get("include") and q in a["title"].lower()
         ]
-        ctx.deps.on_progress(
-            f"  search_included_albums({query!r}) -> {len(results)} hits",
-        )
-        return results
 
     @agent.tool
     def lint_current_curation(ctx: RunContext[AuditDeps]) -> list[str]:
         """Run deterministic structural checks on the current curation."""
-        issues = lint_curation(ctx.deps.curation)
-        ctx.deps.on_progress(f"  lint_current_curation -> {len(issues)} issues")
-        return issues
+        return lint_curation(ctx.deps.curation)
 
     return agent
 

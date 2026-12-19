@@ -176,15 +176,17 @@ class TestToolProgressHook(unittest.TestCase):
             msg == "  get_album_details(spotify, 3 ids) -> 2 found, 1 without details"
         )
 
-    def test_unknown_tool_no_progress(self) -> None:
+    def test_a_tool_without_its_own_line_gets_the_default_one(self) -> None:
         hooks = build_progress_hooks()
         hook = self._get_tool_hook(hooks)
         ctx = self._make_ctx()
         call = self._make_call("some_other_tool")
         tool_def = MagicMock()
 
-        self._run(hook(ctx, call=call, tool_def=tool_def, args={}, result="ok"))
-        ctx.deps.on_progress.assert_not_called()
+        self._run(
+            hook(ctx, call=call, tool_def=tool_def, args={"query": "q"}, result="ok")
+        )
+        ctx.deps.on_progress.assert_called_once_with("  some_other_tool('q') -> ok")
 
     def test_skips_when_no_on_progress(self) -> None:
         hooks = build_progress_hooks()

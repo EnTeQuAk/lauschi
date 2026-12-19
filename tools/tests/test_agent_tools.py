@@ -152,22 +152,26 @@ def _lookups(n: int) -> ModelResponse:
     )
 
 
-def _refused(part: ToolReturnPart) -> bool:
+def _refused(part: ToolReturnPart | RetryPromptPart) -> bool:
+    if not isinstance(part, ToolReturnPart):
+        return False
     return (part.metadata or {}).get("origin", "").endswith("tool_budgets.refusal.v1")
 
 
 async def _answer_first_tool_calls(
     agent: Agent[Any, Any], deps: AgentDeps
-) -> list[ToolReturnPart]:
+) -> list[ToolReturnPart | RetryPromptPart]:
     """Run until the model's first tool calls are answered, then stop."""
     async with agent.iter("go", deps=deps) as run:
         async for node in run:
             if Agent.is_model_request_node(node):
-                returns = [
-                    p for p in node.request.parts if isinstance(p, ToolReturnPart)
+                answers = [
+                    p
+                    for p in node.request.parts
+                    if isinstance(p, ToolReturnPart | RetryPromptPart)
                 ]
-                if returns:
-                    return returns
+                if answers:
+                    return answers
     raise AssertionError("the run ended before any tool call was answered")
 
 
@@ -235,6 +239,56 @@ def test_a_batch_after_a_busy_batch_has_its_whole_budget() -> None:
     assert all("not configured" in p.content["error"] for p in returns), [
         p.content for p in returns
     ]
+
+
+@pytest.mark.parametrize(
+    ("build", "make_deps", "call", "line"),
+    [
+        (
+            _build_finalize_agent,
+            CurateDeps,
+            ToolCallPart("search_excluded_albums", {"query": "Kinofilm"}),
+            "  search_excluded_albums('Kinofilm') -> 0 results",
+        ),
+        (
+            _build_finalize_agent,
+            CurateDeps,
+            ToolCallPart("propose_series_facts", {}),
+            "  propose_series_facts([], [], []) -> No new facts proposed"
+            " (all already documented or empty).",
+        ),
+        (
+            _build_finalize_agent,
+            CurateDeps,
+            ToolCallPart("propose_pattern_update", {"patterns": []}),
+            "  propose_pattern_update([]) -> retry: patterns list cannot be empty",
+        ),
+        (
+            _build_metadata_agent,
+            CurateDeps,
+            ToolCallPart("check_pattern_coverage", {"pattern": "^Folge (\\d+)"}),
+            "  check_pattern_coverage('^Folge (\\\\d+)') -> 0/0 = 0%",
+        ),
+    ],
+    ids=["a list", "a text", "a retry", "its own line"],
+)
+def test_every_tool_call_is_written_to_the_transcript_once(
+    build: Callable[[Model], Agent[Any, Any]],
+    make_deps: Callable[[], AgentDeps],
+    call: ToolCallPart,
+    line: str,
+) -> None:
+    """A tool the hooks have no line for wrote nothing, unless it wrote
+    its own, and a ModelRetry never reached the transcript: a finalize
+    that kept proposing a pattern the run refused showed none of it."""
+    lines: list[str] = []
+    deps = make_deps()
+    deps.on_progress = lines.append
+    agent = build(FunctionModel(lambda m, i: ModelResponse(parts=[call])))
+
+    asyncio.run(_answer_first_tool_calls(agent, deps))
+
+    assert lines == [line]
 
 
 async def _answers_before_nudge(
