@@ -94,24 +94,25 @@ def families(catalog: list[CatalogEntry]) -> dict[str, Family]:
 def catalog_album_owners(
     catalog: list[CatalogEntry], entry_id: str
 ) -> dict[tuple[str, str], str]:
-    """Which series outside the entry's family ships each album, keyed by
-    (provider, album_id).
+    """Which other series ships each album, keyed by (provider, album_id).
 
     Shipping an album is a catalog fact, so it decides ownership on an
     artist page the entry shares with an unrelated series (Astrid Lindgren
-    and Ferien auf Saltkrokan). Inside a family a member's claim comes from
-    its current curation instead: a child curates its own line without
-    inheriting anything, and the root takes its children's claims from
-    their curations. Albums the entry ships itself, and albums two other
-    series both ship, have no single other owner and are left out.
+    and Ferien auf Saltkrokan), and for a split child on the page it
+    shares with its siblings: what Die kleine Hexe ships is not the
+    Hörbücher line's. The family root is no owner here. A child inherits
+    nothing from it, since the child's line may be what the root ships
+    today, and the root takes its children's claims from their current
+    curations. Albums the entry ships itself, and albums two other series
+    both ship, have no single other owner and are left out.
     """
     entry = next((e for e in catalog if e.id == entry_id), None)
-    family = (
-        {m.id for m in family_of(entry, catalog).members}
-        | {entry.split_from or entry.id}
-        if entry is not None
-        else set()
-    )
+    if entry is None:
+        no_owners: set[str] = set()
+    elif entry.split_from:
+        no_owners = {entry.split_from}
+    else:
+        no_owners = {m.id for m in family_of(entry, catalog).members} | {entry.id}
     own: set[tuple[str, str]] = set()
     shippers: dict[tuple[str, str], set[str]] = {}
     for e in catalog:
@@ -120,7 +121,7 @@ def catalog_album_owners(
                 key = (provider, album["id"])
                 if e.id == entry_id:
                     own.add(key)
-                elif e.id not in family:
+                elif e.id not in no_owners:
                     shippers.setdefault(key, set()).add(e.id)
     return {
         key: next(iter(ids))

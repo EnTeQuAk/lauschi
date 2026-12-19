@@ -142,7 +142,9 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    each album on one question, is it this line. Only its own applied
    albums arrive included. An album that matches exactly one family
    member's `episode_pattern` is settled by that fact before the model
-   runs. A claim needs the model's full confidence: an include below
+   runs, and so is an album a sibling ships: it stays that sibling's.
+   What the root ships stays open to the child, since its line may be
+   what the root ships today. A claim needs the model's full confidence: an include below
    `high` goes to the root, and a title the child claims on one provider
    is claimed on the other too. The root then takes its children's claims
    from their current curations, so `curate --all` finishes every child

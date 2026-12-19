@@ -97,15 +97,24 @@ FAMILY = [
 ]
 
 
-def test_family_members_are_no_shipping_owners_inside_the_family() -> None:
-    """Inside a family a member's claim comes from its current curation,
-    not from what series.json shipped at the last apply. A child curates
-    its own line without inheriting the parent's or a sibling's albums,
-    and the parent takes the children's claims from their curations.
-    A series outside the family still owns what it ships."""
-    for member in ("hexe_lilli", "hexe_lilli_erstleser"):
-        owners = catalog_album_owners(FAMILY, member)
-        assert ("spotify", "main1") not in owners
-        assert ("spotify", "erst1") not in owners
-        assert ("spotify", "film1") not in owners
-        assert owners[("spotify", "wh1")] == "wilde_huehner"
+def test_the_root_takes_its_childrens_claims_from_their_curations() -> None:
+    """The root's claims come from its children's current curations, not
+    from what series.json shipped at the last apply. A series outside the
+    family still owns what it ships."""
+    owners = catalog_album_owners(FAMILY, "hexe_lilli")
+    assert ("spotify", "main1") not in owners
+    assert ("spotify", "erst1") not in owners
+    assert ("spotify", "film1") not in owners
+    assert owners[("spotify", "wh1")] == "wilde_huehner"
+
+
+def test_a_child_leaves_what_a_sibling_ships_to_that_sibling() -> None:
+    """Otfried Preußler's Hörbücher line claimed the readings of "Die
+    kleine Hexe" and "Der kleine Wassermann", which their own entries
+    ship, so they would have shipped twice. A child still inherits
+    nothing from the root: its line may be what the root ships today."""
+    owners = catalog_album_owners(FAMILY, "hexe_lilli_erstleser")
+    assert owners[("spotify", "film1")] == "hexe_lilli_kinofilm"
+    assert ("spotify", "main1") not in owners
+    assert ("spotify", "erst1") not in owners
+    assert owners[("spotify", "wh1")] == "wilde_huehner"
