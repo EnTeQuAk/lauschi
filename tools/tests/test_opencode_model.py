@@ -257,15 +257,9 @@ _DEEPSEEK_MODELS = pytest.mark.parametrize(
 
 @_DEEPSEEK_MODELS
 def test_deepseek_names_its_low_thinking_effort(model: str) -> None:
-    """DeepSeek V4 Pro and V4.1 Flash think at low, high or max, or not at
-    all. Without a named effort the host runs V4 Pro at low and V4.1
-    Flash at high, so the effort is sent and a changed default cannot
-    move the results. On the eval cases low got V4 Pro 571 of 585, 561 of
-    573 and 569 of 585 albums right, with 2, 0 and 3 albums of wrong
-    content. With thinking off it shipped 6 of wrong content, and high
-    got 570 right for more than twice the output tokens. V4.1 Flash got
-    every album right at low and at high, and high took about half again
-    as many tokens."""
+    """Without a named effort the host runs V4 Pro at low and V4.1 Flash at
+    high, so the effort is sent and a changed default cannot move the
+    results. The eval rounds behind low are in `_opencode._OVERRIDES`."""
     for phase in ("curate", "finalize", "audit"):
         s = get_model_settings(phase, model)
         assert s.get("openai_reasoning_effort") == "low", phase
@@ -293,8 +287,7 @@ def test_the_cli_owns_its_output() -> None:
 def test_the_curator_and_the_auditor_come_from_different_model_families() -> None:
     """The audit is a second pair of eyes only when another family's model
     reads the curation. DeepSeek curates and Gemma audits since 2026-10-14,
-    after the eval cases and two whole-catalog runs. V4.1 Flash curates
-    since 2026-12-19, as Ollama Cloud retires V4 Pro on 2027-01-07."""
+    after the eval cases and two whole-catalog runs."""
     family = re.compile(r"[a-z]+")
     curator = curate_ops._DEFAULT_MODEL
     auditor = audit_ops._DEFAULT_MODEL

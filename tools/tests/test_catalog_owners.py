@@ -111,8 +111,7 @@ def test_the_root_takes_its_childrens_claims_from_their_curations() -> None:
 def test_a_child_leaves_what_a_sibling_ships_to_that_sibling() -> None:
     """Otfried Preußler's Hörbücher line claimed the readings of "Die
     kleine Hexe" and "Der kleine Wassermann", which their own entries
-    ship, so they would have shipped twice. A child still inherits
-    nothing from the root: its line may be what the root ships today."""
+    ship, so they would have shipped twice."""
     owners = catalog_album_owners(FAMILY, "hexe_lilli_erstleser")
     assert owners[("spotify", "film1")] == "hexe_lilli_kinofilm"
     assert ("spotify", "main1") not in owners

@@ -112,7 +112,7 @@ def catalog_album_owners(
     elif entry.split_from:
         no_owners = {entry.split_from}
     else:
-        no_owners = {m.id for m in family_of(entry, catalog).members} | {entry.id}
+        no_owners = {c.id for c in family_of(entry, catalog).children}
     own: set[tuple[str, str]] = set()
     shippers: dict[tuple[str, str], set[str]] = {}
     for e in catalog:

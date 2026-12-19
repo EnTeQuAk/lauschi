@@ -195,16 +195,20 @@ _OVERRIDES: dict[str, dict[str, ModelSettings]] = {
         ),
     ),
     # DeepSeek V4 Pro and V4.1 Flash think at low, high or max, or not at
-    # all. Without an effort the host runs V4 Pro at low and V4.1 Flash
-    # at high (the models' entries at ollama.com/api/show), and the
-    # vendor's own API high, so the effort is named here and a changed
-    # default cannot move results and cost. Everything else is the phase
-    # default, which is what their eval rounds ran with. V4 Pro got 571 of
-    # 585, 561 of 573 and 569 of 585 albums right without an effort, 563
-    # of 574 with it named. With thinking off it shipped more wrong
-    # content, and high got 570 right for more than twice the output
-    # tokens. V4.1 Flash got every album right at low and at high, and
-    # high took about half again as many input and output tokens.
+    # all. The effort is named here, so a changed default cannot move
+    # results and cost. Everything else is the phase default, which is
+    # what their eval rounds ran with.
+    #
+    # V4.1 Flash: without an effort the host runs high (the model's entry
+    # at ollama.com/api/show). It got every album of the eval cases right
+    # at low and at high, and high took about half again as many input
+    # and output tokens.
+    #
+    # V4 Pro: without an effort the host runs low and the vendor's own API
+    # high. It got 571 of 585, 561 of 573 and 569 of 585 albums right
+    # without an effort, 563 of 574 with it named. With thinking off it
+    # shipped more wrong content, and high got 570 right for more than
+    # twice the output tokens.
     #
     # The vendor's API ignores temperature in thinking mode
     # (api-docs.deepseek.com/api/create-chat-completion), and its rounds

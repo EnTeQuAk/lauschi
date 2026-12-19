@@ -14,7 +14,7 @@ _CATALOG_SUBDIR = Path("assets") / "catalog"
 def checkout_root() -> Path:
     """The checkout this code runs from, whatever LAUSCHI_REPO_ROOT says.
     Machine-local files that belong to the working copy, not to the
-    catalog data, live here (the Logfire credential)."""
+    catalog data, live here (the Logfire credential, the MusicKit key)."""
     return Path(__file__).resolve().parent.parent.parent.parent.parent
 
 

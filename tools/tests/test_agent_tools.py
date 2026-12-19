@@ -29,6 +29,7 @@ from lauschi_catalog.catalog.curate_ops import (
 )
 from lauschi_catalog.reference import ReferenceIndex
 from tests.test_reference_index import fake_source
+from tests.test_reference_index import index as fake_index
 
 
 class TestBuildAgentTools(unittest.TestCase):
@@ -189,13 +190,13 @@ def test_a_batch_after_a_busy_batch_has_its_whole_budget() -> None:
     ("index", "series_name", "line"),
     [
         (
-            lambda: ReferenceIndex(fake_source(), use_cache=False),
+            fake_index,
             "Kommissar Kugelblitz",
             "  lookup_reference_lines('Kommissar Kugelblitz')"
             " -> 'Kommissar Kugelblitz', 2 line(s)",
         ),
         (
-            lambda: ReferenceIndex(fake_source(), use_cache=False),
+            fake_index,
             "Gibt es nicht",
             "  lookup_reference_lines('Gibt es nicht')"
             " -> error: No series named 'Gibt es nicht' in the index.",
@@ -213,8 +214,7 @@ def test_every_reference_lookup_is_written_to_the_transcript(
     index: Callable[[], ReferenceIndex], series_name: str, line: str
 ) -> None:
     """A lookup that finds nothing is part of why a batch decided as it
-    did, and Otfried Preußler's first batch (2026-11-15) showed one of
-    its five lookups."""
+    did, so the transcript shows it like a lookup that found a brand."""
     lines: list[str] = []
     deps = CurateDeps()
     deps.reference = index()
