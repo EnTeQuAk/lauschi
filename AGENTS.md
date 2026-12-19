@@ -50,7 +50,7 @@ agents' `lookup_reference_lines` tool and `lauschi-catalog reference <title>`
 (a brand's lines and their numbered episodes; lags on new releases, so
 absence there proves nothing).
 
-Default models: `deepseek-v4-pro:0813` curates, `gemma4:31b` audits. The
+Default models: `deepseek-v4.1-flash:1214` curates, `gemma4:31b` audits. The
 4-eye principle requires two different model families. The phases default
 to temperature 0 and seed 42, and each model's measured settings (DeepSeek
 at low thinking effort, Gemma with thinking on and its vendor's sampling)
