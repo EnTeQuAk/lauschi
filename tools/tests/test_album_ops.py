@@ -1,10 +1,12 @@
 """Tests for catalog.album_ops module."""
 
 import json
+from unittest import mock
 
 import pytest
 
 from lauschi_catalog.catalog import album_ops
+from lauschi_catalog.providers import Album
 
 
 @pytest.fixture
@@ -109,3 +111,63 @@ class TestUpdateAlbum:
         alb = next(a for a in data["albums"] if a["album_id"] == "alb1")
         assert alb["decided_by"] == "operator"
         assert alb["decided_at"]
+
+
+class TestIncludeUnlistedAlbum:
+    """Benjamin Blümchen's Folge 39 is on no Apple artist page, so its
+    curation never held it and a person had no way to include it."""
+
+    def test_the_album_joins_included_and_listed_for_curate(self, scratch_catalog):
+        scratch_catalog.write_series(
+            {
+                "id": "benjamin_bluemchen",
+                "title": "Benjamin Blümchen",
+                "episode_pattern": r"^Folge (\d+)",
+                "providers": {"apple_music": {"artist_ids": ["1"], "albums": []}},
+            }
+        )
+        scratch_catalog.write_curation({"id": "benjamin_bluemchen", "albums": []})
+        album = Album(
+            id="463231091",
+            name="Folge 39: Benjamin kauft ein",
+            provider="apple_music",
+            release_date="2007-01-01",
+            barcode="4001504265397",
+        )
+
+        result = album_ops.include_unlisted_album(
+            "benjamin_bluemchen", album, note="Found on Apple Music by the audit."
+        )
+
+        assert result.ok
+        data = scratch_catalog.read_curation("benjamin_bluemchen")
+        assert data["unlisted_albums"] == ["apple_music:463231091"]
+        assert data["albums"] == [
+            {
+                "album_id": "463231091",
+                "provider": "apple_music",
+                "title": "Folge 39: Benjamin kauft ein",
+                "release_date": "2007-01-01",
+                "barcode": "4001504265397",
+                "include": True,
+                "episode_num": 39,
+                "confidence": "high",
+                "notes": "Found on Apple Music by the audit.",
+                "decided_by": "operator",
+                "decided_at": mock.ANY,
+            }
+        ]
+
+    def test_an_album_the_curation_holds_is_left_to_include(self, scratch_catalog):
+        scratch_catalog.write_curation(
+            {
+                "id": "s",
+                "albums": [{"album_id": "x", "provider": "spotify", "include": False}],
+            }
+        )
+        album = Album(id="x", name="X", provider="spotify")
+        result = album_ops.include_unlisted_album("s", album, note=None)
+        assert not result.ok
+        assert scratch_catalog.read_curation("s")["albums"] == [
+            {"album_id": "x", "provider": "spotify", "include": False}
+        ]

@@ -4,8 +4,11 @@ import json
 from dataclasses import dataclass
 
 from lauschi_catalog.catalog.curate_ops import album_provenance
+from lauschi_catalog.catalog.episode_range import title_number
 from lauschi_catalog.catalog.io import safe_write_json
+from lauschi_catalog.catalog.loader import lookup_catalog_entry
 from lauschi_catalog.catalog.paths import curation_path
+from lauschi_catalog.providers import Album
 
 
 @dataclass
@@ -60,3 +63,45 @@ def update_album(
             return AlbumResult(ok=True)
 
     return AlbumResult(ok=False, error="album not found")
+
+
+def include_unlisted_album(
+    series_id: str, album: Album, note: str | None
+) -> AlbumResult:
+    """Include an album the curation does not hold, as a person's decision.
+
+    Some albums no artist page lists (Benjamin Blümchen's Folge 39 on
+    Apple Music), so curate never saw them. The album is numbered by the
+    entry's own pattern, and its ``provider:album_id`` goes into
+    ``unlisted_albums``, so the next curate looks it up and keeps it.
+    """
+    path = curation_path(series_id)
+    if not path.exists():
+        return AlbumResult(ok=False, error="curation not found")
+    data = json.loads(path.read_text())
+    for row in data.get("albums", []):
+        if row.get("album_id") == album.id and row.get("provider") == album.provider:
+            return AlbumResult(ok=False, error="the curation already holds it")
+
+    entry = lookup_catalog_entry(series_id)
+    pattern = entry.effective_pattern(album.provider) if entry else None
+    record: dict[str, object] = {
+        "album_id": album.id,
+        "provider": album.provider,
+        "title": album.name,
+        "release_date": album.release_date,
+        "barcode": album.barcode,
+        "include": True,
+        "episode_num": title_number(pattern, album.name),
+        "confidence": "high",
+    }
+    if note is not None:
+        record["notes"] = note
+    record.update(album_provenance("operator"))
+    data.setdefault("albums", []).append(record)
+    ref = f"{album.provider}:{album.id}"
+    unlisted = data.setdefault("unlisted_albums", [])
+    if ref not in unlisted:
+        unlisted.append(ref)
+    safe_write_json(path, data)
+    return AlbumResult(ok=True)

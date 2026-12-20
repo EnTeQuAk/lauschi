@@ -250,6 +250,9 @@ the wrong entry of a family moves with
 `catalog-edit move <from> <to> <provider>:<album_id>...`: the entry that
 gives it up records the new owner, the entry that takes it numbers it by its
 own pattern, and `apply` for both (the giving one first) writes series.json.
+`catalog-edit include <id> <album_id> -p <provider>` also takes an album the
+curation does not hold: it looks the album up on the store, includes it
+numbered by the entry's pattern and lists it in `unlisted_albums`.
 An escalation you judged and found wrong (the auditor calls a different
 recording a duplicate, say) you approve with
 `catalog-edit resolve <id> --note "<why>"`: the review records who resolved

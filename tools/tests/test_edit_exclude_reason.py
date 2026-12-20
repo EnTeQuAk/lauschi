@@ -13,7 +13,9 @@ from typing import Any
 import pytest
 from click.testing import CliRunner
 
+from lauschi_catalog.catalog.providers_init import ProvidersResult
 from lauschi_catalog.commands import edit as edit_mod
+from lauschi_catalog.providers import Album
 from tests.conftest import ScratchCatalog
 
 
@@ -136,3 +138,45 @@ def test_include_without_a_note_keeps_the_one_there(curation: Path) -> None:
     result = runner.invoke(edit_mod.include, ["test_series", "spotify-album-1"])
     assert result.exit_code == 0, result.output
     assert _read(curation)["notes"] == "Same as Folge 1"
+
+
+class _Store:
+    name = "apple_music"
+
+    def album_details(self, album_id: str) -> Album | None:
+        if album_id != "463231091":
+            return None
+        return Album(
+            id=album_id, name="Folge 39: Benjamin kauft ein", provider=self.name
+        )
+
+
+def test_include_looks_up_an_album_the_curation_does_not_hold(
+    curation: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        edit_mod, "init_providers", lambda which: ProvidersResult(providers=[_Store()])
+    )
+    result = CliRunner().invoke(
+        edit_mod.include,
+        ["test_series", "463231091", "-p", "apple_music", "-n", "Off the artist page"],
+    )
+    assert result.exit_code == 0, result.output
+    data = json.loads(curation.read_text())
+    assert data["unlisted_albums"] == ["apple_music:463231091"]
+    assert data["albums"][-1]["title"] == "Folge 39: Benjamin kauft ein"
+    assert data["albums"][-1]["include"] is True
+
+
+def test_include_of_an_album_the_store_does_not_know_fails(
+    curation: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        edit_mod, "init_providers", lambda which: ProvidersResult(providers=[_Store()])
+    )
+    result = CliRunner().invoke(
+        edit_mod.include, ["test_series", "nope", "-p", "apple_music"]
+    )
+    assert result.exit_code == 1
+    assert "nope" in result.output
+    assert "unlisted_albums" not in json.loads(curation.read_text())

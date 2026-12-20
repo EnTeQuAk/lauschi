@@ -6,11 +6,13 @@ from pathlib import Path
 import click
 from rich.console import Console
 
+from lauschi_catalog.catalog.album_ops import include_unlisted_album
 from lauschi_catalog.catalog.canonical import album_sort_key
 from lauschi_catalog.catalog.curate_ops import album_provenance
 from lauschi_catalog.catalog.io import safe_write_json
 from lauschi_catalog.catalog.merge_ops import move_albums
 from lauschi_catalog.catalog.paths import curation_path
+from lauschi_catalog.catalog.providers_init import init_providers
 from lauschi_catalog.catalog.reasons import CURATE_REASON_KEYS
 from lauschi_catalog.catalog.review_ops import resolve_escalation
 
@@ -87,7 +89,11 @@ def exclude(
 @click.option("--provider", "-p", default="spotify")
 @_note_option
 def include(series_id: str, album_id: str, provider: str, note: str | None) -> None:
-    """Include a previously excluded album."""
+    """Include an excluded album, or one the curation does not hold.
+
+    An album no artist page lists is looked up on the store, and the next
+    curate keeps it.
+    """
     path, data = _load(series_id)
     for a in data["albums"]:
         if a["album_id"] == album_id and a.get("provider", "spotify") == provider:
@@ -99,7 +105,18 @@ def include(series_id: str, album_id: str, provider: str, note: str | None) -> N
             console.print(f"Included: {a['title']}")
             _save(path, data)
             return
-    console.print(f"[yellow]Album {album_id} not found in {series_id}[/yellow]")
+
+    stores = init_providers(provider).providers
+    album = stores[0].album_details(album_id) if stores else None
+    if album is None:
+        console.print(f"[red]{provider} has no album {album_id}[/red]")
+        raise SystemExit(1)
+    result = include_unlisted_album(series_id, album, note)
+    if not result.ok:
+        console.print(f"[red]{result.error}[/red]")
+        raise SystemExit(1)
+    console.print(f"Included: {album.name} (not on the artist page)")
+    console.print(f"[green]Saved {path}[/green]")
 
 
 @edit.command()
