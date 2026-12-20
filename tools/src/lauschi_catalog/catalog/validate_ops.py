@@ -128,7 +128,8 @@ def validate_l1(entries: list[CatalogEntry]) -> list[str]:
     # Cross-series album uniqueness. A collaboration album ships under every
     # credited music artist, and the app matches it to each of them
     # (CatalogService._buildAlbumIndex). Any other album in two series puts
-    # the kid's episode under a tile it doesn't belong to.
+    # the kid's episode under a tile it doesn't belong to, and a split family
+    # gives each album to one member.
     owners: dict[tuple[str, str], list[CatalogEntry]] = {}
     for e in entries:
         for provider, cfg in e.providers.items():
@@ -137,7 +138,10 @@ def validate_l1(entries: list[CatalogEntry]) -> list[str]:
     for (provider, album_id), shippers in sorted(owners.items()):
         if len(shippers) < 2:
             continue
-        if all(e.content_type == "music" for e in shippers):
+        roots = {e.split_from or e.id for e in shippers}
+        if len(roots) == len(shippers) and all(
+            e.content_type == "music" for e in shippers
+        ):
             continue
         series_ids = sorted(e.id for e in shippers)
         issues.append(

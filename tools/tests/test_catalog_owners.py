@@ -58,6 +58,21 @@ def test_a_music_artist_shares_what_another_music_artist_ships() -> None:
     }
 
 
+def test_a_music_sibling_still_owns_what_it_ships() -> None:
+    lernland = _entry("lichterkinder_lernland", content_type="music")
+    lernland.split_from = "lichterkinder"
+    weihnacht = _entry("lichterkinder_weihnacht", "advent", content_type="music")
+    weihnacht.split_from = "lichterkinder"
+    catalog = [
+        _entry("lichterkinder", content_type="music"),
+        lernland,
+        weihnacht,
+    ]
+    assert catalog_album_owners(catalog, "lichterkinder_lernland") == {
+        ("spotify", "advent"): "lichterkinder_weihnacht"
+    }
+
+
 def test_an_undecided_album_another_series_ships_is_its_bleed() -> None:
     owners = catalog_album_owners(CATALOG, "madita")
     remaining = [

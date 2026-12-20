@@ -103,10 +103,10 @@ def catalog_album_owners(
     Hörbücher line's. The family root is no owner here. A child inherits
     nothing from it, since the child's line may be what the root ships
     today, and the root takes its children's claims from their current
-    curations. A music artist owns nothing for another music artist: a
-    collaboration album ships under every credited artist. Albums the
-    entry ships itself, and albums two other series both ship, have no
-    single other owner and are left out.
+    curations. A music artist owns nothing for a music artist of another
+    family: a collaboration album ships under every credited artist.
+    Albums the entry ships itself, and albums two other series both ship,
+    have no single other owner and are left out.
     """
     entry = next((e for e in catalog if e.id == entry_id), None)
     if entry is None:
@@ -116,7 +116,12 @@ def catalog_album_owners(
     else:
         no_owners = {c.id for c in family_of(entry, catalog).children}
     if entry is not None and entry.content_type == "music":
-        no_owners |= {e.id for e in catalog if e.content_type == "music"}
+        root_id = entry.split_from or entry.id
+        no_owners |= {
+            e.id
+            for e in catalog
+            if e.content_type == "music" and (e.split_from or e.id) != root_id
+        }
     own: set[tuple[str, str]] = set()
     shippers: dict[tuple[str, str], set[str]] = {}
     for e in catalog:

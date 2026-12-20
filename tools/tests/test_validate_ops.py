@@ -187,6 +187,18 @@ def test_l1_allows_an_album_two_music_artists_ship() -> None:
     assert issues == []
 
 
+def test_l1_flags_an_album_two_music_entries_of_one_family_ship() -> None:
+    # A split family gives each album to one member, music or not.
+    child = _entry_with("lichterkinder_lernland", ["111"], content_type="music")
+    child.split_from = "lichterkinder"
+    issues = validate_l1(
+        [_entry_with("lichterkinder", ["111"], content_type="music"), child]
+    )
+    assert issues == [
+        "Album apple_music:111 ships in 2 series: lichterkinder, lichterkinder_lernland"
+    ]
+
+
 def test_l1_flags_an_album_a_music_artist_shares_with_a_hoerspiel() -> None:
     issues = validate_l1(
         [
