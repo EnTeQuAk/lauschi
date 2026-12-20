@@ -224,3 +224,16 @@ def test_a_series_the_catalog_does_not_know_keeps_its_split_from(
     existing.write_text(json.dumps(data))
     path = save_curation(_series())
     assert json.loads(path.read_text())["split_from"] == "proposed_parent"
+
+
+def test_save_curation_replaces_the_unlisted_albums(curation_dir: Path):
+    """The run's lookups are the list now, so a gone album leaves it."""
+    p = _write_existing(curation_dir, "listed")
+    data = json.loads(p.read_text())
+    data["unlisted_albums"] = ["apple_music:gone", "apple_music:463231091"]
+    p.write_text(json.dumps(data))
+    series = _series("listed")
+    series.unlisted_albums = ["apple_music:463231091"]
+    save_curation(series)
+    saved = json.loads(p.read_text())
+    assert saved["unlisted_albums"] == ["apple_music:463231091"]

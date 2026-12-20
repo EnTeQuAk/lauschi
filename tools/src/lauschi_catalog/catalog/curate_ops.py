@@ -1962,6 +1962,10 @@ class CuratedSeries(BaseModel):
     #: ``provider:album_id`` decisions the model returned for albums it
     #: was never given; dropped, see decisions_from_answer
     orphan_ids: list[str] = Field(default_factory=list)
+    #: ``provider:album_id`` of the albums no artist page lists that the
+    #: curation holds by id: shipped ones a page dropped, and ones an
+    #: audit or a person named. The next curate looks them up again.
+    unlisted_albums: list[str] = Field(default_factory=list)
     # Deterministic regressions vs the previous curation (see
     # lint_ops.lint_regression). CRITICAL entries hard-gate audit
     # approval.
@@ -2818,30 +2822,37 @@ def _fill_barcodes(albums: list[dict], details: dict[str, Album]) -> None:
             a["barcode"] = detail.barcode
 
 
-def keep_unlisted_shipped(
+def keep_unlisted_albums(
     all_albums: list[dict],
     providers: list[CatalogProvider],
     entry: "CatalogEntry | None",
+    *,
+    unlisted: Sequence[str],
     on_progress: Progress,
 ) -> tuple[list[dict], list[str]]:
-    """Carry shipped albums the artist page no longer lists, while they exist.
+    """Carry albums the artist page does not list, while they exist.
 
     A provider can drop an album from the artist page and keep serving
-    it by id (Spotify, Volker Rosin, 2026-09-30), so a shipped album
-    discovery misses is looked up. One that exists joins the discovered
-    albums, and preseed carries its decision. One the provider no longer
-    knows is dropped. One that cannot be checked is returned as an error
-    that makes the run incomplete. Returns the albums and those errors.
+    it by id (Spotify, Volker Rosin, 2026-09-30), and some albums no page
+    lists at all (Benjamin Blümchen's Folge 39 on Apple Music). So the
+    albums the entry ships and the ``provider:album_id`` refs the
+    curation keeps in ``unlisted`` are looked up when discovery misses
+    them. One that exists joins the discovered albums, and preseed
+    carries its decision. One the provider no longer knows is dropped.
+    One that cannot be checked is returned as an error that makes the
+    run incomplete. Returns the albums and those errors.
     """
-    if entry is None:
-        return all_albums, []
     listed = {(a["provider"], a["id"]) for a in all_albums}
     kept = list(all_albums)
     errors: list[str] = []
     for provider in providers:
-        cfg = entry.providers.get(provider.name)
-        shipped = [x["id"] for x in cfg.albums] if cfg else []
-        missing = [i for i in shipped if (provider.name, i) not in listed]
+        cfg = entry.providers.get(provider.name) if entry is not None else None
+        known = [x["id"] for x in cfg.albums] if cfg else []
+        for ref in unlisted:
+            name, _, album_id = ref.partition(":")
+            if name == provider.name:
+                known.append(album_id)
+        missing = [i for i in dict.fromkeys(known) if (provider.name, i) not in listed]
         if not missing:
             continue
         batch = provider.albums_by_ids(missing)
@@ -2850,17 +2861,17 @@ def keep_unlisted_shipped(
         gone = [i for i in missing if i not in found and i not in batch.unverified]
         if batch.albums:
             on_progress(
-                f"  [{provider.name}] Kept {len(batch.albums)} shipped album(s) "
-                f"the artist page no longer lists but that still exist"
+                f"  [{provider.name}] Kept {len(batch.albums)} album(s) the "
+                f"artist page does not list but that still exist"
             )
         if gone:
             on_progress(
-                f"  [{provider.name}] Dropped {len(gone)} shipped album(s) the "
+                f"  [{provider.name}] Dropped {len(gone)} album(s) the "
                 f"provider no longer knows: {', '.join(gone)}"
             )
         if batch.unverified:
             errors.append(
-                f"{provider.name}: could not check shipped album(s) "
+                f"{provider.name}: could not check album(s) "
                 f"{', '.join(batch.unverified)}"
             )
     return kept, errors
@@ -3034,9 +3045,19 @@ async def _run_large(
     artist_ids = discovery.artist_ids
     provider_errors = discovery.provider_errors
     incomplete = discovery.incomplete
-    all_albums, unchecked = keep_unlisted_shipped(
-        discovery.all_albums, providers, catalog_entry, on_progress
+    all_albums, unchecked = keep_unlisted_albums(
+        discovery.all_albums,
+        providers,
+        catalog_entry,
+        unlisted=(existing_curation or {}).get("unlisted_albums", []),
+        on_progress=on_progress,
     )
+    on_page = {(a["provider"], a["id"]) for a in discovery.all_albums}
+    unlisted_albums = [
+        f"{a['provider']}:{a['id']}"
+        for a in all_albums
+        if (a["provider"], a["id"]) not in on_page
+    ]
     if unchecked:
         provider_errors.extend(unchecked)
         incomplete = True
@@ -3562,6 +3583,7 @@ async def _run_large(
         usage=usage_total,
         usage_by_phase=usage_by_phase,
         orphan_ids=orphan_ids,
+        unlisted_albums=unlisted_albums,
     )
 
 
@@ -3655,6 +3677,7 @@ def save_curation(
             "usage": series.usage,
             "usage_by_phase": series.usage_by_phase,
             "orphan_ids": series.orphan_ids,
+            "unlisted_albums": series.unlisted_albums,
         }
     )
 

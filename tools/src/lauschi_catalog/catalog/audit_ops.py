@@ -1244,6 +1244,11 @@ def _ignored_override(
 ) -> str | None:
     """Why the audit leaves this override alone, as a concern, or None
     when it is one to flag or apply."""
+    if album is None and o.action == "include":
+        return (
+            f"[unknown_album_id] {o.provider}:{o.album_id} is not an album "
+            f"in this curation; the next curate looks it up"
+        )
     if album is None:
         return (
             f"[unknown_album_id] {o.provider}:{o.album_id} is not an album "
@@ -1369,6 +1374,13 @@ def apply_audit(
         ignored = _ignored_override(o, album, data.get("id"))
         if ignored is not None:
             unknown_concerns.append(ignored)
+            # An album the auditor found off the artist page (on the web,
+            # say) gets decided by the next curate, which looks it up.
+            if album is None and o.action == "include":
+                ref = f"{o.provider}:{o.album_id}"
+                unlisted = data.setdefault("unlisted_albums", [])
+                if ref not in unlisted:
+                    unlisted.append(ref)
             continue
         assert album is not None  # an unknown album is always ignored
         # Materialize into the album record: include flags are the one

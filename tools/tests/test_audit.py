@@ -1327,6 +1327,47 @@ class TestApplyAuditOutputCaps:
             for c in data["review"]["concerns"]
         )
 
+    def test_an_album_the_audit_would_include_is_listed_for_the_next_curate(
+        self, scratch_catalog
+    ):
+        """Benjamin Blümchen's Folge 39 is on no Apple artist page, and the
+        auditor found it on the web. The next curate looks it up by id."""
+        curation = self._big_curation(3)
+        curation["unlisted_albums"] = ["spotify:kept"]
+        result = AuditResult(
+            approve=False,
+            overrides=[
+                AuditOverride(
+                    album_id="463231091",
+                    provider="apple_music",
+                    action="include",
+                    reason="Folge 39, missing on Apple Music",
+                ),
+                AuditOverride(
+                    album_id="kept", provider="spotify", action="include", reason="x"
+                ),
+            ],
+        )
+        _, data = self._apply(scratch_catalog, curation, result)
+        assert data["unlisted_albums"] == ["spotify:kept", "apple_music:463231091"]
+        assert any(
+            "apple_music:463231091" in c and "next curate" in c
+            for c in data["review"]["concerns"]
+        )
+
+    def test_an_album_the_audit_would_exclude_is_not_listed(self, scratch_catalog):
+        curation = self._big_curation(3)
+        result = AuditResult(
+            approve=True,
+            overrides=[
+                AuditOverride(
+                    album_id="ghost", provider="spotify", action="exclude", reason="x"
+                )
+            ],
+        )
+        _, data = self._apply(scratch_catalog, curation, result)
+        assert "unlisted_albums" not in data
+
     def test_wrong_provider_on_a_real_id_is_unknown(self, scratch_catalog):
         curation = self._big_curation(3)
         result = AuditResult(

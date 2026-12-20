@@ -144,6 +144,11 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    skips it. A prior curation with invalid album records (e.g. an
    off-vocabulary exclude_reason) aborts the run; normalize first with
    `lauschi-catalog reconcile --all --normalize`.
+   An album no artist page lists stays in the curation by id: one the
+   entry ships that a page dropped, and one an audit or a person named
+   (Benjamin Blümchen's Folge 39 on Apple Music is on no page). The
+   curation's `unlisted_albums` names them, and each curate looks them up
+   and decides them like the page's albums while the store has them.
    Split-off children (`split_from`) curate their own line and inherit
    nothing from the family. A child sees the whole shared page and decides
    each album on one question, is it this line. Only its own applied
@@ -201,7 +206,9 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    a fact the audit restates as the curator wrote it is confirmed, and one
    it would add, change or remove is a `[fact_flag]` concern.
    `audit --apply-overrides` lets an approving audit flip the albums and
-   write the facts itself.
+   write the facts itself. An include override on an album the curation
+   does not hold (one the auditor found on the store's website, say) goes
+   into `unlisted_albums`, so the next curate decides it.
 
 4. **Lint** (`lint`): Deterministic findings over curations: episode gaps,
    duplicates, regressions against the previous curation, unaudited facts.
