@@ -147,20 +147,23 @@ def test_no_pattern_no_albums_returns_empty():
 
 
 def _entry_with(
-    sid: str, album_ids: list[str], provider: str = "apple_music"
+    sid: str,
+    album_ids: list[str],
+    provider: str = "apple_music",
+    content_type: str | None = None,
 ) -> CatalogEntry:
     return CatalogEntry(
         id=sid,
         title=sid,
+        content_type=content_type,
         providers={provider: ProviderConfig(album_ids=album_ids, has_albums=True)},
     )
 
 
 def test_l1_flags_album_shipping_under_two_series():
-    """CatalogService._buildAlbumIndex keys by provider:albumId and lets
-    the last series win, so a duplicated album is attributed arbitrarily
-    and shows up under two tiles. This regressed 80 -> 269 albums during
-    the July 2026 splits before it was caught."""
+    """The app matches an album to every series that ships it, so a
+    Hörspiel album in two series shows up under two tiles. This regressed
+    80 -> 269 albums during the July 2026 splits before it was caught."""
     issues = validate_l1(
         [
             _entry_with("lego_city_klassik", ["111", "222"]),
@@ -171,6 +174,27 @@ def test_l1_flags_album_shipping_under_two_series():
     assert "222" in issues[0]
     assert "lego_city_klassik" in issues[0]
     assert "lego_city_tv_serie" in issues[0]
+
+
+def test_l1_allows_an_album_two_music_artists_ship() -> None:
+    # "Dein Schlaflied" is credited to Schnabi Schnabel and Senta.
+    issues = validate_l1(
+        [
+            _entry_with("schnabi_schnabel", ["111"], content_type="music"),
+            _entry_with("senta", ["111"], content_type="music"),
+        ]
+    )
+    assert issues == []
+
+
+def test_l1_flags_an_album_a_music_artist_shares_with_a_hoerspiel() -> None:
+    issues = validate_l1(
+        [
+            _entry_with("senta", ["111"], content_type="music"),
+            _entry_with("sentas_welt", ["111"]),
+        ]
+    )
+    assert issues == ["Album apple_music:111 ships in 2 series: senta, sentas_welt"]
 
 
 def test_l1_allows_same_album_id_across_providers():

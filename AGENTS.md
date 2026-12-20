@@ -130,6 +130,9 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    artist's albums, so a single whose song no shipped album has ships as
    that song's only release (`decided_by: only_release`). Code reads that
    from every album's track list, which the model sees a batch at a time.
+   A collaboration album stands on the page of every credited artist and
+   ships under each music artist among them. For any other entry, an album
+   that another series ships is that series' (`sub_series_bleed`).
    Re-curation is incremental: `--force` re-enters a series but
    carries prior decisions forward as a pre-seed the model may override, so
    a decided album is not re-asked. Albums the model does not decide stay

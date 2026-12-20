@@ -15,11 +15,12 @@ from lauschi_catalog.catalog.partition import bleed_owner, catalog_album_owners
 from tests.factories import decision
 
 
-def _entry(sid: str, *album_ids: str) -> CatalogEntry:
+def _entry(sid: str, *album_ids: str, content_type: str | None = None) -> CatalogEntry:
     albums = [{"id": i, "title": f"Titel {i}"} for i in album_ids]
     return CatalogEntry(
         id=sid,
         title=sid,
+        content_type=content_type,
         providers={
             "spotify": ProviderConfig(
                 artist_ids=["lindgren"], album_ids=list(album_ids), albums=albums
@@ -42,6 +43,19 @@ def test_owners_are_the_other_series_that_ship_the_album() -> None:
     assert ("spotify", "m1") not in owners
     # shipped by two other series: no single owner to name
     assert ("spotify", "shared") not in owners
+
+
+def test_a_music_artist_shares_what_another_music_artist_ships() -> None:
+    # A collaboration album stands on every credited artist's page and
+    # ships under each of them. A Hörspiel that ships an album still owns it.
+    catalog = [
+        _entry("schnabi_schnabel", "schlaflied", content_type="music"),
+        _entry("senta", content_type="music"),
+        _entry("sentas_welt", "hoerspiel"),
+    ]
+    assert catalog_album_owners(catalog, "senta") == {
+        ("spotify", "hoerspiel"): "sentas_welt"
+    }
 
 
 def test_an_undecided_album_another_series_ships_is_its_bleed() -> None:

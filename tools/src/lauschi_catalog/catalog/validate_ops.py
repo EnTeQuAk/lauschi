@@ -125,21 +125,25 @@ def validate_l1(entries: list[CatalogEntry]) -> list[str]:
                     f"marked no_artist_page ({cfg.no_artist_page})"
                 )
 
-    # Cross-series album uniqueness. The app indexes albums by
-    # provider:albumId and lets the last series in file order win
-    # (CatalogService._buildAlbumIndex), so a duplicated album is
-    # attributed arbitrarily and appears under two tiles in browse.
-    owners: dict[tuple[str, str], list[str]] = {}
+    # Cross-series album uniqueness. A collaboration album ships under every
+    # credited music artist, and the app matches it to each of them
+    # (CatalogService._buildAlbumIndex). Any other album in two series puts
+    # the kid's episode under a tile it doesn't belong to.
+    owners: dict[tuple[str, str], list[CatalogEntry]] = {}
     for e in entries:
         for provider, cfg in e.providers.items():
             for album_id in cfg.album_ids:
-                owners.setdefault((provider, album_id), []).append(e.id)
-    for (provider, album_id), series_ids in sorted(owners.items()):
-        if len(series_ids) > 1:
-            issues.append(
-                f"Album {provider}:{album_id} ships in "
-                f"{len(series_ids)} series: {', '.join(sorted(series_ids))}"
-            )
+                owners.setdefault((provider, album_id), []).append(e)
+    for (provider, album_id), shippers in sorted(owners.items()):
+        if len(shippers) < 2:
+            continue
+        if all(e.content_type == "music" for e in shippers):
+            continue
+        series_ids = sorted(e.id for e in shippers)
+        issues.append(
+            f"Album {provider}:{album_id} ships in "
+            f"{len(series_ids)} series: {', '.join(series_ids)}"
+        )
     issues.extend(_leftover_pattern_issues(entries))
     return issues
 
