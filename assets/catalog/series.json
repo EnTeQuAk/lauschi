@@ -272,6 +272,8 @@
             {"id": "6779628022", "episode": 268, "title": "Folge 268: Wenn die letzte Stunde schlägt", "release_date": "2026-07-03", "barcode": "4071498399255"},
             {"id": "6779628348", "episode": 269, "title": "Folge 269: Die Melodie", "release_date": "2026-07-17", "barcode": "4071498399279"},
             {"id": "6779628451", "episode": 270, "title": "Folge 270: Chaos ohne Ende", "release_date": "2026-07-31", "barcode": "4071498399293"},
+            {"id": "6844561569", "episode": 271, "title": "Folge 271: Der Flüsterwald", "release_date": "2026-12-11", "barcode": "4071576399054"},
+            {"id": "6844562096", "episode": 272, "title": "Folge 272: Die Neigung eines Baumes", "release_date": "2026-12-18", "barcode": "4071576399078"},
             {"id": "1521876878", "title": "Special: Tag der Erinnerungen", "release_date": "2016-01-01", "barcode": "4064066644253"},
             {"id": "1521876514", "title": "Das Hörspiel zum TV-Special", "release_date": "2020-04-24", "barcode": "4064066644260"}
           ]
@@ -549,6 +551,8 @@
             {"id": "1jnKWkDnqWk1bZ4teP1Xsy", "episode": 268, "title": "Folge 268: Wenn die letzte Stunde schlägt", "release_date": "2026-07-03", "barcode": "4071498399262"},
             {"id": "1ouC2qvZmcaxjMJnILrKqf", "episode": 269, "title": "Folge 269: Die Melodie", "release_date": "2026-07-17", "barcode": "4071498399286"},
             {"id": "1EEMMO2rGmWcXml08lGFa3", "episode": 270, "title": "Folge 270: Chaos ohne Ende", "release_date": "2026-07-31", "barcode": "4071498399309"},
+            {"id": "2i9mcl0JNBVFLOLdBeTa9u", "episode": 271, "title": "Folge 271: Der Flüsterwald", "release_date": "2026-12-11", "barcode": "4071576399061"},
+            {"id": "4hZhHAjBT7cYKmcTj6G89B", "episode": 272, "title": "Folge 272: Die Neigung eines Baumes", "release_date": "2026-12-18", "barcode": "4071576399085"},
             {"id": "6ZvCPzRguOIlyJnwqCm0qy", "title": "Das Hörspiel zum TV-Special", "release_date": "2020-04-24", "barcode": "4064067674082"},
             {"id": "3PQ1Jy2EoBVTnaeHhNLruV", "title": "Special: Tag der Erinnerungen", "release_date": "2020-04-24", "barcode": "4064067674099"}
           ]
@@ -788,7 +792,8 @@
             {"id": "1849207129", "episode": 101, "title": "Folge 101: Geistermusik", "release_date": "2025-12-05", "barcode": "196872295320"},
             {"id": "1872987119", "episode": 102, "title": "Folge 102: Spur der Tresorknacker", "release_date": "2026-03-13", "barcode": "196873695846"},
             {"id": "6775767498", "episode": 103, "title": "Folge 103: SOS im Bike-Park", "release_date": "2026-07-03", "barcode": "196873695884"},
-            {"id": "6806215909", "episode": 104, "title": "Folge 104: Teuflische Küche", "release_date": "2026-10-02", "barcode": "196873695976"}
+            {"id": "6806215909", "episode": 104, "title": "Folge 104: Teuflische Küche", "release_date": "2026-10-02", "barcode": "196873695976"},
+            {"id": "6847053943", "episode": 105, "title": "Folge 105: Fiese Fälscherbande", "release_date": "2027-02-05", "barcode": "196874890783"}
           ]
         }
       },
@@ -1876,6 +1881,9 @@
             {"id": "4p4T3Xai3gJNkmamkV23cA", "episode": 459, "title": "Folge 459: Die Robo-Ente (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-13", "barcode": "4062851374613"},
             {"id": "3mKRLpQ4WaDXx82gzmjHMF", "episode": 460, "title": "Folge 460: Der falsche Pinguin (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-20", "barcode": "4062851375672"},
             {"id": "6pAJMCQvzujBLWY1ynW9gk", "episode": 461, "title": "Folge 461: Lokführerin Henrietta (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-27", "barcode": "4062851380072"},
+            {"id": "3lg7Q2IZtOI9RSWBlco8lj", "episode": 462, "title": "Folge 462: Die Junior-Patrol feiert Weihnachten (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-04", "barcode": "4062851382847"},
+            {"id": "4rtDnYHXuHfHZJMJpX9znF", "episode": 463, "title": "Folge 463: Ein Styling für die Waldtiere (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-11", "barcode": "4062851384483"},
+            {"id": "3gxeYQDuEwLQaIjWmqYtDa", "episode": 464, "title": "Folge 464: Moi, Francois (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-18", "barcode": "4062851387187"},
             {"id": "6hCVDuhHEAxO4ycLH9PGYh", "title": "Die Super-Hunde (Das Special)", "release_date": "2020-11-27", "barcode": "4064067673115"},
             {"id": "6hxFJL6OxsAYm8xH6Cdgyw", "title": "Rasend schnelle Rettung (Das Special)", "release_date": "2021-09-24", "barcode": "4066338247513"},
             {"id": "1KRCsJChTcwMfO3On36I7e", "title": "Folge 279: Dino Rescue - Rettung für T-Rex (Das Original-Hörspiel zur TV-Serie)", "release_date": "2022-11-25", "barcode": "4062851331166"},
@@ -2345,6 +2353,9 @@
             {"id": "6830309844", "episode": 459, "title": "Folge 459: Die Robo-Ente (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-13", "barcode": "4062851374606"},
             {"id": "6831606006", "episode": 460, "title": "Folge 460: Der falsche Pinguin (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-20", "barcode": "4062851375658"},
             {"id": "6835404349", "episode": 461, "title": "Folge 461: Lokführerin Henrietta (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-27", "barcode": "4062851380065"},
+            {"id": "6837275399", "episode": 462, "title": "Folge 462: Die Junior-Patrol feiert Weihnachten (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-04", "barcode": "4062851382830"},
+            {"id": "6839111646", "episode": 463, "title": "Folge 463: Ein Styling für die Waldtiere (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-11", "barcode": "4062851384476"},
+            {"id": "6842572344", "episode": 464, "title": "Folge 464: Moi, Francois (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-18", "barcode": "4062851387163"},
             {"id": "1764585350", "title": "Die Super-Hunde (Das Special)", "release_date": "2020-11-27", "barcode": "4064066737634"},
             {"id": "1764641301", "title": "Rasend schnelle Rettung (Das Special)", "release_date": "2021-09-24", "barcode": "4066338247520"},
             {"id": "6790786042", "title": "Folge 271: Dino Rescue - Die verschwundenen Dino-Eier (Das Original-Hörspiel zur TV-Serie)", "release_date": "2022-10-28", "barcode": "4062851322850"},
@@ -2726,13 +2737,13 @@
       "aliases": ["5 Freunde"],
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:16:04.584574+00:00", "label": "klassik", "release_date_range": "1978-1989"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:03:32.502779+00:00", "label": "klassik", "release_date_range": "1978-1989"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:16:04.584574+00:00", "label": "kinofilm", "release_date_range": "2012-2018"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:16:04.584574+00:00", "label": "modern", "release_date_range": "2019-"}
         ],
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T22:55:49.544410+00:00", "number": 8, "range_end": null, "reason": "Episode exists on Apple Music ('retten Jo') but not on Spotify"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T22:55:49.544410+00:00", "number": 10, "range_end": null, "reason": "Episode exists in official series ('im Nebel') but missing from both streaming catalogs"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:03:32.502779+00:00", "number": 10, "range_end": null, "reason": "Episode exists in official series ('im Nebel') but missing from both streaming catalogs"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T21:48:44.872078+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-02T21:48:44.872078+00:00", "number": 173, "range_end": null, "reason": "Spotify has not yet added episode 173 to their catalog as of 2026-10-02. Apple Music lists it as a pre-release for 2026-11-06."}
         ]
       }
@@ -3491,7 +3502,8 @@
             {"id": "4L4jvLa7OEhw5V0Ng3OJql", "episode": 110, "title": "Folge 110: Eine Stimme für Blau-Gelb!", "release_date": "2026-04-17", "barcode": "196874158401"},
             {"id": "6awlk4FyN1DajvQ3NmNUhC", "episode": 111, "title": "Folge 111: Road to 26!", "release_date": "2026-06-05", "barcode": "196874258903"},
             {"id": "7MQ4O73DvTJRUFN6jZIu4g", "episode": 112, "title": "Folge 112: Gemeinsam stark!", "release_date": "2026-07-31", "barcode": "196874423882"},
-            {"id": "0sVGXTWo1pbvA1nsvfcF9D", "episode": 113, "title": "Folge 113: Natürlich die Besten!", "release_date": "2026-10-09", "barcode": "196874446669"}
+            {"id": "0sVGXTWo1pbvA1nsvfcF9D", "episode": 113, "title": "Folge 113: Natürlich die Besten!", "release_date": "2026-10-09", "barcode": "196874446669"},
+            {"id": "0jDRe0m0M81qVshaVYoeWb", "episode": 114, "title": "Folge 114: Schlammschlacht!", "release_date": "2026-12-04", "barcode": "196874446690"}
           ]
         },
         "apple_music": {
@@ -3733,6 +3745,7 @@
             {"id": "1895823496", "episode": 43, "title": "Folge 43: Zwischen Wölfen und Banditen", "release_date": "2026-06-19", "barcode": "196874041659"},
             {"id": "6787973788", "episode": 44, "title": "Folge 44: Der verfluchte Reiterhof", "release_date": "2026-08-14", "barcode": "196874289235"},
             {"id": "6803078149", "episode": 45, "title": "Folge: 45: Ein täuschender Tausch", "release_date": "2026-10-09", "barcode": "196874289297"},
+            {"id": "6838665992", "episode": 46, "title": "Folge 46: Auf und davon", "release_date": "2027-01-15", "barcode": "196874912096"},
             {"id": "1734654620", "title": "Die Fußball-Lüge", "release_date": "2024-06-07", "barcode": "196871655941"}
           ]
         }
@@ -4440,6 +4453,7 @@
             {"id": "1YauaCGiGBUyqjouWiAyVM", "episode": 67, "title": "Folge 67: Alix Geburtstag / Ängste (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-06-05", "barcode": "4029759215615"},
             {"id": "2SftCgkUq8PIw7riCgNK0s", "episode": 68, "title": "Folge 68: Vampigami / Yaksi Gozen (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-07-03", "barcode": "4029759220398"},
             {"id": "3ebi5d9WxQ0FOHCuG2lvjc", "episode": 69, "title": "Folge 69: Der maskierte Rächer / Noe (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-08-14", "barcode": "4029759220404"},
+            {"id": "4y1ki4fzVeQ27UyCvsqxki", "episode": 70, "title": "Folge 70: Die Gute Nacht Fee / Lady Chaos (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-18", "barcode": "4029759220411"},
             {"id": "0SXKn1DvrpmJ3dSCXZ4xrN", "title": "Miraculous: Ladybug & Cat Noir, Der Film - Das Original-Hörspiel", "release_date": "2023-07-07", "barcode": "4029759177609"}
           ]
         },
@@ -4515,6 +4529,7 @@
             {"id": "6768668041", "episode": 67, "title": "Folge 67: Alix Geburtstag / Ängste (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-06-05", "barcode": "4029759215615"},
             {"id": "6779214772", "episode": 68, "title": "Folge 68: Vampigami / Yaksi Gozen (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-07-03", "barcode": "4029759220398"},
             {"id": "6793083233", "episode": 69, "title": "Folge 69: Der maskierte Rächer / Noe (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-08-14", "barcode": "4029759220404"},
+            {"id": "6838763004", "episode": 70, "title": "Folge 70: Die Gute Nacht Fee / Lady Chaos (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-18", "barcode": "4029759220411"},
             {"id": "1694892522", "title": "Miraculous: Ladybug & Cat Noir, Der Film - Das Original-Hörspiel", "release_date": "2023-07-07", "barcode": "4029759177609"}
           ]
         }
@@ -5345,7 +5360,7 @@
       "aliases": ["Meister Eder und sein Pumuckl", "Neue Geschichten vom Pumuckl"],
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-19T04:01:54.453280+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T22:58:22.477815+00:00", "label": "klassik", "release_date_range": "1982-1985"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-19T04:01:54.453280+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:06:00.989652+00:00", "label": "klassik", "release_date_range": "1982-1985"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-19T04:01:54.453280+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-19T04:01:54.453280+00:00", "label": "neue_geschichten", "release_date_range": "2023-2026"}
         ],
         "known_gaps": [
@@ -5456,19 +5471,28 @@
       "episode_pattern": "^(\\d+):",
       "series_facts": {
         "era_boundaries": [
-          {"label": "klassik", "release_date_range": "1997-1999", "curated_by": "minimax-m2.7", "curated_at": "2026-10-03T08:38:09.657729+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T08:38:09.657729+00:00"},
-          {"label": "neuvertonung", "release_date_range": "2014-2022", "curated_by": "minimax-m2.7", "curated_at": "2026-10-03T08:38:09.657729+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T08:38:09.657729+00:00"},
-          {"label": "fortsetzung", "release_date_range": "2024-", "curated_by": "minimax-m2.7", "curated_at": "2026-10-03T08:38:09.657729+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T08:38:09.657729+00:00"}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-03T08:38:09.657729+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T08:38:09.657729+00:00", "label": "klassik", "release_date_range": "1997-1999"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-03T08:38:09.657729+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T08:38:09.657729+00:00", "label": "neuvertonung", "release_date_range": "2014-2022"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-03T08:38:09.657729+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T08:38:09.657729+00:00", "label": "fortsetzung", "release_date_range": "2024-"}
         ],
         "sub_series": [
           {
-            "label": "Specials",
-            "album_ids": ["apple_music:1686247373", "spotify:1ujvJk1h8yqceFlJmtZd7d"],
-            "reason": "Der goldene Hinkelstein is explicitly a Sonderfolge (special/side story) per the Comedix Asterix archive and the public line index places it in a 'Specials' line separate from the 41 main Hörspiele. It has no episode number in the main sequence. The fix assigns episode_num=None so downstream can route it to its own series.yaml entry under the Specials brand line.",
             "curated_by": "minimax-m2.7",
             "curated_at": "2026-10-03T08:38:09.657729+00:00",
             "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-03T08:38:09.657729+00:00"
+            "audited_at": "2026-10-03T08:38:09.657729+00:00",
+            "label": "Specials",
+            "album_ids": ["apple_music:1686247373", "spotify:1ujvJk1h8yqceFlJmtZd7d"],
+            "reason": "Der goldene Hinkelstein is explicitly a Sonderfolge (special/side story) per the Comedix Asterix archive and the public line index places it in a 'Specials' line separate from the 41 main Hörspiele. It has no episode number in the main sequence. The fix assigns episode_num=None so downstream can route it to its own series.yaml entry under the Specials brand line."
+          },
+          {
+            "curated_by": "curate",
+            "curated_at": "2026-12-19T21:53:10.223646+00:00",
+            "audited_by": "gemma4:31b",
+            "audited_at": "2026-12-19T22:06:07.781413+00:00",
+            "label": "kinofilm",
+            "album_ids": ["apple_music:6833095266", "apple_music:6833096914", "apple_music:6844202166", "spotify:21dpUqcvmzriLRNtXvaVpz", "spotify:2Dq2ZF5E6AtMP4NyYpPnOd", "spotify:5K1KK3RQf0Bgt7LDidGrOH"],
+            "reason": "Three Hörspiele zum Kinofilm (Asterix und das Königreich Nubien, Asterix und das Geheimnis des Zaubertranks, Asterix im Land der Götter): film adaptations with explicit 'Hörspiel zum Kinofilm' branding, feature length and unnumbered, which would break the numbered episode browsing of the main series. Qualifies as a kinofilm line (3 releases, explicit sub-branding)."
           }
         ]
       }
@@ -5917,8 +5941,7 @@
             {"id": "1841393309", "episode": 74, "title": "Teil 74: Hilfe für Flocke", "release_date": "2025-10-09", "barcode": "9783803286352"},
             {"id": "1856262765", "episode": 75, "title": "Teil 75: Das Regenbogen-Einhorn", "release_date": "2025-12-15", "barcode": "9783803286369"},
             {"id": "1881716861", "episode": 76, "title": "Teil 76: Das Feenpony", "release_date": "2026-03-19", "barcode": "9783803286338"},
-            {"id": "6805519265", "episode": 77, "title": "Teil 77: Geheimnis des Mondes", "release_date": "2026-09-21", "barcode": "9783803236784"},
-            {"id": "6827638331", "episode": 78, "title": "Teil 78: Das freche Pony", "release_date": "2026-11-23", "barcode": "9783803286475"}
+            {"id": "6841961172", "episode": 77, "title": "Teil 77: Geheimnis des Mondes", "release_date": "2026-09-21", "barcode": "9783803286468"}
           ]
         }
       },
@@ -6297,7 +6320,7 @@
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:09:54.620244+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T08:09:54.620244+00:00", "number": 8, "range_end": null, "reason": "Episodes 6–10 only available in compilation box sets (Folgen 6–10), excluded as compilation_as_episode; individual episodes unavailable on Apple Music"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:09:54.620244+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T08:09:54.620244+00:00", "number": 9, "range_end": null, "reason": "Episodes 6–10 only available in compilation box sets (Folgen 6–10), excluded as compilation_as_episode; individual episodes unavailable on Apple Music"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:09:54.620244+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T08:09:54.620244+00:00", "number": 10, "range_end": null, "reason": "Episodes 6–10 only available in compilation box sets (Folgen 6–10), excluded as compilation_as_episode; individual episodes unavailable on Apple Music"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T22:25:09.365911+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-02T22:25:09.365911+00:00", "number": 81, "range_end": null, "reason": "Episode 81 exists on Spotify but is completely absent from Apple Music (platform availability gap). Apple Music jumps from Episode 80 directly to Episode 82."}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T22:25:09.365911+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:06:46.296969+00:00", "number": 81, "range_end": null, "reason": "Episode 81 exists on Spotify but is completely absent from Apple Music (platform availability gap). Apple Music jumps from Episode 80 directly to Episode 82."}
         ]
       }
     },
@@ -6376,7 +6399,8 @@
             {"id": "1RpKsJB0nwyfIYPo9jsp5V", "episode": 66, "title": "Folge 66: Das Café von Herrn Mieze", "release_date": "2026-05-29", "barcode": "196874172858"},
             {"id": "1jyakK31MuuZCnWwIWyZLH", "episode": 67, "title": "Folge 67: Das gruselige Spielhaus", "release_date": "2026-10-23", "barcode": "196874172889"},
             {"id": "2hUBxZGcraM2CtmBLvYp1r", "episode": 68, "title": "Folge 68: Weihnachtskarten", "release_date": "2026-11-06", "barcode": "196874172919"},
-            {"id": "0Y5U2ESlDlNj0wz3cBS8af", "episode": 69, "title": "Folge 69: Alles über Babys", "release_date": "2026-11-20", "barcode": "196874172957"}
+            {"id": "0Y5U2ESlDlNj0wz3cBS8af", "episode": 69, "title": "Folge 69: Alles über Babys", "release_date": "2026-11-20", "barcode": "196874172957"},
+            {"id": "0lTT0ez41VCeFdo8xs5ODB", "episode": 70, "title": "Folge 70: Die große Neuigkeit", "release_date": "2026-12-04", "barcode": "196874172995"}
           ]
         },
         "apple_music": {
@@ -6450,7 +6474,8 @@
             {"id": "1895739765", "episode": 66, "title": "Folge 66: Das Café von Herrn Mieze", "release_date": "2026-05-29", "barcode": "196874172865"},
             {"id": "6816042728", "episode": 67, "title": "Folge 67: Das gruselige Spielhaus", "release_date": "2026-10-23", "barcode": "196874172896"},
             {"id": "6819295255", "episode": 68, "title": "Folge 68: Weihnachtskarten", "release_date": "2026-11-06", "barcode": "196874172933"},
-            {"id": "6819682995", "episode": 69, "title": "Folge 69: Alles über Babys", "release_date": "2026-11-20", "barcode": "196874172964"}
+            {"id": "6819682995", "episode": 69, "title": "Folge 69: Alles über Babys", "release_date": "2026-11-20", "barcode": "196874172964"},
+            {"id": "6824430803", "episode": 70, "title": "Folge 70: Die große Neuigkeit", "release_date": "2026-12-04", "barcode": "196874173008"}
           ]
         }
       },
@@ -7237,6 +7262,35 @@
         ],
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-19T04:01:08.334526+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-19T04:01:08.334526+00:00", "number": 3, "range_end": null, "reason": "Spotify carries only the 1962/1969 original Hörspiele and the 2012 audiobook (excluded as Hörbuch). The 2008 Hörspiel recording exists only on Apple Music."}
+        ],
+        "sub_series": [
+          {
+            "curated_by": "curate",
+            "curated_at": "2026-11-15T18:11:04.450862+00:00",
+            "audited_by": "gemma4:31b",
+            "audited_at": "2026-12-19T22:07:48.666199+00:00",
+            "label": "das_kleine_gespenst",
+            "album_ids": ["apple_music:6828075654", "spotify:0VzOcV9oz0MB4NqiZFV6yx"],
+            "reason": "Standalone literary work by Otfried Preußler, as recognizable as Räuber Hotzenplotz; parents search for 'Das kleine Gespenst' by name. Both provider releases belong to their own curated series."
+          },
+          {
+            "curated_by": "curate",
+            "curated_at": "2026-12-19T21:54:00.829276+00:00",
+            "audited_by": "gemma4:31b",
+            "audited_at": "2026-12-19T22:07:48.666199+00:00",
+            "label": "der_kleine_wassermann",
+            "album_ids": ["spotify:78bdvdstzsCeZQTJACf4Ou"],
+            "reason": "Standalone literary work by Otfried Preußler; parents search for 'Der kleine Wassermann' by name, distinct from the author umbrella (same treatment as Das kleine Gespenst, Die kleine Hexe, Krabat)."
+          },
+          {
+            "curated_by": "curate",
+            "curated_at": "2026-11-18T18:17:39.619960+00:00",
+            "audited_by": "gemma4:31b",
+            "audited_at": "2026-12-19T22:07:48.666199+00:00",
+            "label": "krabat",
+            "album_ids": ["apple_music:6782025225", "apple_music:6814387520", "spotify:2tamw0ro3q4Tm5rIJl0t9X", "spotify:6E8efEhJJbpa8nlDxOMSxa"],
+            "reason": "Standalone literary work by Otfried Preußler; parents search for 'Krabat' by name."
+          }
         ]
       }
     },
@@ -8591,7 +8645,8 @@
             {"id": "1FopHj0S21wxAx11ZOdxyL", "episode": 6, "title": "Teil 6: Schnattergans und Hexenhaus", "release_date": "2018", "barcode": "9783754013229"},
             {"id": "3draWJGsBSrG9ABMSoRSFe", "episode": 7, "title": "Teil 7: Hexenfest und Waldgeflüster", "release_date": "2019", "barcode": "9783754020036"},
             {"id": "2Xnp0MFRwPP72lproYBsqS", "episode": 8, "title": "Folge 8: Zaubertricks und Maulwurfshügel", "release_date": "2020", "barcode": "9783754020043"},
-            {"id": "5zyzOYjyFGdv1g9O3J2pK1", "episode": 9, "title": "Teil 9: Eismagie und wilde Wichte", "release_date": "2021", "barcode": "9783754025185"}
+            {"id": "5zyzOYjyFGdv1g9O3J2pK1", "episode": 9, "title": "Teil 9: Eismagie und wilde Wichte", "release_date": "2021", "barcode": "9783754025185"},
+            {"id": "6yaMmV7UTuwnW67lSTgSHA", "episode": 10, "title": "Teil 10: Weihnachtliche Geschichten aus dem Apfelhaus", "release_date": "2022", "barcode": "9783754025192"}
           ]
         },
         "apple_music": {
@@ -8605,7 +8660,8 @@
             {"id": "6783920047", "episode": 6, "title": "Teil 6: Schnattergans und Hexenhaus", "release_date": "2024-06-28", "barcode": "9783754013229"},
             {"id": "6783896624", "episode": 7, "title": "Teil 7: Hexenfest und Waldgeflüster", "release_date": "2025-11-28", "barcode": "9783754020036"},
             {"id": "6783870901", "episode": 8, "title": "Folge 8: Zaubertricks und Maulwurfshügel", "release_date": "2026-02-27", "barcode": "9783754020043"},
-            {"id": "6808286548", "episode": 9, "title": "Teil 9: Eismagie und wilde Wichte", "release_date": "2026-09-28", "barcode": "9783754025185"}
+            {"id": "6808286548", "episode": 9, "title": "Teil 9: Eismagie und wilde Wichte", "release_date": "2026-09-28", "barcode": "9783754025185"},
+            {"id": "6828872441", "episode": 10, "title": "Teil 10: Weihnachtliche Geschichten aus dem Apfelhaus", "release_date": "2026-11-30", "barcode": "9783754025192"}
           ]
         }
       },
@@ -8615,8 +8671,8 @@
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:04:41.093145+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-02T23:04:41.093145+00:00", "number": 9, "range_end": null, "reason": "Eismagie und wilde Wichte: listed in the reference Hörspiele line but no Hörspiel album found on Spotify or Apple Music. Exists only as a Gekürzt Hörbuch (not this series). Verify whether an unannounced Hörspiel release exists."},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:04:41.093145+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:01:42.930596+00:00", "number": 10, "range_end": null, "reason": "Burggespenst und Hexensümpfe: exists only as an ungekürzt Hörbuch, not a Hörspiel on streaming."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:04:41.093145+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:01:42.930596+00:00", "number": 11, "range_end": null, "reason": "Zauberei und Eulenschrei: exists only as a Hörbuch, not a Hörspiel on streaming."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:04:41.093145+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:01:42.930596+00:00", "number": 12, "range_end": null, "reason": "Hexenschuss und Zaubernuss: exists only as a Hörbuch, not a Hörspiel on streaming."}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:04:41.093145+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:09:05.047358+00:00", "number": 11, "range_end": null, "reason": "Zauberei und Eulenschrei: exists only as a Hörbuch, not a Hörspiel on streaming."},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:04:41.093145+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:09:05.047358+00:00", "number": 12, "range_end": null, "reason": "Hexenschuss und Zaubernuss: exists only as a Hörbuch, not a Hörspiel on streaming."}
         ]
       }
     },
@@ -8960,7 +9016,7 @@
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-05T08:05:56.306529+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-15T16:46:11.955815+00:00", "label": "continuation", "release_date_range": "2014-"}
         ],
         "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:41:45.116133+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:41:45.116133+00:00", "number": 44, "range_end": null, "reason": "Folge 44 'Gefährlich rieselt der Schnee' exists on Spotify as an unnumbered full album (included); Apple Music has no equivalent."}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:41:45.116133+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:09:34.584839+00:00", "number": 44, "range_end": null, "reason": "Folge 44 'Gefährlich rieselt der Schnee' exists on Spotify as an unnumbered full album (included); Apple Music has no equivalent."}
         ]
       }
     },
@@ -10249,6 +10305,10 @@
       },
       "episode_pattern": "^Folge (\\d+):",
       "series_facts": {
+        "era_boundaries": [
+          {"curated_by": "curate", "curated_at": "2026-09-22T07:43:53.431458+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:10:54.464860+00:00", "label": "edelkids_tv_series", "release_date_range": "2023-2023"},
+          {"curated_by": "curate", "curated_at": "2026-09-22T07:43:53.431458+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:10:54.464860+00:00", "label": "leonine_continuation", "release_date_range": "2024-2025"}
+        ],
         "sub_series": [
           {
             "curated_by": "minimax-m2.7",
@@ -10673,7 +10733,8 @@
             {"id": "6uR8J2c8mjWxZiBuQQxUJJ", "episode": 43, "title": "Folge 43: Die Höhle der verspukten Tiere", "release_date": "2025-09-12", "barcode": "196872734256"},
             {"id": "5lmnZ84aWnQHdRLHr0siGW", "episode": 44, "title": "Folge 44: Der rostrote Ritter", "release_date": "2026-01-16", "barcode": "196873155708"},
             {"id": "5ZsQdPifzXOspu0Q5v7pui", "episode": 45, "title": "Folge 45: Schummeln schwer gemacht", "release_date": "2026-03-27", "barcode": "196873235219"},
-            {"id": "0gWd5iEzlbkqD5bwQDUOOi", "episode": 46, "title": "Folge 46: Das Dino-Einhorn", "release_date": "2026-09-11", "barcode": "196873918181"}
+            {"id": "0gWd5iEzlbkqD5bwQDUOOi", "episode": 46, "title": "Folge 46: Das Dino-Einhorn", "release_date": "2026-09-11", "barcode": "196873918181"},
+            {"id": "3gZJLiNmFqXMLAcw5CD3LE", "episode": 47, "title": "Folge 47: Firlefant und Fantatier", "release_date": "2026-12-11", "barcode": "196874448168"}
           ]
         },
         "apple_music": {
@@ -10724,7 +10785,8 @@
             {"id": "1827910812", "episode": 43, "title": "Folge 43: Die Höhle der verspukten Tiere", "release_date": "2025-09-12", "barcode": "196872734294"},
             {"id": "1856157442", "episode": 44, "title": "Folge 44: Der rostrote Ritter", "release_date": "2026-01-16", "barcode": "196873155722"},
             {"id": "1875257084", "episode": 45, "title": "Folge 45: Schummeln schwer gemacht", "release_date": "2026-03-27", "barcode": "196873235165"},
-            {"id": "6793893594", "episode": 46, "title": "Folge 46: Das Dino-Einhorn", "release_date": "2026-09-11", "barcode": "196873918198"}
+            {"id": "6793893594", "episode": 46, "title": "Folge 46: Das Dino-Einhorn", "release_date": "2026-09-11", "barcode": "196873918198"},
+            {"id": "6824955112", "episode": 47, "title": "Folge 47: Firlefant und Fantatier", "release_date": "2026-12-11", "barcode": "196874448175"}
           ]
         }
       },
@@ -11725,15 +11787,6 @@
             "curated_at": "2026-10-02T23:59:01.334657+00:00",
             "audited_by": "minimax-m2.7",
             "audited_at": "2026-10-02T23:59:01.334657+00:00",
-            "label": "cornelia_funke_hoerbuch",
-            "album_ids": ["spotify:0YWKYup2Axls1NMofRdQ6M", "spotify:1m0gUz7ge6rYs3w0pFgzl3", "spotify:31bkxKUPoN42LaOPbmVr23", "spotify:3dcOzSIQwgrG229n8gnUCg", "spotify:4FwoYwy88mcywyrFoMMJX0", "spotify:7qlHTVKawlCzCKFD4LoZpr"],
-            "reason": "Hörbuch (read-aloud) albums by Cornelia Funke on the shared artist page. Correctly excluded as wrong_content_type. Belongs to the family's root-level Cornelia Funke reading catalog."
-          },
-          {
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-02T23:59:01.334657+00:00",
-            "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-02T23:59:01.334657+00:00",
             "label": "die_wilden_huehner_hits",
             "album_ids": ["apple_music:1614865498"],
             "reason": "Song compilation album from the Die Wilden Hühner film adaptation. Correctly excluded as kinderlieder_compilation."
@@ -11799,7 +11852,8 @@
             {"id": "2XLXd0unKGcv5RfhzUSymD", "episode": 15, "title": "Folge 15: Das Fußball-Kidnapping/Die mysteriöse Nagelspur", "release_date": "2026-03-06", "barcode": "196873391243"},
             {"id": "7IuyDzuCapE68CjVmnyPsG", "episode": 16, "title": "Folge 16: Ärger auf der Farm/Das Gemälde-Rätsel", "release_date": "2026-06-05", "barcode": "196873860749"},
             {"id": "25i0l6ET48BvQhYttGllxm", "episode": 17, "title": "Folge 17: Schmutzige Geschäfte/Die Marmeladen-Erpressung", "release_date": "2026-08-14", "barcode": "196873962481"},
-            {"id": "5V2G72F2l8MI4nqB03etn9", "episode": 18, "title": "Folge 18: Gefangen im Geheimgang/Raub im Kino", "release_date": "2026-10-09", "barcode": "196873962504"}
+            {"id": "5V2G72F2l8MI4nqB03etn9", "episode": 18, "title": "Folge 18: Gefangen im Geheimgang/Raub im Kino", "release_date": "2026-10-09", "barcode": "196873962504"},
+            {"id": "5QSGeaCtNHqrNavYRICl7d", "episode": 19, "title": "Folge 19: Gefährliches Eis/Das Gespenst auf dem Dachboden", "release_date": "2026-12-04", "barcode": "196874448106"}
           ]
         },
         "apple_music": {
@@ -11823,7 +11877,8 @@
             {"id": "1875255857", "episode": 16, "title": "Folge 16: Ärger auf der Farm/Das Gemälde-Rätsel", "release_date": "2026-06-05", "barcode": "196873860756"},
             {"id": "1896424121", "episode": 17, "title": "Folge 17: Schmutzige Geschäfte/Die Marmeladen-Erpressung", "release_date": "2026-08-14", "barcode": "196873962498"},
             {"id": "6788311127", "episode": 18, "title": "Folge 18: Gefangen im Geheimgang/Raub im Kino", "release_date": "2026-10-09", "barcode": "196873962511"},
-            {"id": "6819687155", "episode": 19, "title": "Folge 19: Gefährliches Eis/Das Gespenst auf dem Dachboden", "release_date": "2026-12-04", "barcode": "196874448113"}
+            {"id": "6819687155", "episode": 19, "title": "Folge 19: Gefährliches Eis/Das Gespenst auf dem Dachboden", "release_date": "2026-12-04", "barcode": "196874448113"},
+            {"id": "6828790448", "episode": 20, "title": "Folge 20: Die verschwundenen Tücher/Der Club der Freizeit-Detektive", "release_date": "2027-02-05", "barcode": "196874869048"}
           ]
         }
       },
@@ -12130,6 +12185,9 @@
       },
       "episode_pattern": ["^Folge (\\d+) -"],
       "series_facts": {
+        "era_boundaries": [
+          {"curated_by": "curate", "curated_at": "2026-11-29T22:45:00.411950+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:13:35.882417+00:00", "label": "klassik", "release_date_range": "2011-2011"}
+        ],
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 18, "range_end": null, "reason": "Episode 18 not available in current streaming catalogs; series has ~36 total episodes but only 1-17 and 27+ appear digitally"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 19, "range_end": null, "reason": "Episode 19 not available in current streaming catalogs"},
@@ -12238,9 +12296,9 @@
       "aliases": ["Löwenzahn CLASSICS"],
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:32:54.052449+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:06:29.302209+00:00", "label": "reboot", "release_date_range": "2021-2024"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:32:54.052449+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:13:45.618536+00:00", "label": "reboot", "release_date_range": "2021-2024"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:32:54.052449+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-05-31T16:32:54.052449+00:00", "label": "classics", "release_date_range": "2023-2023"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:32:54.052449+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:06:29.302209+00:00", "label": "continuation", "release_date_range": "2025-"}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:32:54.052449+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:13:45.618536+00:00", "label": "continuation", "release_date_range": "2025-"}
         ]
       }
     },
@@ -12395,7 +12453,7 @@
       "episode_pattern": ["^(\\d+)/", "^Folge (\\d+): "],
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:40:27.053370+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:06:38.240517+00:00", "label": "original", "release_date_range": "1997-2005"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:40:27.053370+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:13:59.096348+00:00", "label": "original", "release_date_range": "1997-2005"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:40:27.053370+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-05-31T16:40:27.053370+00:00", "label": "reboot", "release_date_range": "2021-"}
         ]
       },
@@ -13120,6 +13178,8 @@
             {"id": "04q0M9Zpw725s6gQUiSIX1", "title": "Was stinkt", "release_date": "2026-08-28", "barcode": "4069977496731"},
             {"id": "1m4kHNLnwp69Y7FKB1ts17", "title": "Wir sind die kleinen Wichtel", "release_date": "2026-09-11", "barcode": "4069977508328"},
             {"id": "1Q34XHfg9qbLJ5hvino3Am", "title": "Fliege hoch zum Regenbogen", "release_date": "2026-09-25", "barcode": "4069977542827"},
+            {"id": "3T6LyRDfaJJbFZd8vjcPi6", "title": "Weißt du schon, wie alt du bist", "release_date": "2026-10-09", "barcode": "4069977572091"},
+            {"id": "2UVdhBVris02PcxflpmWih", "title": "Kleine liebe Monster", "release_date": "2026-10-23", "barcode": "4069977598237"},
             {"id": "0JPVnsCkuYezgg8vusQJNy", "title": "Die 30 besten Kinderlieder 2026", "release_date": "2026-11-06", "barcode": "4069977443803"}
           ]
         },
@@ -13225,7 +13285,8 @@
             {"id": "6820575425", "title": "Weißt du schon, wie alt du bist - EP", "release_date": "2026-10-09", "barcode": "4069977572091"},
             {"id": "6823214502", "title": "Kleine liebe Monster - EP", "release_date": "2026-10-23", "barcode": "4069977598237"},
             {"id": "6783688151", "title": "Die 30 besten Kinderlieder 2026", "release_date": "2026-11-06", "barcode": "4069977443803"},
-            {"id": "6832995116", "title": "Ach du lieber Nikolaus - Single", "release_date": "2026-11-20", "barcode": "4069977634409"}
+            {"id": "6839129106", "title": "Freut euch, ihr Kinder, es beginnt die Winterzeit - Single", "release_date": "2026-12-04", "barcode": "4069977658108"},
+            {"id": "6842537470", "title": "Ich wünsch mir Frieden auf der Welt - Single", "release_date": "2026-12-18", "barcode": "4069977666417"}
           ]
         }
       },
@@ -13577,7 +13638,8 @@
             {"id": "7oQ6iaqSU7BupbjbPf1A1V", "title": "Backe, Backe Pizza!", "release_date": "2025-05-30", "barcode": "00602478349478"},
             {"id": "7craYUbuGbKlBN4vmMxWbV", "title": "Bestimmer", "release_date": "2026-03-13", "barcode": "00199957589277"},
             {"id": "2yAfyPySzpqmornsC4bHqy", "title": "Schluckauf", "release_date": "2026-04-10", "barcode": "00199957739511"},
-            {"id": "7rhXqnfugjWLVzbigSoDWG", "title": "Die Kinder spielen verrückt", "release_date": "2026-05-07", "barcode": "04019589061230"}
+            {"id": "7rhXqnfugjWLVzbigSoDWG", "title": "Die Kinder spielen verrückt", "release_date": "2026-05-07", "barcode": "04019589061230"},
+            {"id": "0PxFE6vGDQ5flZocT00QGA", "title": "Das Orchesteralbum", "release_date": "2026-12-04", "barcode": "00881061745587"}
           ]
         },
         "apple_music": {
@@ -13607,7 +13669,8 @@
             {"id": "1809265980", "title": "Ich muss aber nicht - Single", "release_date": "2025-05-09", "barcode": "00602478111273"},
             {"id": "1814058085", "title": "Backe, Backe Pizza! - Single", "release_date": "2025-05-30", "barcode": "00602478362712"},
             {"id": "1840030396", "title": "Disney Jr.: Marvels Iron Man und seine fantastischen Freunde - Single", "release_date": "2025-09-26", "barcode": "00050087587444"},
-            {"id": "1882694880", "title": "Die Kinder spielen verrückt", "release_date": "2026-05-07", "barcode": "04019589061230"}
+            {"id": "1882694880", "title": "Die Kinder spielen verrückt", "release_date": "2026-05-07", "barcode": "04019589061230"},
+            {"id": "6838733141", "title": "Das Orchesteralbum", "release_date": "2026-12-04", "barcode": "00881061745587"}
           ]
         }
       },
@@ -13703,14 +13766,14 @@
       "series_facts": {
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-10-01T05:35:54.484526+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-01T05:35:54.484526+00:00", "number": 17, "range_end": null, "reason": "Main series paused after episode 16 (Dec 2025). Episode 17 not yet published."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-01T05:35:54.484526+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:29:40.665515+00:00", "number": 18, "range_end": null, "reason": "Main series paused after episode 16 (Dec 2025). Episode 18 not yet published."}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-01T05:35:54.484526+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:14:48.610539+00:00", "number": 18, "range_end": null, "reason": "Main series paused after episode 16 (Dec 2025). Episode 18 not yet published."}
         ],
         "sub_series": [
           {
             "curated_by": "minimax-m2.7",
             "curated_at": "2026-10-01T05:35:54.484526+00:00",
             "audited_by": "gemma4:31b",
-            "audited_at": "2026-11-29T23:29:40.665515+00:00",
+            "audited_at": "2026-12-19T22:14:48.610539+00:00",
             "label": "endlich_ferien",
             "album_ids": ["apple_music:1686139756", "apple_music:1686140413", "apple_music:1686142581", "apple_music:1686207054", "apple_music:1686242747", "apple_music:1686261888", "apple_music:1686281064", "apple_music:1689357610", "apple_music:1761360366", "spotify:0IuqwNz9RuQAMVnMEwOUv9", "spotify:0tax3ZStMyaU8rak9TJ6cs", "spotify:39iuzjoFbMjXjmR6Ugids1", "spotify:4cAtFVlC8CUbMOZhKA66T6", "spotify:5xLcIgxQauHyKrJ1zTQPNE", "spotify:6QqN7eIdQxZRaEuOCKE2BP", "spotify:6aoLiV4Ljy1lf4OjO3NsOh", "spotify:6y5OBVbcnhU6BbEXCX9XoA", "spotify:7qRSZOL23yGru3xymVdZJH"],
             "reason": "Sub-series of holiday stories with own numbering (1-9). Not part of main series episode count. Both Karussell Hörspiele (included) and Silberfisch audiobooks (excluded) versions exist."
@@ -13719,7 +13782,7 @@
             "curated_by": "minimax-m2.7",
             "curated_at": "2026-10-01T05:35:54.484526+00:00",
             "audited_by": "gemma4:31b",
-            "audited_at": "2026-11-29T23:29:40.665515+00:00",
+            "audited_at": "2026-12-19T22:14:48.610539+00:00",
             "label": "film_tie_in",
             "album_ids": ["apple_music:1642750282", "apple_music:1769665977", "apple_music:1841820000", "spotify:1hhNtSsFWuqeNsV1gXiiQV", "spotify:57SIUrP27UFwFxKKWXEmuJ", "spotify:7AiahzWnYQyp0s5do79qtd", "spotify:7bB2Qm2ldjkV4UCgZSx6Id"],
             "reason": "Film adaptation Hörspiele, not part of main series episode numbering. Film 1 (2021), Film 2 (2022), Film 3 (2024), Film 4 (2025). Each has a corresponding Silberfisch audiobook version (excluded) and score/soundtrack album (excluded)."
@@ -13891,7 +13954,8 @@
             {"id": "4hvlq7cJMsMaqUdft8cARL", "title": "Ganz genau so (Der Teekesselchen-Song)", "release_date": "2026-09-18", "barcode": "4260075876320"},
             {"id": "0SNxnnhjlCbu07tR1IOT20", "title": "Wackelzahn - Die Zahnfee", "release_date": "2026-10-02", "barcode": "4260075876368"},
             {"id": "3otx8GUcZBEYKinRMnQUCC", "title": "Weihnachten mit Lichterkinder (Deluxe Edition)", "release_date": "2026-11-13", "barcode": "4260075876375"},
-            {"id": "3ARa80gbQDhxcpuDJoZCQA", "title": "Was ist morgen wohl im Schuh?", "release_date": "2026-11-27", "barcode": "4260075876436"}
+            {"id": "3ARa80gbQDhxcpuDJoZCQA", "title": "Was ist morgen wohl im Schuh?", "release_date": "2026-11-27", "barcode": "4260075876436"},
+            {"id": "4zmAbsaXcwF8Ddd1oockZW", "title": "Unser Stern (The Same Sun)", "release_date": "2026-12-11", "barcode": "4260075876634"}
           ]
         },
         "apple_music": {
@@ -13940,7 +14004,8 @@
             {"id": "6808181353", "title": "Ganz genau so (Der Teekesselchen-Song) - Single", "release_date": "2026-09-18", "barcode": "4260075876320"},
             {"id": "6813416985", "title": "Wackelzahn - Die Zahnfee - Single", "release_date": "2026-10-02", "barcode": "4260075876368"},
             {"id": "6818518976", "title": "Weihnachten mit Lichterkinder (Deluxe Edition) [Live]", "release_date": "2026-11-13", "barcode": "4260075876375"},
-            {"id": "6833539599", "title": "Was ist morgen wohl im Schuh? - Single", "release_date": "2026-11-27", "barcode": "4260075876436"}
+            {"id": "6833539599", "title": "Was ist morgen wohl im Schuh? - Single", "release_date": "2026-11-27", "barcode": "4260075876436"},
+            {"id": "6839579174", "title": "Unser Stern (The Same Sun) - Single", "release_date": "2026-12-11", "barcode": "4260075876634"}
           ]
         }
       },
@@ -14521,6 +14586,7 @@
             {"id": "5HGhxRXIhlT3hhfQDgqycV", "title": "Weihnacht im Schnee", "release_date": "1991-01-01", "barcode": "199327797547"},
             {"id": "3vuw6dxw90ST9tlNLl1oXf", "title": "Der Gorilla mit der Sonnenbrille", "release_date": "1992-01-01", "barcode": "00044006605524"},
             {"id": "6B0qhLVBcwQVY1RhWGGHDC", "title": "WeihnaWeihnachts Träumechts Träume", "release_date": "1993-01-01", "barcode": "199327558360"},
+            {"id": "3HkUswmIG3lOqOQvVP8rdD", "title": "Weihnachtsträume", "release_date": "1993-01-01", "barcode": "00881061994275"},
             {"id": "38I4JBWRrXO5HYk5rYAtyt", "title": "Das singende Känguruh", "release_date": "1994", "barcode": "00044006604121"},
             {"id": "2Ig2DcjXSNYcCb7VK6oCuP", "title": "Sicher ist Sicher", "release_date": "1994", "barcode": "00044006604527"},
             {"id": "2YgCMkbWTMbcI3lMZ0v5RS", "title": "Typisch Volker Rosin", "release_date": "1994-01-01", "barcode": "00199957094689"},
@@ -14568,6 +14634,7 @@
             {"id": "06eZoUAMH8lMEpshxRfHj2", "title": "Tanzfieber!", "release_date": "2017-09-01", "barcode": "00602557721782"},
             {"id": "0lEBTInxLvhmnGCxxWJbBG", "title": "Best Of!", "release_date": "2019-01-04", "barcode": "00602577071560"},
             {"id": "4WXMdERNy0IkTnEh0dd97R", "title": "Let's Party - Die schönsten Hits aus der Sonnentherme", "release_date": "2019-09-18", "barcode": "700088152515"},
+            {"id": "5Q8D7jMstKaZrKh6xCc18H", "title": "Weckt den Weihnachtsmann", "release_date": "2019-11-08", "barcode": "00602508287886"},
             {"id": "0s2PJDyQ7vhjWBqgQu1ge1", "title": "Das Disco Krokodil", "release_date": "2022-11-04", "barcode": "00602448258410"},
             {"id": "1hs2Yi5Xdc1Ps2KvQQ1BlY", "title": "Das Disco Krokodil - Die Sommer-Edition", "release_date": "2023-06-02", "barcode": "00602455863362"},
             {"id": "0nIkAvX7mu0uLYEkCeapdE", "title": "Tierische Kinderdisco", "release_date": "2024-05-03", "barcode": "00602465096439"},
@@ -14587,6 +14654,7 @@
             {"id": "1442724027", "title": "Mit Spaß und Fantasie", "release_date": "1989-01-01", "barcode": "00602557929621"},
             {"id": "1833363465", "title": "Weihnacht im Schnee", "release_date": "1991-01-01", "barcode": "199327797547"},
             {"id": "1442375140", "title": "Der Gorilla Mit Der Sonnenbrille", "release_date": "1992-01-01", "barcode": "00044006605524"},
+            {"id": "6839935231", "title": "Weihnachtsträume", "release_date": "1993-01-01", "barcode": "00881061994275"},
             {"id": "1855528363", "title": "Typisch Volker Rosin", "release_date": "1994-01-01", "barcode": "00199957094689"},
             {"id": "1442570069", "title": "Oldies für Kinder", "release_date": "1995-11-02", "barcode": "00044006601922"},
             {"id": "1442401743", "title": "Gummibärchen und Spaghetti", "release_date": "1996-02-27", "barcode": "00044006604329"},
@@ -15151,21 +15219,22 @@
             {"id": "6ty6XlegvU7EmW0dNarB5i", "title": "Os anjos do Advento", "release_date": "2012-09-19", "barcode": "4260237988298"},
             {"id": "3rBjD1GzO8uSxSYAgc8Vdo", "title": "Bi-Ba-Pi-Pa-Naschi - Hand in Hand 4 Kids!", "release_date": "2012-11-09", "barcode": "4250618795621"},
             {"id": "3zogb0Cbz2uSgKomgxAxs4", "title": "Bi-Ba-Badewannen-Hits - 20 Kinderlieder mit Gitarre (Die beliebtesten Kinderlieder)", "release_date": "2013-01-17", "barcode": "4250618825120"},
-            {"id": "7kzdp7rBE4Y3hShrIl8szI", "title": "Kinderlieder Für Den Stuhlkreis - 14 Bunte Mitmachsongs Für Jederzeit Und Zwischendurch", "release_date": "2013-02-01", "barcode": "4045576106615"},
-            {"id": "1gbTo3rwEyez2Z94Xkot3p", "title": "Kinderlieder Für Den Stuhlkreis - Xxl-Version Mit Allen Liedern", "release_date": "2013-02-01", "barcode": "4250618836195"},
+            {"id": "7kzdp7rBE4Y3hShrIl8szI", "title": "Kinderlieder für den Stuhlkreis - 14 bunte Mitmachsongs für jederzeit und zwischendurch", "release_date": "2013-02-01", "barcode": "4045576106615"},
+            {"id": "1gbTo3rwEyez2Z94Xkot3p", "title": "Kinderlieder für den Stuhlkreis - 14 bunte Mitmachsongs für jederzeit und zwischendurch (XXL-Version mit allen Liedern)", "release_date": "2013-02-01", "barcode": "4250618836195"},
             {"id": "5u3bq7by23fDaxsHQkyvnk", "title": "An meiner Schule ist es schön - für besseres Lernen", "release_date": "2013-02-12", "barcode": "4250618843599"},
-            {"id": "2CHyTpdJ7O5IG2dwwNDDuZ", "title": "Mein Jahr In Gottes Schöner Welt - 9 Neue Religiöse Lieder", "release_date": "2013-03-01", "barcode": "4250618830988"},
+            {"id": "2CHyTpdJ7O5IG2dwwNDDuZ", "title": "Mein Jahr in Gottes schöner Welt - 9 neue religiöse Lieder", "release_date": "2013-03-01", "barcode": "4250618830988"},
             {"id": "5BgcEyn14Dd0F1VyIfNDEl", "title": "Sommer und Sonne", "release_date": "2013-07-16", "barcode": "4250701934265"},
             {"id": "5n2qYpblR5v5eNp4Qu5yg6", "title": "24 Lieblingslieder für Krabbelkinder: Zum Mitsingen, Zuhören und Bewegen", "release_date": "2013-09-01", "barcode": "4250701950364"},
             {"id": "57l5jZTnB4AANkxugz2HOy", "title": "Best of neue Kinderlieder: 50 Winterlieder & Weihnachtslieder", "release_date": "2013-10-01", "barcode": "4250701962084"},
             {"id": "7MKvnwbDKccbwqSoO8TCj8", "title": "Best of Neue Kinderlieder - 20 Laterne Nikolaus Advent", "release_date": "2013-10-03", "barcode": "4250701964835"},
             {"id": "37UZmfhwNG4ihMHHMN3f2n", "title": "Best of Neue Kinderlieder - 20 Neujahr Schnee Karneval", "release_date": "2013-10-03", "barcode": "4250701965337"},
             {"id": "2bUZg7bJQm3oAP0OYQ3yPM", "title": "Best of neue Kinderlieder: 50 Kinderlieder für das ganze Jahr", "release_date": "2013-10-06", "barcode": "4250701964552"},
-            {"id": "6YmDhDRuFoFfHhBaDC7xPG", "title": "Best of neue Kinderlieder: 20 Frühling Ostern Muttertag", "release_date": "2013-11-01", "barcode": "4250701980712"},
+            {"id": "6YmDhDRuFoFfHhBaDC7xPG", "title": "Best of Neue Kinderlieder: 20 Frühling Ostern Muttertag", "release_date": "2013-11-01", "barcode": "4250701980712"},
             {"id": "7Mn5ZQU46kZsQBotcmgiuw", "title": "Weiße Flocken überall (Winterlieder aus dem Kindergarten)", "release_date": "2013-12-06", "barcode": "4250782215772"},
+            {"id": "1a0NSWD3iVyaAP6ilpH6hr", "title": "Polonäse - Neue Kinderlieder zum ankommen, bewegen, mitmachen, ausruhen und Tschüs sagen", "release_date": "2013-12-12", "barcode": "4250782209221"},
             {"id": "2jFNFc2RYj35JdMIcSQ6a4", "title": "Unsere Lieder aus der Eltern-Kind-Gruppe", "release_date": "2013-12-15", "barcode": "4250782218513"},
             {"id": "5hABqASP9RESoZVBLZhqHO", "title": "Fußball-Lieder für Kinder - 24 bunte Kinderlieder für mehr Bewegung und Miteinander", "release_date": "2014-02-11", "barcode": "4250782237606"},
-            {"id": "5lvqht1TAxyhJk3Y8X2ZlP", "title": "Kindertanz – Beweg dich ganz (24 Kindertänze fürs ganze Jahr)", "release_date": "2014-02-19", "barcode": "4250782243263"},
+            {"id": "5lvqht1TAxyhJk3Y8X2ZlP", "title": "Kindertanz - beweg dich ganz (24 Kindertänze fürs ganze Jahr)", "release_date": "2014-02-19", "barcode": "4250782243263"},
             {"id": "5gmnMjb7pJuZi59OyQcEGP", "title": "Erst kommt der Sonnenkäferpapa - 20 Hits für Spielgruppe, Krippe und Kindergarten", "release_date": "2014-05-01", "barcode": "4250782271228"},
             {"id": "0JlnvT78hhq5KP4lh4nOWr", "title": "Herbst und Erntedank", "release_date": "2014-09-01", "barcode": "4250782329493"},
             {"id": "200DPSMMA2W5p0xqR7vQnZ", "title": "Winter und Schnee", "release_date": "2014-10-01", "barcode": "4250782222749"},
@@ -15205,7 +15274,7 @@
             {"id": "4B3w5F5hwDY6DRQSbhKdOR", "title": "Kinderlieder rund um die Bibel, Vol. 2: 28 religiöse Lieder inkl. Tauflied und Liturgie", "release_date": "2018-11-20", "barcode": "4061707097980"},
             {"id": "2W0uq8gGP9lGE7jLJLA7E7", "title": "Weihnachtslieder mit Maria und Josef (Lieder rund um Jesus Geburt)", "release_date": "2018-11-22", "barcode": "4061707100574"},
             {"id": "4SlrByY5aMd4hCuAKo4AJ8", "title": "Bunte Mischung: Kinderlieder für Kindergarten und Schule", "release_date": "2019-04-01", "barcode": "4061707145612"},
-            {"id": "45sWzUEalbMxNqrs8nWIJO", "title": "Si Sa Sommerlieder für Kinder", "release_date": "2019-06-13", "barcode": "4061707189494"},
+            {"id": "45sWzUEalbMxNqrs8nWIJO", "title": "Si Sa Sommerlieder für Kinder - Kinderlieder", "release_date": "2019-06-13", "barcode": "4061707189494"},
             {"id": "5DyYfH3hXHteoRNx166rGm", "title": "Hi Ha Herbstlieder für Kinder", "release_date": "2019-06-20", "barcode": "4061707191572"},
             {"id": "5Zv8tXARHaA74vboc4ouRf", "title": "Aus der Raupe wird ein Schmetterling - Fröhlich krabbelige Kinderlieder", "release_date": "2019-07-03", "barcode": "4061707186301"},
             {"id": "5qmynPG5Ef3eBEDwYRYQzu", "title": "Li La Laternenlieder für Kinder - Kinderlieder", "release_date": "2019-08-01", "barcode": "4061707201769"},
@@ -15239,6 +15308,7 @@
             {"id": "0muO3gFFHGdMUXPzPKz2cU", "title": "Gute-Laune-Lieder", "release_date": "2021-03-07", "barcode": "4061707560033"},
             {"id": "1isCo1ljMZKa7L63B4rUsn", "title": "Frühlingslieder Kinderlieder", "release_date": "2021-03-19", "barcode": "4061707553875"},
             {"id": "6c8t8LZ24I326jhOqq64xW", "title": "Ein Männlein steht im Walde - Neue und alte Kinderlieder", "release_date": "2021-05-08", "barcode": "4061707598418"},
+            {"id": "7cS8rXfsX9NMsVTAkGS2fe", "title": "15 tolle Kinderlieder zum Spielen, Toben und Ausruhen", "release_date": "2021-06-13", "barcode": "4061707628122"},
             {"id": "62Cy0aZhzlUTywBObsNJGQ", "title": "Blümelein, Blümelein", "release_date": "2021-06-23", "barcode": "4061707633348"},
             {"id": "79v5RzhvqI7haH7bdDaH4w", "title": "Meine Sommerlieder", "release_date": "2021-06-23", "barcode": "4061707627118"},
             {"id": "0ltbLJBK3TF84AHA5q2T9X", "title": "Kinderlieder - German Children's Songs & Nursery Rhymes - Lullabies", "release_date": "2021-07-11", "barcode": "4061707647741"},
@@ -15270,8 +15340,10 @@
             {"id": "3HQenfHIfsonqsizkvTPgz", "title": "Turnhits für Kids - 20 Kinderturnlieder", "release_date": "2022-06-06", "barcode": "4061707979026"},
             {"id": "5i1zqWJQVHXDUNh551vRkY", "title": "Endlich gibt es Sonnenschein - Sommerlieder", "release_date": "2022-07-02", "barcode": "4061707997600"},
             {"id": "0veMuISz1yxPBBQzjwH4Id", "title": "Martin, Martin, Martinsmann - 25 Herbstlieder und Laternenlieder zu St. Martin", "release_date": "2022-09-11", "barcode": "4067248034309"},
+            {"id": "7qsHiBxsLkm4EU77mTH2sT", "title": "Beeil dich!", "release_date": "2022-10-07", "barcode": "4067248970669"},
             {"id": "1FajW7nkn8erbafA5iWBU5", "title": "Laterne, schenk der Welt dein Licht", "release_date": "2022-11-06", "barcode": "4067248443057"},
             {"id": "2vzcWDmtKQf1N6gmsJOE38", "title": "Des Kaisers neue Kleider", "release_date": "2022-11-12", "barcode": "4067248153291"},
+            {"id": "3pEIUmkvZNhoQZkAWYjZbY", "title": "Ich wünsche dir einen Engel - Zauberhafte Lieder in verzauberter Zeit", "release_date": "2022-11-27", "barcode": "4067248842584"},
             {"id": "13KVOGVOGaFbBmo6gIC0B0", "title": "Heute ist ein guter Tag", "release_date": "2022-12-20", "barcode": "4067248634981"},
             {"id": "6MOiCCreEkv99jlEm7uI5u", "title": "Kinderlieder - 20 fröhliche Kinderlieder mit Gitarre", "release_date": "2023-01-10", "barcode": "4067248190685"},
             {"id": "7cowt5fscJzslWDlPI7ipo", "title": "Das Konfetti Lied", "release_date": "2023-02-01", "barcode": "4067248340035"},
@@ -15390,10 +15462,10 @@
             {"id": "563605366", "title": "Os Anjos do Advento", "release_date": "2012-09-19", "barcode": "4260237988298"},
             {"id": "575568591", "title": "Bi-Ba-Pi-Pa-Naschi - Hand in Hand 4 Kids!", "release_date": "2012-11-09", "barcode": "4250618795621"},
             {"id": "595771883", "title": "Bi-Ba-Badewannen-Hits - 20 Kinderlieder mit Gitarre (Die beliebtesten Kinderlieder)", "release_date": "2013-01-17", "barcode": "4250618825120"},
-            {"id": "596047529", "title": "Kinderlieder Für Den Stuhlkreis - 14 Bunte Mitmachsongs Für Jederzeit Und Zwischendurch", "release_date": "2013-02-01", "barcode": "4045576106615"},
-            {"id": "596243502", "title": "Kinderlieder Für Den Stuhlkreis - Xxl-Version Mit Allen Liedern", "release_date": "2013-02-01", "barcode": "4250618836195"},
+            {"id": "596047529", "title": "Kinderlieder für den Stuhlkreis - 14 bunte Mitmachsongs für jederzeit und zwischendurch", "release_date": "2013-02-01", "barcode": "4045576106615"},
+            {"id": "596243502", "title": "Kinderlieder für den Stuhlkreis - 14 bunte Mitmachsongs für jederzeit und zwischendurch (XXL-Version mit allen Liedern)", "release_date": "2013-02-01", "barcode": "4250618836195"},
             {"id": "601295094", "title": "An meiner Schule ist es schön - für besseres Lernen", "release_date": "2013-02-12", "barcode": "4250618843599"},
-            {"id": "604818580", "title": "Mein Jahr In Gottes Schöner Welt - 9 Neue Religiöse Lieder", "release_date": "2013-03-01", "barcode": "4250618830988"},
+            {"id": "604818580", "title": "Mein Jahr in Gottes schöner Welt - 9 neue religiöse Lieder", "release_date": "2013-03-01", "barcode": "4250618830988"},
             {"id": "673089045", "title": "Sommer und Sonne", "release_date": "2013-07-16", "barcode": "4250701934265"},
             {"id": "712161934", "title": "Best of neue Kinderlieder: 50 Winterlieder & Weihnachtslieder", "release_date": "2013-10-01", "barcode": "4250701962084"},
             {"id": "712420327", "title": "Best of Neue Kinderlieder - 20 Laterne Nikolaus Advent", "release_date": "2013-10-03", "barcode": "4250701964835"},
@@ -15416,10 +15488,11 @@
             {"id": "1003256613", "title": "Neue und alte Laternenlieder - EP", "release_date": "2015-06-17", "barcode": "4250887800989"},
             {"id": "1012433931", "title": "Frohe Weihnacht", "release_date": "2015-07-15", "barcode": "4250887800996"},
             {"id": "1022769708", "title": "Kinderlieder für Kinder", "release_date": "2015-08-01", "barcode": "4250928309655"},
+            {"id": "1023345530", "title": "Durch die Straßen auf und nieder: Viele schöne Herbst- und Laternenlieder", "release_date": "2015-08-07", "barcode": "4250928309860"},
             {"id": "1035660838", "title": "Die 30 schönsten Laternenlieder", "release_date": "2015-09-11", "barcode": "4250928320971"},
             {"id": "1035658834", "title": "Husch, husch, ins Bettchen - 17 neue Gute Nacht-Lieder", "release_date": "2015-09-11", "barcode": "4250928321503"},
             {"id": "1059315578", "title": "Weihnachten - Die schönsten neuen Kinderlieder 1", "release_date": "2015-11-20", "barcode": "4250928359797"},
-            {"id": "1059374545", "title": "Weihnachten: Die schönsten neuen Kinderlieder 2", "release_date": "2015-11-20", "barcode": "4250928360304"},
+            {"id": "1059374545", "title": "Weihnachten - Die schönsten neuen Kinderlieder 2", "release_date": "2015-11-20", "barcode": "4250928360304"},
             {"id": "1077390037", "title": "Piraten-Sommer-Party: Sonnige Kinderlieder", "release_date": "2016-01-27", "barcode": "4250928386069"},
             {"id": "1123957674", "title": "Meine bunten, fröhlichen Kinderlieder", "release_date": "2016-07-01", "barcode": "4250532589757"},
             {"id": "1174295651", "title": "Der Advent ist da - 15 Lieder für die Kerzenzeit", "release_date": "2016-11-12", "barcode": "4250887829140"},
@@ -15438,7 +15511,7 @@
             {"id": "1440153509", "title": "Kinderlieder rund um die Bibel, Vol. 2: 28 religiöse Lieder inkl. Tauflied und Liturgie", "release_date": "2018-11-20", "barcode": "4061707097980"},
             {"id": "1440475145", "title": "Weihnachtslieder mit Maria und Josef (Lieder rund um Jesus Geburt)", "release_date": "2018-11-22", "barcode": "4061707100574"},
             {"id": "1453518225", "title": "Bunte Mischung: Kinderlieder für Kindergarten und Schule", "release_date": "2019-04-01", "barcode": "4061707145612"},
-            {"id": "1465918588", "title": "Si Sa Sommerlieder für Kinder", "release_date": "2019-06-13", "barcode": "4061707189494"},
+            {"id": "1465918588", "title": "Si Sa Sommerlieder für Kinder - Kinderlieder", "release_date": "2019-06-13", "barcode": "4061707189494"},
             {"id": "1467333069", "title": "Hi Ha Herbstlieder für Kinder", "release_date": "2019-06-20", "barcode": "4061707191572"},
             {"id": "1469244054", "title": "Aus der Raupe wird ein Schmetterling: Fröhlich krabbelige Kinderlieder", "release_date": "2019-07-03", "barcode": "4061707186301"},
             {"id": "1475091335", "title": "Meine Gitarre (Das Gitarrenlied) - Single", "release_date": "2019-08-14", "barcode": "4061707216602"},
@@ -15469,6 +15542,7 @@
             {"id": "1557639922", "title": "Gute-Laune-Lieder", "release_date": "2021-03-07", "barcode": "4061707560033"},
             {"id": "1559590531", "title": "Frühlingslieder Kinderlieder", "release_date": "2021-03-19", "barcode": "4061707553875"},
             {"id": "1566877082", "title": "Ein Männlein steht im Walde - Neue und alte Kinderlieder", "release_date": "2021-05-08", "barcode": "4061707598418"},
+            {"id": "1572416388", "title": "15 tolle Kinderlieder zum Spielen, Toben und Ausruhen", "release_date": "2021-06-13", "barcode": "4061707628122"},
             {"id": "1573407708", "title": "Blümelein, Blümelein - EP", "release_date": "2021-06-23", "barcode": "4061707633348"},
             {"id": "1573391438", "title": "Meine Sommerlieder", "release_date": "2021-06-23", "barcode": "4061707627118"},
             {"id": "1576185441", "title": "Kinderlieder - German Children's Songs & Nursery Rhymes - Lullabies", "release_date": "2021-07-11", "barcode": "4061707647741"},
@@ -15501,8 +15575,10 @@
             {"id": "1632608650", "title": "Endlich gibt es Sonnenschein - Sommerlieder", "release_date": "2022-07-02", "barcode": "4061707997600"},
             {"id": "1628639132", "title": "Geburtstagsliedchen (Wir feiern dein' Geburtstag) - Single", "release_date": "2022-07-08", "barcode": "4061707992254"},
             {"id": "1643135581", "title": "Martin, Martin, Martinsmann - 25 Herbstlieder und Laternenlieder zu St. Martin", "release_date": "2022-09-11", "barcode": "4067248034309"},
+            {"id": "1647568208", "title": "Beeil dich! - Single", "release_date": "2022-10-07", "barcode": "4067248970669"},
             {"id": "1652651948", "title": "Laterne, schenk der Welt dein Licht - Single", "release_date": "2022-11-06", "barcode": "4067248443057"},
             {"id": "1655135739", "title": "Des Kaisers neue Kleider - Single", "release_date": "2022-11-12", "barcode": "4067248153291"},
+            {"id": "1655653784", "title": "Ich wünsche dir einen Engel - Zauberhafte Lieder in verzauberter Zeit", "release_date": "2022-11-27", "barcode": "4067248842584"},
             {"id": "1659636355", "title": "Heute ist ein guter Tag", "release_date": "2022-12-20", "barcode": "4067248634981"},
             {"id": "1664199875", "title": "Kinderlieder - 20 fröhliche Kinderlieder mit Gitarre", "release_date": "2023-01-10", "barcode": "4067248190685"},
             {"id": "1667541281", "title": "Das Konfetti Lied - Single", "release_date": "2023-02-01", "barcode": "4067248340035"},
@@ -15669,7 +15745,8 @@
             {"id": "1T0vCNOg0xC2d4zD7bLtQd", "title": "Mach den Schnabi", "release_date": "2026-08-07", "barcode": "196874587102"},
             {"id": "42zPJ8lPSAdN9qDIwtRioE", "title": "Kinderlieder - Klassiker zum Mitsingen", "release_date": "2026-09-18", "barcode": "196874246894"},
             {"id": "5u9S0v34MtmVGAJk7I7Jlh", "title": "Partyhits für Karneval und Kinderfeste", "release_date": "2026-10-02", "barcode": "196874719251"},
-            {"id": "364d0jMIIh3SDzkPZq20vq", "title": "Last Christmas (Kids Version)", "release_date": "2026-10-16", "barcode": "196874803899"}
+            {"id": "364d0jMIIh3SDzkPZq20vq", "title": "Last Christmas (Kids Version)", "release_date": "2026-10-16", "barcode": "196874803899"},
+            {"id": "4BQ4OURA9ZoY8qfYsFlrbK", "title": "Dein Schlaflied", "release_date": "2026-12-04", "barcode": "196875005469"}
           ]
         },
         "apple_music": {
@@ -15749,7 +15826,8 @@
             {"id": "6793056960", "title": "Mach den Schnabi - Single", "release_date": "2026-08-07", "barcode": "196874587102"},
             {"id": "6802592744", "title": "Kinderlieder - Klassiker zum Mitsingen - EP", "release_date": "2026-09-18", "barcode": "196874246894"},
             {"id": "6812772029", "title": "Partyhits für Karneval und Kinderfeste", "release_date": "2026-10-02", "barcode": "196874719251"},
-            {"id": "6815560474", "title": "Last Christmas (Kids Version) - Single", "release_date": "2026-10-16", "barcode": "196874803899"}
+            {"id": "6815560474", "title": "Last Christmas (Kids Version) - Single", "release_date": "2026-10-16", "barcode": "196874803899"},
+            {"id": "6838369309", "title": "Dein Schlaflied - Single", "release_date": "2026-12-04", "barcode": "196875005469"}
           ]
         }
       },
@@ -15771,6 +15849,7 @@
             {"id": "3SkwpSi6XC3E5lnhsDXBeT", "title": "Was machen die Mäuse im Advent? 24 Lieder für die Weihnachtszeit", "release_date": "2015-11-20", "barcode": "4250928360373"},
             {"id": "0q7KeTbGePSz4be590oT0z", "title": "Hallo Herbst, hallo Winter!", "release_date": "2016-08-15", "barcode": "4250605389369"},
             {"id": "21hUUlY3PTf4eSEz95IxkL", "title": "Mein Papa", "release_date": "2016-11-08", "barcode": "4250887820673"},
+            {"id": "5I21OulIBgAkqIROlX0h92", "title": "Der Advent ist da - 15 Lieder für die Kerzenzeit", "release_date": "2016-11-12", "barcode": "4250887829140"},
             {"id": "0ZdIfkmBDb7nVYBz5Iwfer", "title": "Heute machen wir Musik, alle Kinder spielen mit! 27 Kinderlieder zum Singen, Spielen & Musik machen", "release_date": "2016-12-06", "barcode": "4250887838074"},
             {"id": "7E4qljS1AEpfayjIouA7ez", "title": "Hallo Frühling, hallo Sommer! 20 Lieder für die helle Jahreshälfte", "release_date": "2017-02-24", "barcode": "4250887857570"},
             {"id": "4XrLySVjrps6ZDaLl8RaQV", "title": "Ich bin ein bunter Schmetterling - 24 Lieblingslieder aus der Eltern-Kind-Gruppe", "release_date": "2017-12-10", "barcode": "4251177562891"},
@@ -15778,20 +15857,25 @@
             {"id": "4dNxkFONG9Jfrn5hFZXQ7Q", "title": "Teddybär, ich mag dich sehr: Bekannte und neue Lieder für Babys", "release_date": "2018-08-01", "barcode": "4061707057229"},
             {"id": "3Le1qp2N1qSdmOiHrb4LaD", "title": "Kinderlieder für alle vier Jahreszeiten", "release_date": "2018-08-05", "barcode": "4061707060380"},
             {"id": "65uu1grjvV7Ly3mLcjC4Ii", "title": "Wenn Weihnachtswichtel tanzen gehen - 24 Lieder für Advent und Weihnachten", "release_date": "2018-09-01", "barcode": "4061707067044"},
+            {"id": "3wAaxbObShCSbKIWv4WWpL", "title": "Ich schenk dir einen Stern: 25 Winter- und Weihnachtslieder", "release_date": "2018-10-20", "barcode": "4061707086441"},
             {"id": "4UVxEYVIjE4xyH881rJLd2", "title": "Werder, oh mein Werder", "release_date": "2019-05-10", "barcode": "4061707175244"},
+            {"id": "5Zv8tXARHaA74vboc4ouRf", "title": "Aus der Raupe wird ein Schmetterling - Fröhlich krabbelige Kinderlieder", "release_date": "2019-07-03", "barcode": "4061707186301"},
             {"id": "7xSB9J0gKRhd8vYZiJtzVv", "title": "Ich bin da - 24 Wohlfühllieder für Kinder (Lustige und ruhige Entspannungs-, Massage- und Mutmachlieder für mehr Körperwahrnehmung)", "release_date": "2019-08-01", "barcode": "4061707208492"},
             {"id": "2FHnOJxTzqZuXOY3S6GXlb", "title": "Wenn Martin kommt, kommt auch das Licht (Das neue Laternenlied zu Sankt Martin)", "release_date": "2019-09-02", "barcode": "4061707224614"},
             {"id": "2iSy7qonQ66xOh7W13Uao8", "title": "Mach Musik zu Haus! (Lieder, Verse und Spielideen für eine fröhliche Eltern-Kind-Musikzeit im Wohnzimmer)", "release_date": "2020-05-06", "barcode": "4061707364211"},
             {"id": "7ADnbjNMHmWuGJbf0ksbiu", "title": "Tanz den Löwentanz - Meine liebsten Mitmachlieder", "release_date": "2020-07-01", "barcode": "4061707394157"},
+            {"id": "0cNxnuoQoBeCAqhD5TKVda", "title": "Weihnachten ist immer schön", "release_date": "2020-11-29", "barcode": "4061707462313"},
             {"id": "0WI0LEjkadaSGMNNtC6Wcr", "title": "Wir machen einen Winterschlaf (12 Winterlieder)", "release_date": "2021-02-03", "barcode": "4061707538919"},
             {"id": "2DXxUMBrdf0H3gep4QdKYd", "title": "Hey, ho, Piraten auf Tour (Wellerman)", "release_date": "2021-03-03", "barcode": "4061707557996"},
             {"id": "7cS8rXfsX9NMsVTAkGS2fe", "title": "15 tolle Kinderlieder zum Spielen, Toben und Ausruhen", "release_date": "2021-06-13", "barcode": "4061707628122"},
             {"id": "34qeqWAFfeijrOfDazqMqx", "title": "Bunt wie der Regenbogen", "release_date": "2021-07-18", "barcode": "4061707652509"},
+            {"id": "72Brm1kh3nKMqutCXFF39j", "title": "Bunt sind meine Herbstlieder", "release_date": "2021-10-08", "barcode": "4061707703201"},
             {"id": "7afBfvems8urxBwX4MTe2E", "title": "Ich geh heut zum Weihnachtsmarkt - 24 Lieder zur Advents- und Weihnachtszeit", "release_date": "2021-10-09", "barcode": "4061707695131"},
             {"id": "52Idl3uEPcSNeaif05MxQe", "title": "Nebel schwebt übers Land (Evening rise, spirit come)", "release_date": "2021-11-07", "barcode": "4061707724909"},
             {"id": "6kzYFGmyBkWSqLPFfy0D2J", "title": "Winterzauberfee", "release_date": "2021-12-14", "barcode": "4061707825255"},
             {"id": "3SkCVx7nAtXrAgp3H8W044", "title": "Nüsse EP", "release_date": "2022-02-11", "barcode": "00602445546343"},
             {"id": "3f5jQvQqoAZzX4rt6kMIsK", "title": "Frieden für die ganze Welt", "release_date": "2022-04-02", "barcode": "4061707926716"},
+            {"id": "4svVe3AOMEAxszmoozI6pN", "title": "Finger und Hände - Mit Kinderliedern lernen (22 Kinderlieder zum Mitsingen & Mitmachen)", "release_date": "2022-05-07", "barcode": "4061707942792"},
             {"id": "677bhTUZBFQd0n4JBMxmUQ", "title": "Fritzi, die freche Fliege (Der Fliegentanz)", "release_date": "2022-05-20", "barcode": "4061707965487"},
             {"id": "0nXxx7mN2DujRC5dzc4iUB", "title": "TikTok ist für alle da", "release_date": "2022-07-08", "barcode": "4067248013953"},
             {"id": "1jmIiEo0MZugpnAI5GGjFu", "title": "Wir alle sind Kita (Das Eingewöhnungslied)", "release_date": "2022-07-20", "barcode": "4067248029718"},
@@ -15802,6 +15886,7 @@
             {"id": "3GvfwRJ0gpk9UeYVZ8PglH", "title": "Dezember-Rock", "release_date": "2022-11-27", "barcode": "4067248188026"},
             {"id": "3pEIUmkvZNhoQZkAWYjZbY", "title": "Ich wünsche dir einen Engel - Zauberhafte Lieder in verzauberter Zeit", "release_date": "2022-11-27", "barcode": "4067248842584"},
             {"id": "5tEPQoHSZgGT29ILiM3fFW", "title": "Ich klatsch einmal, zweimal, dreimal im Advent", "release_date": "2022-12-07", "barcode": "4067248399095"},
+            {"id": "5oCFn1d4sc1rmMS0ycy4iD", "title": "Hund, Katze, Maus - Kinderlieder für Babys und Kleinkinder", "release_date": "2023-03-07", "barcode": "4067248378151"},
             {"id": "2wcBctukaVkmuTTP5c2h6k", "title": "In meinem Frühlingsgarten (20 Lieder für Krippe, Kita und Familie für die Frühlingszeit)", "release_date": "2023-03-24", "barcode": "4067248225844"},
             {"id": "5YG1e2DvpFiIB2ssjZVEBn", "title": "Das Sommerfest der Wiesentiere", "release_date": "2023-06-01", "barcode": "4251177595325"},
             {"id": "5CATqR0bHHopHHpes5iNGK", "title": "Erdbeer-Song (Erdbeer'n, Erdbeer'n lieb ich sehr)", "release_date": "2023-06-01", "barcode": "4067248159354"},
@@ -15817,11 +15902,13 @@
             {"id": "5kupwwEU5j8uKIR7Nj6Qbl", "title": "Die Feuerwanzen", "release_date": "2024-04-12", "barcode": "4067248348857"},
             {"id": "4g2Usi3amETRtISOvCED4y", "title": "Ich bin gut so, wie ich bin", "release_date": "2024-04-14", "barcode": "198471545486"},
             {"id": "3npaTzoMzTq1bVmtlgA6pb", "title": "Ein Boot aus Papier", "release_date": "2024-06-14", "barcode": "4067248736562"},
+            {"id": "1LpNhvmudupnOSnVL73JMp", "title": "Das Tücherlied (Einkaufslied mit Farben)", "release_date": "2024-06-28", "barcode": "4067248819869"},
             {"id": "2nNIk4hsHs7waaEJ6Y6KuF", "title": "Guten Tag, ihr lieben Leute (Begrüßungslied für Musikgruppen)", "release_date": "2024-08-16", "barcode": "4067248775547"},
             {"id": "1bJGi0XfMC6wBSdMWQHEI9", "title": "Leute, es ist Halloween", "release_date": "2024-09-13", "barcode": "4067248776223"},
             {"id": "4IKCZke03GmCPgedmEQX8j", "title": "Kastanien sind toll", "release_date": "2024-09-27", "barcode": "4067248846773"},
             {"id": "6AHn4uinO3AYygzrWOFGqu", "title": "Wir feiern heute Lichterfest", "release_date": "2024-10-28", "barcode": "198879671152"},
             {"id": "40j1dpKoxpYx3qyWyf6GhM", "title": "Kleiner Wichtel", "release_date": "2024-11-15", "barcode": "198878114353"},
+            {"id": "0Oeps4k15t2ASPfqy6HEyV", "title": "Wir machen heute Nussmusik - 4 neue Weihnachtslieder für Kinder", "release_date": "2024-11-29", "barcode": "4067248577332"},
             {"id": "3jTJCEKqO3hhnXq2jibcuu", "title": "Es fallen weiße Flocken", "release_date": "2024-12-03", "barcode": "199097703397"},
             {"id": "0vTp5GPePsxQLdSRWtXCSF", "title": "Ein Licht der Hoffnung", "release_date": "2024-12-20", "barcode": "199095829327"},
             {"id": "3pDDI6EGBGeO8TW8ogzEHe", "title": "Wenn Schneeglöckchen läuten", "release_date": "2025-02-14", "barcode": "4067248138007"},
@@ -15852,26 +15939,33 @@
             {"id": "1061019583", "title": "Was machen die Mäuse im Advent? 24 Lieder für die Weihnachtszeit", "release_date": "2015-11-20", "barcode": "4250928360373"},
             {"id": "1136632869", "title": "Hallo Herbst, hallo Winter!", "release_date": "2016-08-15", "barcode": "4250605389369"},
             {"id": "1167007987", "title": "Mein Papa - Single", "release_date": "2016-11-08", "barcode": "4250887820673"},
+            {"id": "1174295651", "title": "Der Advent ist da - 15 Lieder für die Kerzenzeit", "release_date": "2016-11-12", "barcode": "4250887829140"},
             {"id": "1180640470", "title": "Heute machen wir Musik, alle Kinder spielen mit! (27 Kinderlieder zum Singen, Spielen & Musik machen)", "release_date": "2016-12-06", "barcode": "4250887838074"},
             {"id": "1200497908", "title": "Hallo Frühling, hallo Sommer! 20 Lieder für die helle Jahreshälfte", "release_date": "2017-02-24", "barcode": "4250887857570"},
             {"id": "1316948727", "title": "Ich bin ein bunter Schmetterling - 24 Lieblingslieder aus der Eltern-Kind-Gruppe", "release_date": "2017-12-10", "barcode": "4251177562891"},
             {"id": "1340383291", "title": "Wir machen was mit Klanghölzern - Kinderlieder und Playbacks zum Mitsingen", "release_date": "2018-02-22", "barcode": "4251177588709"},
+            {"id": "1373434395", "title": "Laterne, Laterne - Die 10 schönsten Kinderlieder zu Sankt Martin (Laternenlieder zum Mitsingen mit Gesangsversionen und Playbacks)", "release_date": "2018-05-15", "barcode": "4061707024245"},
             {"id": "1410716239", "title": "Teddybär, ich mag dich sehr: Bekannte und neue Lieder für Babys", "release_date": "2018-08-01", "barcode": "4061707057229"},
             {"id": "1411377325", "title": "Kinderlieder für alle vier Jahreszeiten", "release_date": "2018-08-05", "barcode": "4061707060380"},
             {"id": "1424194854", "title": "Wenn Weihnachtswichtel tanzen gehen - 24 Lieder für Advent und Weihnachten", "release_date": "2018-09-01", "barcode": "4061707067044"},
+            {"id": "1437371150", "title": "Ich schenk dir einen Stern: 25 Winter- und Weihnachtslieder", "release_date": "2018-10-20", "barcode": "4061707086441"},
             {"id": "1462047253", "title": "Werder, oh mein Werder - Single", "release_date": "2019-05-10", "barcode": "4061707175244"},
+            {"id": "1469244054", "title": "Aus der Raupe wird ein Schmetterling: Fröhlich krabbelige Kinderlieder", "release_date": "2019-07-03", "barcode": "4061707186301"},
             {"id": "1473156272", "title": "Ich bin da - 24 Wohlfühllieder für Kinder (Lustige und ruhige Entspannungs-, Massage- und Mutmachlieder für mehr Körperwahrnehmung)", "release_date": "2019-08-01", "barcode": "4061707208492"},
+            {"id": "1482120402", "title": "Kürbis, Kürbis, schau mich an (Kürbislieder, Herbstsongs & Halloweenhits)", "release_date": "2019-10-11", "barcode": "4061707242120"},
             {"id": "1511971004", "title": "Mach Musik zu Haus! (Lieder, Verse und Spielideen für eine fröhliche Eltern-Kind-Musikzeit im Wohnzimmer)", "release_date": "2020-05-06", "barcode": "4061707364211"},
             {"id": "1521986541", "title": "Tanz den Löwentanz - Meine liebsten Mitmachlieder", "release_date": "2020-07-01", "barcode": "4061707394157"},
             {"id": "1552704051", "title": "Wir machen einen Winterschlaf (12 Winterlieder)", "release_date": "2021-02-03", "barcode": "4061707538919"},
             {"id": "1556659575", "title": "Hey, ho, Piraten auf Tour (Wellerman) - Single", "release_date": "2021-03-03", "barcode": "4061707557996"},
             {"id": "1572416388", "title": "15 tolle Kinderlieder zum Spielen, Toben und Ausruhen", "release_date": "2021-06-13", "barcode": "4061707628122"},
             {"id": "1577351118", "title": "Bunt wie der Regenbogen - Single", "release_date": "2021-07-18", "barcode": "4061707652509"},
+            {"id": "1589251522", "title": "Bunt sind meine Herbstlieder", "release_date": "2021-10-08", "barcode": "4061707703201"},
             {"id": "1589260639", "title": "Ich geh heut zum Weihnachtsmarkt - 24 Lieder zur Advents- und Weihnachtszeit", "release_date": "2021-10-09", "barcode": "4061707695131"},
             {"id": "1593651569", "title": "Nebel schwebt übers Land (Evening rise, spirit come) - Single", "release_date": "2021-11-07", "barcode": "4061707724909"},
             {"id": "1600072941", "title": "Winterzauberfee - Single", "release_date": "2021-12-14", "barcode": "4061707825255"},
             {"id": "1608041695", "title": "Nüsse EP - Single", "release_date": "2022-02-11", "barcode": "00602445546350"},
             {"id": "1617105816", "title": "Frieden für die ganze Welt - Single", "release_date": "2022-04-02", "barcode": "4061707926716"},
+            {"id": "1622595787", "title": "Finger und Hände - Mit Kinderliedern lernen (22 Kinderlieder zum Mitsingen & Mitmachen)", "release_date": "2022-05-07", "barcode": "4061707942792"},
             {"id": "1623165325", "title": "Fritzi, die freche Fliege (Der Fliegentanz) - Single", "release_date": "2022-05-20", "barcode": "4061707965487"},
             {"id": "1632896219", "title": "TikTok ist für alle da - Single", "release_date": "2022-07-08", "barcode": "4067248013953"},
             {"id": "1635140092", "title": "Wir alle sind Kita (Das Eingewöhnungslied) - Single", "release_date": "2022-07-20", "barcode": "4067248029718"},
@@ -15882,6 +15976,7 @@
             {"id": "1655658528", "title": "Dezember-Rock - Single", "release_date": "2022-11-27", "barcode": "4067248188026"},
             {"id": "1655653784", "title": "Ich wünsche dir einen Engel - Zauberhafte Lieder in verzauberter Zeit", "release_date": "2022-11-27", "barcode": "4067248842584"},
             {"id": "1657378722", "title": "Ich klatsch einmal, zweimal, dreimal im Advent - Single", "release_date": "2022-12-07", "barcode": "4067248399095"},
+            {"id": "1674863680", "title": "Hund, Katze, Maus - Kinderlieder für Babys und Kleinkinder", "release_date": "2023-03-07", "barcode": "4067248378151"},
             {"id": "1678066172", "title": "In meinem Frühlingsgarten (20 Lieder für Krippe, Kita und Familie für die Frühlingszeit)", "release_date": "2023-03-24", "barcode": "4067248225844"},
             {"id": "1689382243", "title": "Das Sommerfest der Wiesentiere - Single", "release_date": "2023-06-01", "barcode": "4251177595325"},
             {"id": "1690141751", "title": "Erdbeer-Song (Erdbeer'n, Erdbeer'n lieb ich sehr) - Single", "release_date": "2023-06-01", "barcode": "4067248159354"},
@@ -15897,11 +15992,13 @@
             {"id": "1737846583", "title": "Die Feuerwanzen - Single", "release_date": "2024-04-12", "barcode": "4067248348857"},
             {"id": "1739430121", "title": "Ich bin gut so, wie ich bin - Single", "release_date": "2024-04-14", "barcode": "198471545486"},
             {"id": "1747551564", "title": "Ein Boot aus Papier - Single", "release_date": "2024-06-14", "barcode": "4067248736562"},
+            {"id": "1747897930", "title": "Das Tücherlied (Einkaufslied mit Farben) - EP", "release_date": "2024-06-28", "barcode": "4067248819869"},
             {"id": "1760524528", "title": "Guten Tag, ihr lieben Leute (Begrüßungslied für Musikgruppen) - Single", "release_date": "2024-08-16", "barcode": "4067248775547"},
             {"id": "1766257403", "title": "Leute, es ist Halloween - Single", "release_date": "2024-09-13", "barcode": "4067248776223"},
             {"id": "1821314497", "title": "Kastanien sind toll - Single", "release_date": "2024-09-27", "barcode": "4067248846773"},
             {"id": "1776711744", "title": "Wir feiern heute Lichterfest - Single", "release_date": "2024-10-28", "barcode": "198879671152"},
             {"id": "1778351106", "title": "Kleiner Wichtel - Single", "release_date": "2024-11-15", "barcode": "198878114353"},
+            {"id": "1778032789", "title": "Wir machen heute Nussmusik - 4 neue Weihnachtslieder für Kinder - EP", "release_date": "2024-11-29", "barcode": "4067248577332"},
             {"id": "1783376425", "title": "Es fallen weiße Flocken - Single", "release_date": "2024-12-03", "barcode": "199097703397"},
             {"id": "1785325173", "title": "Ein Licht der Hoffnung - Single", "release_date": "2024-12-20", "barcode": "199095829327"},
             {"id": "1792183739", "title": "Wenn Schneeglöckchen läuten - Single", "release_date": "2025-02-14", "barcode": "4067248138007"},
@@ -16564,6 +16661,7 @@
             {"id": "6O6pb3uC4hFYMwFPiBkck3", "title": "Summ, Summ, Summ!: Die beliebtesten Spiel- und Bewegungslieder", "release_date": "2014-05-23", "barcode": "4029759154877"},
             {"id": "3R2ipwgqxdZkIUlvmGLbge", "title": "Summ, Summ, Summ! - Die beliebtesten Schlaflieder", "release_date": "2014-10-24", "barcode": "4029759095484"},
             {"id": "2ZEidqc9nE0UgHOE5KVtSs", "title": "Nicht von schlechten Eltern", "release_date": "2016-09-30", "barcode": "00602557085433"},
+            {"id": "0f5I1xJvzU8GqrggcHHuEF", "title": "Ein Hut, ein Stock, ein Regenschirm", "release_date": "2017-09-15", "barcode": "886446716091"},
             {"id": "50UNy8GaxFNCH08gVVmsH4", "title": "Nicht von schlechten Eltern 2", "release_date": "2018-06-15", "barcode": "00602557695359"},
             {"id": "2kFx1qphLPx7LVBH0tZEwG", "title": "Wenn der helle Mond - Lieder zum Kuscheln & Einschlafen", "release_date": "2019-03-01", "barcode": "4029759214335"},
             {"id": "1dcmcplcx9WW6zFcIRHoJi", "title": "Summ, Summ, Summ! - Die beliebtesten Partylieder (inkl. Karaoke- und Instrumentalversionen aller Titel)", "release_date": "2019-08-23", "barcode": "4029759154884"},
@@ -16618,6 +16716,7 @@
             {"id": "1530921670", "title": "Summ, Summ, Summ!: Die beliebtesten Spiel- und Bewegungslieder", "release_date": "2014-05-23", "barcode": "4029759154877"},
             {"id": "929750080", "title": "Summ, summ, summ! (Die beliebtesten Schlaflieder)", "release_date": "2014-10-24", "barcode": "4029759095484"},
             {"id": "1442530157", "title": "Nicht von schlechten Eltern", "release_date": "2016-09-30", "barcode": "00602557085433"},
+            {"id": "1278973649", "title": "Ein Hut, ein Stock, ein Regenschirm - Single", "release_date": "2017-09-15", "barcode": "886446716091"},
             {"id": "1382175058", "title": "Nicht von schlechten Eltern 2", "release_date": "2018-06-15", "barcode": "00602557695359"},
             {"id": "1856942624", "title": "Wenn der helle Mond - Lieder zum Kuscheln & Einschlafen", "release_date": "2019-03-01", "barcode": "4029759214335"},
             {"id": "1739553778", "title": "Summ, Summ, Summ! - Die beliebtesten Freundschaftslieder", "release_date": "2020-01-31", "barcode": "4029759198611"},
@@ -17130,7 +17229,9 @@
             {"id": "0r856aeFy3HguUOguPfYQO", "title": "Meine Lieder – Mein Leben – Die Songs zum Buch", "release_date": "2025-04-07", "barcode": "4068992369044"},
             {"id": "0jgc4hHkBdS4GWtc4nIjcT", "title": "Meine Lieder – Mein Leben – Farewell-Gala-Konzert (Live)", "release_date": "2025-05-24", "barcode": "4068992713984"},
             {"id": "1I7K9ONW6zvyn1jiVjKuei", "title": "Meine schönsten Kinderlieder", "release_date": "2025-12-05", "barcode": "00199957103596"},
+            {"id": "2cyuVWl6E7r131A7v3GTI2", "title": "Zo groot als een boom", "release_date": "2026-01-23", "barcode": "00602488273183"},
             {"id": "4UuaTvIxIKYflL6w5hX4Vx", "title": "Die Liebe bleibt – Ein Minimusical zur Osterzeit", "release_date": "2026-02-06", "barcode": "4068992669526"},
+            {"id": "1yvG6UEmYnXcxIIgu6ruAj", "title": "Sa stort som ett träd", "release_date": "2026-02-13", "barcode": "00602488273244"},
             {"id": "5dUV7oxb8ndxrKxfkezwAd", "title": "Meine Schulhymnen", "release_date": "2026-06-18", "barcode": "4068992754949"},
             {"id": "1yatXMNUXf8jsDQPpca6RJ", "title": "So wie wir sind – Meine Hymnen", "release_date": "2026-07-16", "barcode": "4068992754932"}
           ]
@@ -17250,7 +17351,9 @@
             {"id": "6771448643", "title": "Vikis – Ich und Du – Schulsong der Viktor-Schule Xanten - Single", "release_date": "2026-05-29", "barcode": "4068992731599"},
             {"id": "6781163766", "title": "Meine Schulhymnen", "release_date": "2026-06-18", "barcode": "4068992754949"},
             {"id": "6781162839", "title": "So wie wir sind – Meine Hymnen", "release_date": "2026-07-16", "barcode": "4068992754932"},
-            {"id": "6837270169", "title": "Weihnachtszauber - Single", "release_date": "2026-11-23", "barcode": "4068992879406"}
+            {"id": "6837270169", "title": "Weihnachtszauber - Single", "release_date": "2026-11-23", "barcode": "4068992879406"},
+            {"id": "6834220833", "title": "Είμαι σούπερ - Single", "release_date": "2026-12-04", "barcode": "00881061215042"},
+            {"id": "6837056605", "title": "Eu sou ótimo - Single", "release_date": "2026-12-11", "barcode": "00881061215080"}
           ]
         }
       },
@@ -17330,7 +17433,9 @@
             {"id": "4oI2KBEs83EENQ3MDbtFj9", "title": "Unique", "release_date": "2026-07-03", "barcode": "820233546607"},
             {"id": "3Fl7Obd9rRt98kRePUGSVh", "title": "Kinder brauchen Freiheit (Community Version)", "release_date": "2026-09-03", "barcode": "885288474015"},
             {"id": "0hYqTe3PLW1mFbppJJT8cj", "title": "Glückskeksgefühle", "release_date": "2026-09-18", "barcode": "820233458641"},
-            {"id": "1CrmhzX12cZYdXPx4RXgQY", "title": "Senta Klaus", "release_date": "2026-10-30", "barcode": "885288850598"}
+            {"id": "1CrmhzX12cZYdXPx4RXgQY", "title": "Senta Klaus", "release_date": "2026-10-30", "barcode": "885288850598"},
+            {"id": "4BQ4OURA9ZoY8qfYsFlrbK", "title": "Dein Schlaflied", "release_date": "2026-12-04", "barcode": "196875005469"},
+            {"id": "6lOhWZNhulvKxtKQe8NWdt", "title": "Zahnputzlied", "release_date": "2026-12-18", "barcode": "711641343332"}
           ]
         },
         "apple_music": {
@@ -17353,7 +17458,9 @@
             {"id": "6781607970", "title": "Unique - Single", "release_date": "2026-07-03", "barcode": "820233546607"},
             {"id": "6807404134", "title": "Kinder brauchen Freiheit (Community Version) - Single", "release_date": "2026-09-03", "barcode": "885288474015"},
             {"id": "6790726897", "title": "Glückskeksgefühle", "release_date": "2026-09-18", "barcode": "820233458641"},
-            {"id": "6819689356", "title": "Senta Klaus - Single", "release_date": "2026-10-30", "barcode": "885288850598"}
+            {"id": "6819689356", "title": "Senta Klaus - Single", "release_date": "2026-10-30", "barcode": "885288850598"},
+            {"id": "6838369309", "title": "Dein Schlaflied - Single", "release_date": "2026-12-04", "barcode": "196875005469"},
+            {"id": "6838798736", "title": "Zahnputzlied - Single", "release_date": "2026-12-18", "barcode": "711641343332"}
           ]
         }
       },
@@ -17891,27 +17998,27 @@
       "id": "bibi_und_tina_kinofilm",
       "title": "Bibi und Tina: Kinofilm",
       "aliases": ["Bibi & Tina"],
-      "episode_pattern": null,
+      "episode_pattern": ["Kinofilm (\\d+)", "zum (\\d+)\\. Kinofilm", "Hörspiel (\\d+)\\. Kinofilm"],
       "split_from": "bibi_und_tina",
       "providers": {
         "spotify": {
           "artist_ids": ["2x8vG4f0HYXzMEo3xNsoiI"],
           "albums": [
-            {"id": "0vFYfQ9UHDvz4zTCKOpgcj", "title": "Das Original-Hörspiel zum Kinofilm", "release_date": "2014-02-28", "barcode": "825646309849"},
-            {"id": "5OSFsoLPncImonKock2PV6", "title": "Das Original-Hörspiel zum Kinofilm 2 - VOLL VERHEXT!", "release_date": "2014-12-19", "barcode": "825646149810"},
-            {"id": "06S9djunj3rBIjT80otbup", "title": "Hörspiel zum 3. Kinofilm - Mädchen gegen Jungs", "release_date": "2016-01-15", "barcode": "825646484386"},
-            {"id": "5iqHly0XyqTCRQ3jxgpwyH", "title": "Hörspiel 4. Kinofilm: Tohuwabohu total", "release_date": "2017-02-24", "barcode": "190295843373"},
-            {"id": "6LQB8YBw8bDbjR71XTvBbU", "title": "Hörspiel 5. Kinofilm: Einfach Anders", "release_date": "2022-07-22", "barcode": "5054197193415"}
+            {"id": "5OSFsoLPncImonKock2PV6", "episode": 2, "title": "Das Original-Hörspiel zum Kinofilm 2 - VOLL VERHEXT!", "release_date": "2014-12-19", "barcode": "825646149810"},
+            {"id": "06S9djunj3rBIjT80otbup", "episode": 3, "title": "Hörspiel zum 3. Kinofilm - Mädchen gegen Jungs", "release_date": "2016-01-15", "barcode": "825646484386"},
+            {"id": "5iqHly0XyqTCRQ3jxgpwyH", "episode": 4, "title": "Hörspiel 4. Kinofilm: Tohuwabohu total", "release_date": "2017-02-24", "barcode": "190295843373"},
+            {"id": "6LQB8YBw8bDbjR71XTvBbU", "episode": 5, "title": "Hörspiel 5. Kinofilm: Einfach Anders", "release_date": "2022-07-22", "barcode": "5054197193415"},
+            {"id": "0vFYfQ9UHDvz4zTCKOpgcj", "title": "Das Original-Hörspiel zum Kinofilm", "release_date": "2014-02-28", "barcode": "825646309849"}
           ]
         },
         "apple_music": {
           "artist_ids": ["220152697"],
           "albums": [
-            {"id": "1038140389", "title": "Das Original-Hörspiel zum Kinofilm", "release_date": "2014-02-28", "barcode": "825646309849"},
-            {"id": "1038094014", "title": "Das Original-Hörspiel zum Kinofilm 2 - VOLL VERHEXT!", "release_date": "2014-12-19", "barcode": "825646149810"},
-            {"id": "1069544807", "title": "Hörspiel zum 3. Kinofilm - Mädchen gegen Jungs", "release_date": "2016-01-15", "barcode": "825646484386"},
-            {"id": "1201838457", "title": "Hörspiel 4. Kinofilm: Tohuwabohu total", "release_date": "2017-02-24", "barcode": "190295843373"},
-            {"id": "1627600476", "title": "Hörspiel 5. Kinofilm: Einfach Anders", "release_date": "2022-07-22", "barcode": "5054197193415"}
+            {"id": "1038094014", "episode": 2, "title": "Das Original-Hörspiel zum Kinofilm 2 - VOLL VERHEXT!", "release_date": "2014-12-19", "barcode": "825646149810"},
+            {"id": "1069544807", "episode": 3, "title": "Hörspiel zum 3. Kinofilm - Mädchen gegen Jungs", "release_date": "2016-01-15", "barcode": "825646484386"},
+            {"id": "1201838457", "episode": 4, "title": "Hörspiel 4. Kinofilm: Tohuwabohu total", "release_date": "2017-02-24", "barcode": "190295843373"},
+            {"id": "1627600476", "episode": 5, "title": "Hörspiel 5. Kinofilm: Einfach Anders", "release_date": "2022-07-22", "barcode": "5054197193415"},
+            {"id": "1038140389", "title": "Das Original-Hörspiel zum Kinofilm", "release_date": "2014-02-28", "barcode": "825646309849"}
           ]
         }
       },
@@ -17919,8 +18026,7 @@
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T20:14:52.642421+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-15T17:42:31.924433+00:00", "number": 6, "range_end": null, "reason": "No 6th Bibi und Tina film Hörspiel exists as of 2026-06-17"}
         ]
-      },
-      "content_type": "hoerspiel"
+      }
     },
     {
       "id": "boss_baby_kinofilm",
@@ -19385,7 +19491,7 @@
       },
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "curate", "curated_at": "2026-09-21T08:38:41.851943+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:15:50.425623+00:00", "label": "weihnachten", "release_date_range": "2008-2008"}
+          {"curated_by": "curate", "curated_at": "2026-09-21T08:38:41.851943+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:22:24.931535+00:00", "label": "weihnachten", "release_date_range": "2008-2008"}
         ],
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-10-03T03:27:06.184682+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T03:27:06.184682+00:00", "number": 2, "range_end": 3, "reason": "This known_gap was inherited from the parent series (pumuckl) and incorrectly describes episodes from that series' numbering. All 6 Weihnachten episodes (including episodes 2 and 3) are present in both Apple Music and Spotify catalogs."},
@@ -20245,19 +20351,6 @@
             {"id": "1685880520", "title": "Die Abenteuer des starken Wanja", "release_date": "1973-01-01", "barcode": "4064066564773"}
           ]
         }
-      },
-      "series_facts": {
-        "sub_series": [
-          {
-            "label": "der_raeuber_hotzenplotz",
-            "album_ids": ["apple_music:1582022951", "apple_music:1582038611", "apple_music:1582041552", "apple_music:1646471187", "apple_music:1686157107", "apple_music:1711556948", "spotify:1HKQ4d298PtVxT0a4BQsng", "spotify:2LaaedYUhpMjgkjU9b4EGi", "spotify:2YOK83serJO3UNnU8bDbja", "spotify:2psWDBpuMuQF9yIcXiqN4F", "spotify:36CwCR1wz682jxOLSUaUwh", "spotify:4NaZuAgDM92V1nfjJKi0m4", "spotify:4tgA4hMn7r356EyKPKv7cr", "spotify:5Xmy3t937WiwSBfEYK6QgZ", "spotify:60E8SCY3oG0S4ouo9zGEJf"],
-            "reason": "Standalone literary work by Otfried Preußler. Parents search for 'Der Räuber Hotzenplotz' by name, distinct from the main series 'Die Abenteuer des starken Wanja'. Includes the classic trilogy, the Mondrakete sequel, and the single Kinofilm-Hörspiel.",
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-03T09:18:40.139742+00:00",
-            "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-03T09:18:40.139742+00:00"
-          }
-        ]
       }
     },
     {
@@ -20612,6 +20705,7 @@
             {"id": "74usgzfUNYeiXgAe3CKrr7", "episode": 7, "title": "Mini-Fall/Hilfe, Geisterzug (Mini-Fall 07)", "release_date": "2025-06-13", "barcode": "196872535716"},
             {"id": "45Wfn7ndkXnhQrH9dWHjf9", "episode": 8, "title": "Mini-Fall/Ungeheuer in Sicht (Mini-Fall 08)", "release_date": "2026-04-24", "barcode": "196873695990"},
             {"id": "3KeWRLEh75d4CHMkxZB7ZG", "episode": 9, "title": "Mini-Fall/Der unsichtbare Dieb (Mini-Fall 09)", "release_date": "2026-08-21", "barcode": "196873696010"},
+            {"id": "3GYnZV9GIKYjmpqLOLFn6l", "episode": 10, "title": "Mini-Fall/Drachen-Alarm (Mini-Fall 10)", "release_date": "2026-12-18", "barcode": "196874448182"},
             {"id": "1IrBxq3kgqabhcp6xfIezB", "title": "Mini-Fall/Vorsicht, Zaubertinte!", "release_date": "2023-04-28", "barcode": "196871022590"},
             {"id": "2AeYE1PVAulFFJlfp6GYZL", "title": "Mini-Fall/Die Räuberjagd", "release_date": "2023-06-23", "barcode": "196871130547"}
           ]
@@ -20625,6 +20719,7 @@
             {"id": "1815464807", "episode": 7, "title": "Mini-Fall/Hilfe, Geisterzug (Mini-Fall 07)", "release_date": "2025-06-13", "barcode": "196872535747"},
             {"id": "1891320197", "episode": 8, "title": "Mini-Fall/Ungeheuer in Sicht (Mini-Fall 08)", "release_date": "2026-04-24", "barcode": "196873696003"},
             {"id": "6794305304", "episode": 9, "title": "Mini-Fall/Der unsichtbare Dieb (Mini-Fall 09)", "release_date": "2026-08-21", "barcode": "196873696027"},
+            {"id": "6833858893", "episode": 10, "title": "Mini-Fall/Drachen-Alarm (Mini-Fall 10)", "release_date": "2026-12-18", "barcode": "196874448199"},
             {"id": "1752882153", "title": "Mini-Fall/Vorsicht, Zaubertinte!", "release_date": "2023-04-28", "barcode": "196872226133"},
             {"id": "1753045100", "title": "Mini-Fall: Achtung, Dinos!", "release_date": "2024-07-26", "barcode": "196872196610"},
             {"id": "1774712902", "title": "Mini-Fall/Alarm, die Ritter kommen!", "release_date": "2024-11-15", "barcode": "196872212143"}
@@ -20942,14 +21037,16 @@
           "artist_ids": ["0yss9NnZei0eVpmhXpKj6p"],
           "albums": [
             {"id": "72ISiKxo7pMHPjF3BRAWFV", "title": "Woodwalkers & Friends. Katzige Gefährten - Das Hörspiel", "release_date": "2026-07-03", "barcode": "4071498486849"},
-            {"id": "2Y2ecWgZIEyabUvw1bMKDa", "title": "Woodwalkers & Friends. Zwölf Geheimnisse - Das Hörspiel", "release_date": "2026-10-02", "barcode": "4071498856390"}
+            {"id": "2Y2ecWgZIEyabUvw1bMKDa", "title": "Woodwalkers & Friends. Zwölf Geheimnisse - Das Hörspiel", "release_date": "2026-10-02", "barcode": "4071498856390"},
+            {"id": "3RGYpE5pRqzf7O3biNEGWv", "title": "Woodwalkers & Friends. Wilder Kater, weite Welt - Das Hörspiel", "release_date": "2026-12-11", "barcode": "4071576370923"}
           ]
         },
         "apple_music": {
           "artist_ids": ["1635376952"],
           "albums": [
             {"id": "6782848651", "title": "Woodwalkers & Friends. Katzige Gefährten - Das Hörspiel", "release_date": "2026-07-03", "barcode": "4071498486801"},
-            {"id": "6807740813", "title": "Woodwalkers & Friends. Zwölf Geheimnisse - Das Hörspiel", "release_date": "2026-10-02", "barcode": "4071498856383"}
+            {"id": "6807740813", "title": "Woodwalkers & Friends. Zwölf Geheimnisse - Das Hörspiel", "release_date": "2026-10-02", "barcode": "4071498856383"},
+            {"id": "6842041449", "title": "Woodwalkers & Friends. Wilder Kater, weite Welt - Das Hörspiel", "release_date": "2026-12-11", "barcode": "4071576370916"}
           ]
         }
       },
@@ -21690,7 +21787,7 @@
       },
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "curate", "curated_at": "2026-09-21T15:24:18.368128+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-15T16:42:17.766861+00:00", "label": "cgi_reboot", "release_date_range": "2015-2016"}
+          {"curated_by": "curate", "curated_at": "2026-09-21T15:24:18.368128+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:26:58.423224+00:00", "label": "cgi_reboot", "release_date_range": "2015-2016"}
         ]
       }
     },
@@ -22096,6 +22193,7 @@
             {"id": "0cho4lxj0pMU05YLvn3d6b", "title": "Kurzhörspiele - Bibi erzählt: Hexunfallgeschichten", "release_date": "2022-04-22", "barcode": "190296192968"},
             {"id": "1jm3pmeimB4v2dQnseJ1g3", "title": "Kurzhörspiele - Bibi erzählt: Reisegeschichten", "release_date": "2022-07-15", "barcode": "5054197224416"},
             {"id": "12DCazEt3HrcqhSre7i2Qr", "title": "Kurzhörspiele - Bibi erzählt: Hexenkugelgeschichten", "release_date": "2023-03-24", "barcode": "4033694054161"},
+            {"id": "2Lr9z8bLRLbbJOrIzJL5KR", "title": "Kurzhörspiele - Bibi erzählt: Halloweengeschichten", "release_date": "2023-09-29", "barcode": "4033694054178"},
             {"id": "5IzzaGth9lzu3Wd8IsjgPO", "title": "Kurzhörspiele - Bibi erzählt: Althexengeschichten", "release_date": "2024-05-03", "barcode": "5021732272348"},
             {"id": "5NYbsIJK9UwkBlxhTE5DpW", "title": "Kurzhörspiele - Bibi erzählt: Irlandgeschichten", "release_date": "2024-10-11", "barcode": "4033694054192"},
             {"id": "5GCfCc49yUevoXg5JkUilY", "title": "Mein verhextes Halloween", "release_date": "2024-10-31", "barcode": "4033694741337"},
@@ -22146,6 +22244,7 @@
           "albums": [
             {"id": "06k1HtysymNRBv1IxfGN86", "title": "Faszination Autos / Eisenbahn (WAS IST WAS Archiv)", "release_date": "2006-01-01", "barcode": "4071498785799"},
             {"id": "74n7xOK0ewxphBTCkuJyQp", "title": "Fußball / Formel 1 (WAS IST WAS Archiv)", "release_date": "2006-01-01", "barcode": "4071498541531"},
+            {"id": "433yOp6h33kw76qlGchSUc", "title": "Versunkene Schätze / Abenteuer Tauchen (WAS IST WAS Archiv)", "release_date": "2014-03-21", "barcode": "4071576348892"},
             {"id": "3lN0VOJo4SZn4IQGmT0aQ5", "title": "Wunderbare Pferde / Reitervolk Mongolen (WAS IST WAS Archiv)", "release_date": "2016-05-13", "barcode": "4071576064099"}
           ]
         },
@@ -22154,6 +22253,7 @@
           "albums": [
             {"id": "6798769460", "title": "Faszination Autos / Eisenbahn (WAS IST WAS Archiv)", "release_date": "2006-01-01", "barcode": "4071498783788"},
             {"id": "6786611876", "title": "Fußball / Formel 1 (WAS IST WAS Archiv)", "release_date": "2006-01-01", "barcode": "4071498541203"},
+            {"id": "6841936962", "title": "Versunkene Schätze / Abenteuer Tauchen (WAS IST WAS Archiv)", "release_date": "2014-03-21", "barcode": "4071576346409"},
             {"id": "6824955892", "title": "Wunderbare Pferde / Reitervolk Mongolen (WAS IST WAS Archiv)", "release_date": "2016-05-13", "barcode": "4071576052591"}
           ]
         }
@@ -22279,7 +22379,6 @@
           "albums": [
             {"id": "1863382499", "episode": 1, "title": "Die Erde (Wieso? Weshalb? Warum? PROFIWISSEN, Folge 1)", "release_date": "2011-03-23", "barcode": "4064067578694"},
             {"id": "1863399530", "episode": 2, "title": "Altes Ägypten(Wieso? Weshalb? Warum? PROFIWISSEN, Folge 2)", "release_date": "2016-03-18", "barcode": "4064067579141"},
-            {"id": "1863391822", "episode": 3, "title": "Autos (Wieso? Weshalb? Warum? PROFIWISSEN, Folge 3)", "release_date": "2015-08-21", "barcode": "4064067578472"},
             {"id": "1863380311", "episode": 4, "title": "Pferde (Wieso? Weshalb? Warum? PROFIWISSEN, Folge 4)", "release_date": "2011-03-23", "barcode": "4064067578717"},
             {"id": "1863408874", "episode": 5, "title": "Körper (Wieso? Weshalb? Warum? PROFIWISSEN, Folge 5)", "release_date": "2018-03-09", "barcode": "4064067579981"},
             {"id": "1863407908", "episode": 6, "title": "Weltraum (Wieso? Weshalb? Warum? PROFIWISSEN, Folge 6)", "release_date": "2019-07-19", "barcode": "4064066608965"},
