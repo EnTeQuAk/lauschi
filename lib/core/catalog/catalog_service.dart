@@ -138,9 +138,26 @@ class CatalogSeries {
 
 /// Result when a catalog match is found.
 class CatalogMatch {
-  const CatalogMatch({required this.series, this.episodeNumber});
+  const CatalogMatch({
+    required this.series,
+    this.episodeNumber,
+    this.otherSeries = const [],
+  });
 
+  /// The series the album is attributed to: the first in series.json that
+  /// ships it.
   final CatalogSeries series;
+
+  /// Further series that ship the album. A collaboration album ships under
+  /// every credited music artist.
+  final List<CatalogSeries> otherSeries;
+
+  /// [series] followed by [otherSeries].
+  List<CatalogSeries> get allSeries => [series, ...otherSeries];
+
+  /// Whether a series titled [seriesTitle] ships the album.
+  bool shipsIn(String seriesTitle) =>
+      allSeries.any((s) => s.title == seriesTitle);
 
   /// The curated episode number from series.json, or null when the
   /// curated album carries none (music, films, specials).
@@ -156,34 +173,31 @@ class CatalogService {
 
   final List<CatalogSeries> _series;
 
-  /// Fast lookup from a provider+album_id to its owning series and the
-  /// curated album record. Built once at load time from every series's
-  /// curated album list (both Spotify and Apple Music).
-  /// Key format: ``'${provider.value}:${album_id}'``.
+  /// Fast lookup from a provider+album_id to the series that ship it, each
+  /// with its curated album record, in series.json order. Built once at load
+  /// time from every series's curated album list (both Spotify and Apple
+  /// Music). Key format: ``'${provider.value}:${album_id}'``.
   ///
   /// When a discovered album's id is in the catalog, the lookup is O(1).
   /// Carrying the album (not just the series) is what lets [match] return
   /// the curated episode number instead of re-deriving one.
   ///
-  /// An id curated under multiple series resolves to whichever series
-  /// parses last. [findSharedAlbumIds] detects those; [load] logs them
-  /// so curation bleed is visible instead of silently mis-attributing.
-  final Map<String, _IndexedAlbum> _albumIndex;
+  /// A collaboration album ships under every credited music artist, so an
+  /// id can have several series. Any other shared id is curation bleed,
+  /// which [findSharedAlbumIds] detects and [load] logs.
+  final Map<String, List<_IndexedAlbum>> _albumIndex;
 
   /// The [_albumIndex] key for a provider+album id pair.
   static String _albumKey(ProviderType provider, String id) =>
       '${provider.value}:$id';
 
-  static Map<String, _IndexedAlbum> _buildAlbumIndex(
+  static Map<String, List<_IndexedAlbum>> _buildAlbumIndex(
     List<CatalogSeries> series,
   ) {
-    final out = <String, _IndexedAlbum>{};
+    final out = <String, List<_IndexedAlbum>>{};
     for (final s in series) {
-      for (final a in s.albums) {
-        out[_albumKey(a.provider, a.id)] = _IndexedAlbum(s, a);
-      }
-      for (final a in s.appleMusicAlbums) {
-        out[_albumKey(a.provider, a.id)] = _IndexedAlbum(s, a);
+      for (final a in [...s.albums, ...s.appleMusicAlbums]) {
+        (out[_albumKey(a.provider, a.id)] ??= []).add(_IndexedAlbum(s, a));
       }
     }
     return out;
@@ -222,7 +236,7 @@ class CatalogService {
     if (shared.isNotEmpty) {
       Log.warn(
         _tag,
-        'Album ids curated under multiple series',
+        'Album ids shared by series that are not all music artists',
         data: {
           'count': '${shared.length}',
           'sample': shared.entries
@@ -285,27 +299,26 @@ class CatalogService {
     );
   }
 
-  /// Album ids curated under more than one series, keyed by
-  /// ``'<provider>:<album_id>'`` with the owning series ids as value.
+  /// Album ids curated under more than one series where not all of them
+  /// are music artists, keyed by ``'<provider>:<album_id>'`` with the owning
+  /// series ids as value.
   ///
-  /// Shared ids are mostly collaboration music albums. [match] resolves
-  /// them to a single arbitrary owner, so a Hörspiel entry here is a
-  /// curation bug: the kid's episode lands in the wrong tile.
+  /// A collaboration album ships under every credited music artist. Any
+  /// other shared id is a curation bug, a Hörspiel crossover curated into
+  /// both series say, and puts the kid's episode into the wrong tile.
   static Map<String, List<String>> findSharedAlbumIds(
     List<CatalogSeries> series,
   ) {
-    final owners = <String, List<String>>{};
+    final owners = <String, List<CatalogSeries>>{};
     for (final s in series) {
-      for (final a in s.albums) {
-        (owners[_albumKey(a.provider, a.id)] ??= []).add(s.id);
-      }
-      for (final a in s.appleMusicAlbums) {
-        (owners[_albumKey(a.provider, a.id)] ??= []).add(s.id);
+      for (final a in [...s.albums, ...s.appleMusicAlbums]) {
+        (owners[_albumKey(a.provider, a.id)] ??= []).add(s);
       }
     }
     return {
       for (final e in owners.entries)
-        if (e.value.length > 1) e.key: e.value,
+        if (e.value.length > 1 && !e.value.every((s) => s.isMusic))
+          e.key: [for (final s in e.value) s.id],
     };
   }
 
@@ -367,11 +380,12 @@ class CatalogService {
     required String albumId,
     required ProviderType albumProvider,
   }) {
-    final hit = _albumIndex[_albumKey(albumProvider, albumId)];
-    if (hit == null) {
+    final hits = _albumIndex[_albumKey(albumProvider, albumId)];
+    if (hits == null) {
       Log.debug(_tag, 'No match', data: {'title': title, 'albumId': albumId});
       return null;
     }
+    final hit = hits.first;
     Log.debug(
       _tag,
       'Matched',
@@ -385,7 +399,11 @@ class CatalogService {
     // The curated number, never a fresh derivation. It was produced by the
     // Python pipeline, audited and drift-checked; a regex over a mutable
     // provider title is strictly weaker (see docs/catalog-episode-numbers.md).
-    return CatalogMatch(series: hit.series, episodeNumber: hit.album.episode);
+    return CatalogMatch(
+      series: hit.series,
+      episodeNumber: hit.album.episode,
+      otherSeries: [for (final other in hits.skip(1)) other.series],
+    );
   }
 
   /// The curated album record for a provider id, or null if the catalog
@@ -397,7 +415,7 @@ class CatalogService {
   CatalogAlbum? curatedAlbum(
     String albumId, {
     required ProviderType provider,
-  }) => _albumIndex[_albumKey(provider, albumId)]?.album;
+  }) => _albumIndex[_albumKey(provider, albumId)]?.first.album;
 
   /// All series sorted alphabetically — for UI display.
   List<CatalogSeries> get all => List.unmodifiable(_series);

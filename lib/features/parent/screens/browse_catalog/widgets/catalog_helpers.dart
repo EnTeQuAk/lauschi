@@ -41,31 +41,37 @@ List<int> sortByCatalogMatch(List<CatalogMatch?> matches, int count) {
     final isHeroMatch =
         i < matches.length &&
         matches[i] != null &&
-        heroSeriesIds.contains(matches[i]!.series.id);
+        matches[i]!.allSeries.any((s) => heroSeriesIds.contains(s.id));
     (isHeroMatch ? matching : nonMatching).add(i);
   }
   return (matching: matching, nonMatching: nonMatching);
 }
 
-/// If all unadded albums match a single series, return its title.
+/// If all unadded albums match one series, return its title.
 ///
-/// Used in auto-assign mode to offer a "batch add all" action. Returns null
-/// when results span multiple series, contain unmatched albums, or everything
-/// is already added.
+/// Used in auto-assign mode to offer a "batch add all" action. A
+/// collaboration album matches each series that ships it, and when several
+/// series fit every album the one series.json lists first wins. Returns null
+/// when no series fits every album, an album is unmatched, or everything is
+/// already added.
 String? detectBatchSeries(
   List<CatalogAlbumResult> albums,
   List<CatalogMatch?> matches,
   Set<String> addedUris,
 ) {
-  String? title;
+  List<String>? titles;
   for (var i = 0; i < albums.length; i++) {
     if (addedUris.contains(albums[i].providerUri)) continue;
     final match = i < matches.length ? matches[i] : null;
     if (match == null) return null;
-    title ??= match.series.title;
-    if (title != match.series.title) return null;
+    final albumTitles = [for (final s in match.allSeries) s.title];
+    titles = [
+      for (final title in titles ?? albumTitles)
+        if (albumTitles.contains(title)) title,
+    ];
+    if (titles.isEmpty) return null;
   }
-  return title;
+  return titles?.first;
 }
 
 /// The cards that add [albumIds] of [series] on [provider], in that order,

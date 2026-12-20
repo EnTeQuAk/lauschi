@@ -209,7 +209,7 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
           i < searchState.catalogMatches.length
               ? searchState.catalogMatches[i]
               : null;
-      if (match?.series.title != seriesTitle) continue;
+      if (!(match?.shipsIn(seriesTitle) ?? false)) continue;
       await _addAndAssign(album, groupId, match, silent: true);
       count++;
     }

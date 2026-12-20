@@ -110,26 +110,27 @@ void main() {
     );
   });
 
-  test('every unshared curated album resolves to its owning series', () {
+  test('every curated album resolves to each series that ships it', () {
     // Guards the album index and match() plumbing: a curated album must
-    // come back attributed to the series that curated it, carrying the
-    // curated episode number. Ids curated under multiple series are
-    // checked by the ratchet test below instead.
+    // come back attributed to every series that curated it, and the series
+    // match() names first carries the curated episode number.
     final wrong = <String>[];
     var compared = 0;
     for (final (series, provider, album) in _curatedAlbums(catalog)) {
-      if (shared.containsKey('${provider.value}:${album.id}')) continue;
       final match = catalog.match(
         album.title,
         albumId: album.id,
         albumProvider: provider,
       );
       compared++;
-      if (match?.series.id != series.id ||
-          match?.episodeNumber != album.episode) {
+      final ids = match?.allSeries.map((s) => s.id) ?? const <String>[];
+      final numberDiffers =
+          match?.series.id == series.id &&
+          match?.episodeNumber != album.episode;
+      if (!ids.contains(series.id) || numberDiffers) {
         wrong.add(
           '${series.id}/${provider.value} ${album.id}: resolved to '
-          '${match?.series.id} ep ${match?.episodeNumber}, curated '
+          '${ids.join(' + ')} ep ${match?.episodeNumber}, curated '
           'ep ${album.episode}',
         );
       }
@@ -139,21 +140,16 @@ void main() {
     expect(wrong, isEmpty, reason: wrong.take(25).join('\n'));
   });
 
-  test('cross-series shared album ids do not grow', () {
-    // Zero shared ids: every album now belongs to exactly one series.
-    // The music collaborations (kati_breuer/stephen_janetzko, the
-    // Flohtöne / Kalle Klang / Sing-Kinderlieder family, emmalu,
-    // piano_papa, giraffenaffen) were each assigned to the album's
-    // first-credited artist; the Hörspiel crossovers were excluded from
-    // the wrong series. A new shared id means fresh curation bleed: the
-    // same album curated into two series resolves to an arbitrary one,
-    // and bulk-add silently skips it for the other. Keep this at zero;
-    // never raise the bound without resolving the new entries by hand.
+  test('only music artists share an album', () {
+    // A collaboration album ships under every credited music artist. Any
+    // other album in two series is curation bleed: a Hörspiel crossover
+    // curated into both series puts the kid's episode into a tile it
+    // doesn't belong to.
     expect(
-      shared.length,
-      isZero,
+      shared,
+      isEmpty,
       reason:
-          'New cross-series shared album ids appeared:\n'
+          'Album ids shared by series that are not all music artists:\n'
           '${shared.entries.take(90).map((e) => '${e.key}: ${e.value.join(' + ')}').join('\n')}',
     );
   });

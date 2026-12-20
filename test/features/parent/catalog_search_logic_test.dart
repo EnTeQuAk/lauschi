@@ -13,13 +13,19 @@ CatalogAlbumResult _album(String id, {String name = 'Album'}) =>
       provider: ProviderType.spotify,
     );
 
-CatalogMatch _match(String seriesId) => CatalogMatch(
-  series: CatalogSeries(
-    id: seriesId,
-    title: seriesId,
-    aliases: const <String>[],
-    spotifyArtistIds: const <String>[],
-  ),
+CatalogSeries _series(String id) => CatalogSeries(
+  id: id,
+  title: id,
+  aliases: const <String>[],
+  spotifyArtistIds: const <String>[],
+);
+
+CatalogMatch _match(String seriesId) => CatalogMatch(series: _series(seriesId));
+
+/// A collaboration album that ships under every one of [seriesIds].
+CatalogMatch _shared(List<String> seriesIds) => CatalogMatch(
+  series: _series(seriesIds.first),
+  otherSeries: [for (final id in seriesIds.skip(1)) _series(id)],
 );
 
 void main() {
@@ -96,6 +102,15 @@ void main() {
     });
   });
 
+  group('CatalogMatch.shipsIn', () {
+    test('names every series a collaboration album ships in', () {
+      final match = _shared(['schnabi_schnabel', 'senta']);
+      expect(match.shipsIn('schnabi_schnabel'), isTrue);
+      expect(match.shipsIn('senta'), isTrue);
+      expect(match.shipsIn('bibi'), isFalse);
+    });
+  });
+
   group('partitionByHeroSeries', () {
     test('splits into matching and non-matching', () {
       final matches = <CatalogMatch?>[
@@ -127,6 +142,16 @@ void main() {
       final result = partitionByHeroSeries(matches, <String>{}, 2);
       expect(result.matching, isEmpty);
       expect(result.nonMatching, [0, 1]);
+    });
+
+    test('a collaboration album matches each of its series', () {
+      final matches = <CatalogMatch?>[
+        _shared(['schnabi_schnabel', 'senta']),
+        _match('bibi'),
+      ];
+      final result = partitionByHeroSeries(matches, {'senta'}, 2);
+      expect(result.matching, [0]);
+      expect(result.nonMatching, [1]);
     });
 
     test('handles count larger than matches list', () {
@@ -162,6 +187,17 @@ void main() {
 
       final result = detectBatchSeries(albums, matches, <String>{});
       expect(result, isNull);
+    });
+
+    test('a collaboration album counts for each of its series', () {
+      final albums = [_album('a1'), _album('a2')];
+      final matches = <CatalogMatch?>[
+        _shared(['schnabi_schnabel', 'senta']),
+        _match('senta'),
+      ];
+
+      final result = detectBatchSeries(albums, matches, <String>{});
+      expect(result, 'senta');
     });
 
     test('returns null when any album is unmatched', () {
