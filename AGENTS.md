@@ -108,7 +108,11 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    record. Per series: provider discovery (artist IDs from series.json,
    search fallback), prefetch of album details, a metadata agent, batched
    album decisions (~30 per batch), a finalize agent (episode pattern, series
-   facts). The metadata agent runs only for a series the catalog does not
+   facts). On Apple Music the artist page's views leave out some of the
+   artist's own albums (Polly Pocket's Folge 39), so discovery also reads the
+   artist's full album list and takes each album there that credits the
+   artist, unless a view already lists an edition of its title. A "feat."
+   release there credits another artist and stays out. The metadata agent runs only for a series the catalog does not
    hold or that has no `episode_pattern` yet, since the catalog has the rest.
    It samples the whole artist page, so its prompt states what the catalog
    holds for the series: its id, the series it was split from, the other

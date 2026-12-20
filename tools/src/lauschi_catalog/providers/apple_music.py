@@ -137,7 +137,7 @@ class AppleMusicProvider(CachedHttpProvider):
     # includes albums where the artist is only feature-credited (e.g.
     # the "Kinderlied für dich" personalized-name factory albums
     # "feat. Simone Sommerland"), which flooded discographies. The
-    # appears-on-albums view isolates those and is deliberately absent.
+    # appears-on-albums view isolates only a few of those and is absent.
     _OWN_RELEASE_VIEWS = (
         "full-albums",
         "singles",
@@ -145,41 +145,65 @@ class AppleMusicProvider(CachedHttpProvider):
         "live-albums",
     )
 
+    def _all_pages(self, path: str, **params: object) -> list[dict]:
+        """Every resource of a paginated catalog list, none for a 404."""
+        try:
+            data = self._get(path, **params)
+        except requests.HTTPError as e:
+            # Artists without e.g. live albums 404 on that view.
+            if e.response is not None and e.response.status_code == 404:
+                return []
+            raise
+        resources: list[dict] = list(data.get("data", []))
+        while next_url := data.get("next"):
+            # Follow pagination through _request so token refresh and
+            # 429 handling apply on every page. The next link carries only
+            # the offset, so the page size and includes are asked again.
+            time.sleep(0.1)
+            data = self._request(
+                f"https://api.music.apple.com{next_url}", params=params or None
+            )
+            resources.extend(data.get("data", []))
+        return resources
+
     def artist_albums(self, artist_id: str) -> list[Album]:
         def fetch():
             # Apple Music paginates at 25 by default, max 100.
             all_albums: list[dict] = []
             seen_ids: set[str] = set()
             for view in self._OWN_RELEASE_VIEWS:
-                try:
-                    data = self._get(
-                        f"artists/{artist_id}/view/{view}",
-                        limit=100,
-                    )
-                except requests.HTTPError as e:
-                    # Artists without e.g. live albums 404 on that view.
-                    if e.response is not None and e.response.status_code == 404:
-                        continue
-                    raise
-                while True:
-                    for a in data.get("data", []):
-                        if a["id"] in seen_ids:
-                            continue
+                for a in self._all_pages(f"artists/{artist_id}/view/{view}", limit=100):
+                    if a["id"] not in seen_ids:
                         seen_ids.add(a["id"])
                         all_albums.append(a)
-                    # Follow pagination through _request so token refresh
-                    # and 429 handling apply on every page.
-                    next_url = data.get("next")
-                    if not next_url:
-                        break
-                    time.sleep(0.1)
-                    data = self._request(
-                        f"https://api.music.apple.com{next_url}",
-                    )
                 time.sleep(0.1)
+            # The views leave out some of the artist's own albums (Polly
+            # Pocket's Folge 39, the Schlümpfe's Kinofilm Hörspiele), which
+            # only the relationship lists. A feature credit there does not
+            # name the artist among the album's artists. The views show one
+            # edition per title, and another edition of it stays out, so
+            # the edition the catalog ships keeps its id.
+            listed_titles = {a["attributes"]["name"] for a in all_albums}
+            for a in self._all_pages(
+                f"artists/{artist_id}/albums", limit=100, include="artists"
+            ):
+                credited = {
+                    artist["id"]
+                    for artist in a.get("relationships", {})
+                    .get("artists", {})
+                    .get("data", [])
+                }
+                if (
+                    a["id"] in seen_ids
+                    or artist_id not in credited
+                    or a["attributes"]["name"] in listed_titles
+                ):
+                    continue
+                seen_ids.add(a["id"])
+                all_albums.append(a)
             return all_albums
 
-        raw = self._cached(f"am_artist_albums:{artist_id}", fetch)
+        raw = self._cached(f"am_artist_releases:{artist_id}", fetch)
         return [
             Album(
                 id=a["id"],
