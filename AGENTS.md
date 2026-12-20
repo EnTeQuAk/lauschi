@@ -58,8 +58,8 @@ live in `_opencode.py` (`get_model_settings`). Two runs of a series can
 still differ, since neither model repeats itself at those settings.
 
 **Full pipeline** (runs autonomously, takes hours for the full catalog; a
-failing stage does not stop the later ones, so check the log and
-`catalog-review` afterwards):
+failing stage stops it before the later ones run, so check the log
+and `catalog-review` afterwards):
 ```bash
 mise run catalog-pipeline              # curate → reconcile → audit → lint → apply → validate → drift
 mise run catalog-pipeline -- --force   # Re-curate + re-audit even where curations exist

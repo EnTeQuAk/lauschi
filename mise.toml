@@ -231,8 +231,11 @@ stage() {
   local name="$1"; shift
   echo ""
   echo "== $name =="
-  if ! "$@"; then
-    echo "\nSTOPPED at stage: $name (exit $?). Fix it and re-run; later stages ran on stale data."
+  local status=0
+  "$@" || status=$?
+  if [ "$status" -ne 0 ]; then
+    echo ""
+    echo "STOPPED at stage: $name (exit $status). The later stages did not run, fix it and re-run."
     exit 1
   fi
 }
@@ -287,8 +290,11 @@ stage() {
   local name="$1"; shift
   echo ""
   echo "== $name =="
-  if ! "$@"; then
-    echo "\nSTOPPED at stage: $name (exit $?). Fix it and re-run."
+  local status=0
+  "$@" || status=$?
+  if [ "$status" -ne 0 ]; then
+    echo ""
+    echo "STOPPED at stage: $name (exit $status). The later stages did not run, fix it and re-run."
     exit 1
   fi
 }
