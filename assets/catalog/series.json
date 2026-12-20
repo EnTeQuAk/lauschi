@@ -214,6 +214,7 @@
             {"id": "1667563426", "episode": 209, "title": "Folge 209: Die Drachen-Form - EP", "release_date": "2023-02-03", "barcode": "4066339479128"},
             {"id": "1667562196", "episode": 210, "title": "Folge 210: Wurzeln - EP", "release_date": "2023-02-03", "barcode": "4066339479142"},
             {"id": "1712289563", "episode": 211, "title": "Folge 211: Die Verschmelzung: Teil 1", "release_date": "2023-10-20", "barcode": "4099994232500"},
+            {"id": "1712289718", "episode": 212, "title": "Folge 212: Die Verschmelzung: Teil 2", "release_date": "2023-10-20", "barcode": "4099994252720"},
             {"id": "1712297494", "episode": 213, "title": "Folge 213: Der Crossroads-Jahrmarkt", "release_date": "2023-10-20", "barcode": "4099994202879"},
             {"id": "1712296063", "episode": 214, "title": "Folge 214: Jenseits des Irrsinns", "release_date": "2023-10-20", "barcode": "4099994320559"},
             {"id": "1718127181", "episode": 215, "title": "Folge 215: Die Schicksalsschreibenden", "release_date": "2023-10-20", "barcode": "4099994643603"},
@@ -1036,6 +1037,7 @@
             {"id": "1143590604", "episode": 41, "title": "Folge 41: Ohne Mami geht es nicht", "release_date": "2007-05-25", "barcode": "190295917685"},
             {"id": "1143567926", "episode": 42, "title": "Folge 42: im Zirkus", "release_date": "2007-05-25", "barcode": "190295917678"},
             {"id": "1143589970", "episode": 43, "title": "Folge 43: Der Reiterhof (Teil 1)", "release_date": "2007", "barcode": "190295917654"},
+            {"id": "1143567467", "episode": 44, "title": "Folge 44: Der Reiterhof (Teil 2)", "release_date": "2007", "barcode": "190295917623"},
             {"id": "1143589467", "episode": 45, "title": "Folge 45: Das Lufttaxi", "release_date": "2007", "barcode": "190295917616"},
             {"id": "1143567045", "episode": 46, "title": "Folge 46: Karla gibt nicht auf", "release_date": "2007", "barcode": "190295917531"},
             {"id": "1143576168", "episode": 47, "title": "Folge 47: Das Reitturnier", "release_date": "2007", "barcode": "190295917524"},
@@ -3023,6 +3025,8 @@
             {"id": "1jubZmNzgYZOlblZrVSDQG", "episode": 279, "title": "Folge 279: Thaddäus schutzlos (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-10-23", "barcode": "4062851360371"},
             {"id": "2tYyKgdTRHFFGfRKApvlO4", "episode": 280, "title": "Folge 280: Sandy allein zu Haus' (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-06", "barcode": "4062851360319"},
             {"id": "4QOEiTegLkvCPTQ8gnQq25", "episode": 281, "title": "Folge 281: Gary muss zum Arzt (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-20", "barcode": "4062851372725"},
+            {"id": "3bOGgUR9kPolxyggRyuJx0", "episode": 282, "title": "Folge 282: Sandys Familien-Weihnachten (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-04", "barcode": "4062851383066"},
+            {"id": "1VpbZDik3Ve2w2m37WuT3E", "episode": 283, "title": "Folge 283: Eingeklemmt (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-18", "barcode": "4062851383080"},
             {"id": "43sQbnUtsLldpybSEScvAV", "title": "Folge 11 (Das Original-Hörspiel zur TV-Serie)", "release_date": "2006-07-14", "barcode": "4029759162186"},
             {"id": "3QXFVb9jpcNA69el9PKXt4", "title": "Folge 19 (Das Original-Hörspiel zur TV-Serie)", "release_date": "2006-07-14", "barcode": "4029759162285"},
             {"id": "3mg95sBbJ3azk6RAWyO7Io", "title": "Folge 24 (Das Original-Hörspiel zur TV-Serie)", "release_date": "2006-10-13", "barcode": "4029759162322"},
@@ -3138,6 +3142,7 @@
             {"id": "6821112118", "episode": 115, "title": "Folge 115: Die verlorene Matratze (Das Original-Hörspiel zur TV-Serie)", "release_date": "2008-03-02", "barcode": "4062851242103"},
             {"id": "6821113413", "episode": 116, "title": "Folge 116: Krabs gegen Plankton (Das Original-Hörspiel zur TV-Serie)", "release_date": "2008-03-03", "barcode": "4062851242110"},
             {"id": "6821855821", "episode": 117, "title": "Folge 117: Haben sie diese Schnecke gesehen (Teil 1) [Das Original-Hörspiel zur TV-Serie] - EP", "release_date": "2020-04-10", "barcode": "4062851365284"},
+            {"id": "6821972229", "episode": 118, "title": "Folge 118: Haben sie diese Schnecke gesehen (Teil 2) [Das Original-Hörspiel zur TV-Serie] - EP", "release_date": "2020-04-10", "barcode": "4062851365611"},
             {"id": "6821114290", "episode": 119, "title": "Folge 119: Der Geschicklichkeitskran (Das Original-Hörspiel zur TV-Serie)", "release_date": "2008-03-05", "barcode": "4062851242134"},
             {"id": "6821115288", "episode": 120, "title": "Folge 120: Gute Nachbarn (Das Original-Hörspiel zur TV-Serie)", "release_date": "2008-03-06", "barcode": "4062851242141"},
             {"id": "6821115870", "episode": 121, "title": "Folge 121: Ausverkauf (Das Original-Hörspiel zur TV-Serie)", "release_date": "2008-07-25", "barcode": "4062851242165"},
@@ -3283,6 +3288,7 @@
             {"id": "1883019764", "episode": 261, "title": "Folge 261: Die Hummel-Gelee-Fehde (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-03-13", "barcode": "4062851264686"},
             {"id": "1884551829", "episode": 262, "title": "Folge 262: Die Mondqualle (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-03-20", "barcode": "4062851266918"},
             {"id": "1887202706", "episode": 263, "title": "Folge 263: Ein Ausflug ins Museum (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-03-27", "barcode": "4062851271356"},
+            {"id": "1889594572", "episode": 264, "title": "Folge 264: Kamp Grusel (Teil 1) [Das Original-Hörspiel zur TV-Serie]", "release_date": "2026-04-03", "barcode": "4062851274968"},
             {"id": "1891291010", "episode": 265, "title": "Folge 265: Kamp Grusel (Teil 2) [Das Original-Hörspiel zur TV-Serie]", "release_date": "2026-04-10", "barcode": "4062851276573"},
             {"id": "1892318203", "episode": 266, "title": "Folge 266: Schneegelbchen (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-04-17", "barcode": "4062851278195"},
             {"id": "1892877825", "episode": 267, "title": "Folge 267: Drecksackblasen-Bernd (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-04-24", "barcode": "4062851278584"},
@@ -3300,6 +3306,8 @@
             {"id": "6818255153", "episode": 279, "title": "Folge 279: Thaddäus schutzlos (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-10-23", "barcode": "4062851360340"},
             {"id": "6818217521", "episode": 280, "title": "Folge 280: Sandy allein zu Haus' (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-06", "barcode": "4062851360296"},
             {"id": "6828377154", "episode": 281, "title": "Folge 281: Gary muss zum Arzt (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-11-20", "barcode": "4062851372701"},
+            {"id": "6837279473", "episode": 282, "title": "Folge 282: Sandys Familien-Weihnachten (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-04", "barcode": "4062851383042"},
+            {"id": "6837272019", "episode": 283, "title": "Folge 283: Eingeklemmt (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-12-18", "barcode": "4062851383073"},
             {"id": "1841776105", "title": "Folge 19 (Das Original-Hörspiel zur TV-Serie)", "release_date": "2006-07-14", "barcode": "4029759162285"},
             {"id": "1841768861", "title": "Folge 24 (Das Original-Hörspiel zur TV-Serie)", "release_date": "2006-10-13", "barcode": "4029759162322"},
             {"id": "1841766252", "title": "Folge 27 (Das Original-Hörspiel zur TV-Serie)", "release_date": "2007-08-31", "barcode": "4029759162346"},
@@ -3310,15 +3318,20 @@
       "episode_pattern": "^Folge (\\d+):",
       "aliases": ["SpongeBob", "SpongeBob SquarePants"],
       "series_facts": {
+        "known_gaps": [
+          {"curated_by": "curate", "curated_at": "2026-12-20T09:51:54.864241+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-20T10:05:35.050780+00:00", "number": 73, "range_end": 76, "reason": "Hörspiel-CD Folge 19 (Edelkids, physical CD/MC: 'Jäger und Gejagte | Der große Tag | Thaddäus streikt | Sandy, SpongeBob und der Wurm') is not available on Spotify/Apple Music; the whole 4-story block is absent from the streaming stores."},
+          {"curated_by": "curate", "curated_at": "2026-12-20T09:51:54.864241+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-20T10:05:35.050780+00:00", "number": 93, "range_end": 96, "reason": "Hörspiel-CD Folge 24 (Edelkids, physical CD/MC: 'Roboter Krabs | Eltern werden ist nicht schwer… | Anstreicher | Das Ausbildungsvideo') is not available on Spotify/Apple Music; the whole 4-story block is absent from the streaming stores."},
+          {"curated_by": "curate", "curated_at": "2026-12-20T09:51:54.864241+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-20T10:05:35.050780+00:00", "number": 105, "range_end": 108, "reason": "Hörspiel-CD Folge 27 (Edelkids, physical CD/MC: 'Die Schneeballschlacht | Trödel | Geizig bleibt geizig | Unfallschäden') is not available on Spotify/Apple Music; the whole 4-story block is absent from the streaming stores."}
+        ],
         "sub_series": [
           {
-            "label": "x-mas_special",
-            "album_ids": ["apple_music:1841765171", "spotify:2b6UlYURVhpiOT8tdfHOEm"],
-            "reason": "Unnumbered special Christmas release containing two distinct Hörspiel stories ('Weihnachten unter Wasser' and 'Spongebobs Weihnachten'). No episode number, included as a standalone special.",
             "curated_by": "minimax-m2.7",
             "curated_at": "2026-10-02T21:51:47.944171+00:00",
             "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-02T21:51:47.944171+00:00"
+            "audited_at": "2026-10-02T21:51:47.944171+00:00",
+            "label": "x-mas_special",
+            "album_ids": ["apple_music:1841765171", "spotify:2b6UlYURVhpiOT8tdfHOEm"],
+            "reason": "Unnumbered special Christmas release containing two distinct Hörspiel stories ('Weihnachten unter Wasser' and 'Spongebobs Weihnachten'). No episode number, included as a standalone special."
           }
         ]
       }
@@ -5030,7 +5043,7 @@
             {"id": "6772152414", "episode": 139, "title": "Folge 139: Die jungen Retter in Gefahr (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4260646128780"},
             {"id": "6772154012", "episode": 140, "title": "Folge 140: Dilys gibt Gas (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4260646128797"},
             {"id": "6772154195", "episode": 141, "title": "Folge 141: Hauptfeuerwehrmann Steele führt Regie (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4260646128803"},
-            {"id": "6772156424", "episode": 142, "title": "Folgen 142-146: Norman der Starreporter (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575949878"},
+            {"id": "6772152407", "episode": 142, "title": "Folge 142: Norman, der Starreporter (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4260646126649"},
             {"id": "6772152389", "episode": 143, "title": "Folge 143: Eine zündende Werbung (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4260646126656"},
             {"id": "6772153248", "episode": 144, "title": "Folge 144: Meeresschildkröte in Not (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4260646126663"},
             {"id": "6772153011", "episode": 145, "title": "Folge 145: Abenteuer auf Dinosaurier Eiland (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4260646126670"},
@@ -5042,7 +5055,7 @@
             {"id": "6772154533", "episode": 151, "title": "Folge 151: Ein wirklich scharfer Snack (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575941636"},
             {"id": "6772154414", "episode": 152, "title": "Folge 152: Das fliegende Sandwich (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575941667"},
             {"id": "6772154701", "episode": 153, "title": "Folge 153: Die karibische Grillparty (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575941698"},
-            {"id": "6772156052", "episode": 154, "title": "Folgen 151-154: Hilfspolizist James (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575949915"},
+            {"id": "6772154747", "episode": 154, "title": "Folge 154: Hilfspolizist James (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575941728"},
             {"id": "6783692402", "episode": 155, "title": "Folge 155: Das Disco-Desaster (Das Original-Hörspiel zur TV-Serie) - EP", "release_date": "2026-05-29", "barcode": "4066339928732"},
             {"id": "6772182107", "episode": 156, "title": "Folge 156: Erste Hilfe in den Bergen (Das Original-Hörspiel zur TV-Serie) - EP", "release_date": "2026-05-29", "barcode": "4066339928770"},
             {"id": "6772182199", "episode": 157, "title": "Folge 157: Chaos beim Autowaschen (Das Original-Hörspiel zur TV-Serie) - EP", "release_date": "2026-05-29", "barcode": "4066339928794"},
@@ -5058,7 +5071,7 @@
             {"id": "6772186531", "episode": 167, "title": "Folge 167: Die gruselige Kutschfahrt (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994981224"},
             {"id": "6772186505", "episode": 168, "title": "Folge 168: Gefahr im Watt (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995010053"},
             {"id": "6772186877", "episode": 169, "title": "Folge 169: Die Jagd nach dem Fleckenrochen (Das Original-Hörspiel zur TV-Serie) - EP", "release_date": "2026-05-29", "barcode": "4099995020076"},
-            {"id": "6783717302", "episode": 170, "title": "Folgen 170-174: Feuer auf dem Wasser (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4029759205906"},
+            {"id": "6772238421", "episode": 170, "title": "Folge 170: Feuer auf dem Wasser (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995391312"},
             {"id": "6772238370", "episode": 171, "title": "Folge 171: Gefährliche Gezeiten (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995391336"},
             {"id": "6772239338", "episode": 172, "title": "Folge 172: Hund gegen Schaf (Das Original-Hörspiel zur TV-Serie) - EP", "release_date": "2026-05-29", "barcode": "4099995391350"},
             {"id": "6772239711", "episode": 173, "title": "Folge 173: In der Falle (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995391589"},
@@ -5080,6 +5093,7 @@
             {"id": "1773121426", "episode": 189, "title": "Folge 189: Gefangen in der Grotte", "release_date": "2024-11-29", "barcode": "4099995918816"},
             {"id": "1779035529", "episode": 190, "title": "Folge 190: Der Segeltörn", "release_date": "2024-12-20", "barcode": "4057664906106"},
             {"id": "1779035272", "episode": 191, "title": "Folge 191: Das Pontypandy-Wunderland - Teil 1", "release_date": "2024-12-06", "barcode": "4057664906083"},
+            {"id": "1779035274", "episode": 192, "title": "Folge 192: Das Pontypandy-Wunderland (Teil 2)", "release_date": "2024-12-13", "barcode": "4057664910424"},
             {"id": "1779035365", "episode": 193, "title": "Folge 193: James hebt ab", "release_date": "2024-12-27", "barcode": "4057664906120"},
             {"id": "1784433995", "episode": 194, "title": "Folge 194: Die Wilden Männer in Gefahr", "release_date": "2025-01-03", "barcode": "4069828011793"},
             {"id": "1784434085", "episode": 195, "title": "Folge 195: Der Duft muss in die Luft", "release_date": "2025-01-10", "barcode": "4069828011854"},
@@ -5118,6 +5132,7 @@
             {"id": "1831456946", "episode": 228, "title": "Folge 228: Der Fisch-Dieb", "release_date": "2025-08-29", "barcode": "4069828730571"},
             {"id": "1831463190", "episode": 229, "title": "Folge 229: Annies Tierparade", "release_date": "2025-09-05", "barcode": "4069828730595"},
             {"id": "1831456666", "episode": 230, "title": "Folge 230: Normans witzige Welt der Erwachsenen", "release_date": "2025-09-12", "barcode": "4069828730618"},
+            {"id": "1831456667", "episode": 231, "title": "Folge 231: Das Pontypandy-Kürbis-Phantom Teil 1", "release_date": "2025-09-19", "barcode": "4069828730632"},
             {"id": "1832673976", "episode": 232, "title": "Folge 232: Das Pontypandy-Kürbis-Phantom Teil 2", "release_date": "2025-09-26", "barcode": "4069828730700"},
             {"id": "1838407518", "episode": 233, "title": "Folge 233: Auf nach Pontypandy", "release_date": "2025-10-03", "barcode": "4069828819641"},
             {"id": "1838407625", "episode": 234, "title": "Folge 234: Eine wilde Wanderung", "release_date": "2025-10-10", "barcode": "4069828819665"},
@@ -5144,7 +5159,8 @@
             {"id": "1873258029", "episode": 255, "title": "Folge 255: Die Zukunft der Seefahrt", "release_date": "2026-03-06", "barcode": "4069829516679"},
             {"id": "1873258060", "episode": 256, "title": "Folge 256: Das Pontypandy-Genuss-Festival", "release_date": "2026-03-13", "barcode": "4069829516686"},
             {"id": "1873257652", "episode": 257, "title": "Folge 257: Die Magische Mandini und der Große Normanski", "release_date": "2026-03-20", "barcode": "4069829516709"},
-            {"id": "1873258100", "episode": 258, "title": "Folge 258: Die große Show", "release_date": "2026-03-27", "barcode": "4069829516730"}
+            {"id": "1873258100", "episode": 258, "title": "Folge 258: Die große Show", "release_date": "2026-03-27", "barcode": "4069829516730"},
+            {"id": "6772149541", "title": "Folge 135: Norman sieht Gespenster", "release_date": "2026-05-29", "barcode": "4066339692879"}
           ]
         }
       },
@@ -6275,6 +6291,7 @@
             {"id": "1678061702", "episode": 78, "title": "Folge 78: Grizzled und Grizzled-er", "release_date": "2023-03-24", "barcode": "4066339678279"},
             {"id": "1678062089", "episode": 79, "title": "Folge 79: Freya und die Hauptsache", "release_date": "2023-03-24", "barcode": "4066339678293"},
             {"id": "1678061480", "episode": 80, "title": "Folge 80: Wer ist Schaf Wheeler?", "release_date": "2023-03-24", "barcode": "4066339678316"},
+            {"id": "1678061329", "episode": 81, "title": "Folge 81: König Fendrich – Teil 1", "release_date": "2023-03-24", "barcode": "4066339678347"},
             {"id": "1678061465", "episode": 82, "title": "Folge 82: König Fendrich – Teil 2", "release_date": "2023-03-24", "barcode": "4066339678361"},
             {"id": "1807304598", "episode": 83, "title": "Folge 83: Der Slush-Van", "release_date": "2025-04-18", "barcode": "4069828312579"},
             {"id": "1807304575", "episode": 84, "title": "Folge 84: Der \"flammende Luftstunt 2.0\" - Single", "release_date": "2025-04-25", "barcode": "4069828312609"},
@@ -10248,28 +10265,28 @@
             {"id": "6772180957", "episode": 24, "title": "Folge 24: Gwen Großartig (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4066339867079"},
             {"id": "6772181046", "episode": 25, "title": "Folge 25: Die Macht des Medaillons - Teil 1 (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4066339867093"},
             {"id": "6772181569", "episode": 26, "title": "Folge 26: Die Macht des Medaillons - Teil 2 (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575942664"},
-            {"id": "6772186862", "episode": 27, "title": "Folgen 27-30: Die Königin von Halloween (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575946334"},
+            {"id": "6772183638", "episode": 27, "title": "Folge 27: Die Königin von Halloween (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994250115"},
             {"id": "6772183193", "episode": 28, "title": "Folge 28: Hilfe, ich habe mein Haus geschrumpft (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994200134"},
             {"id": "6772183718", "episode": 29, "title": "Folge 29: Verrückt nach Tieren (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994230155"},
             {"id": "6772183809", "episode": 30, "title": "Folge 30: Kerpow-Katastrophe (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994250153"},
-            {"id": "6772187209", "episode": 31, "title": "Folgen 31-34: Pollys Weihnachtsüberraschung (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575946358"},
+            {"id": "6772185603", "episode": 31, "title": "Folge 31: Pollys Weihnachtsüberraschung (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994830232"},
             {"id": "6772185897", "episode": 32, "title": "Folge 32: Polly Eiskalt (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994840217"},
             {"id": "6772186029", "episode": 33, "title": "Folge 33: Die Eintagsfliege (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994850216"},
             {"id": "6772185769", "episode": 34, "title": "Folge 34: Eine fischige Geschichte (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099994820332"},
-            {"id": "6772192203", "episode": 35, "title": "Folgen 35-38: Oma und der Koffertausch (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575948642"},
+            {"id": "6772187008", "episode": 35, "title": "Folge 35: Oma und der Koffertausch (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995230925"},
             {"id": "6772187031", "episode": 36, "title": "Folge 36: Neuer Spuk im alten Haus (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995230949"},
             {"id": "6772187278", "episode": 37, "title": "Folge 37: Eine Bootsladung Abenteuer (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995230956"},
             {"id": "6772187094", "episode": 38, "title": "Folge 38: Die Jagd nach dem Taxi (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995230987"},
-            {"id": "6772191869", "episode": 39, "title": "Folgen 39-42: Riesenbabys (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575948666"},
+            {"id": "6772187808", "episode": 39, "title": "Folge 39: Riesenbabys (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995342376"},
             {"id": "6772187748", "episode": 40, "title": "Folge 40: Großer Ärger für die kleine Lila (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995342451"},
             {"id": "6772187904", "episode": 41, "title": "Folge 41: Pollys bester Freund (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995342468"},
             {"id": "6772187874", "episode": 42, "title": "Folge 42: Ein bärenstarker Ausflug (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995342482"},
-            {"id": "6772199956", "episode": 43, "title": "Folgen 43-47: Shanis süßer Geburtstag (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575948680"},
+            {"id": "6772188596", "episode": 43, "title": "Folge 43: Shanis süßer Geburtstag (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995467734"},
             {"id": "6772188684", "episode": 44, "title": "Folge 44: Tierarztalarm (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995467741"},
             {"id": "6772188685", "episode": 45, "title": "Folge 45: Ein Prinz in Nöten (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995467772"},
             {"id": "6772189473", "episode": 46, "title": "Folge 46: Polly packt(s) allein [Das Original-Hörspiel zur TV-Serie]", "release_date": "2026-05-29", "barcode": "4099995467789"},
             {"id": "6772189343", "episode": 47, "title": "Folge 47: Der große Betrug (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995467802"},
-            {"id": "6772192760", "episode": 48, "title": "Folgen 48-52: Pferdegeschichten (Die Original-Hörspiele zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4013575948703"},
+            {"id": "6772190444", "episode": 48, "title": "Folge 48: Pferdegeschichten (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995638493"},
             {"id": "6772190830", "episode": 49, "title": "Folge 49: Die Ameisenmesse (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995638509"},
             {"id": "6772190853", "episode": 50, "title": "Folge 50: Shani will nicht umziehen (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995638554"},
             {"id": "6772190863", "episode": 51, "title": "Folge 51: Pierce hat Geburtstag (Das Original-Hörspiel zur TV-Serie)", "release_date": "2026-05-29", "barcode": "4099995638561"},
@@ -11271,7 +11288,8 @@
         "apple_music": {
           "artist_ids": ["1634428590"],
           "albums": [
-            {"id": "1485714002", "episode": 3, "title": "Wir Kinder aus Bullerbü 3: Immer lustig in Bullerbü", "release_date": "1988-02-01", "barcode": "4064066013516"}
+            {"id": "1485714002", "episode": 3, "title": "Wir Kinder aus Bullerbü 3: Immer lustig in Bullerbü", "release_date": "1988-02-01", "barcode": "4064066013516"},
+            {"id": "1485705465", "title": "Wir Kinder aus Bullerbü - Das Hörspiel", "release_date": "1988-02-01", "barcode": "4064066013547"}
           ]
         }
       },
@@ -11583,6 +11601,7 @@
             {"id": "1139321890", "episode": 36, "title": "Folge 36: wird verhext", "release_date": "1984-01-01", "barcode": "190295925215"},
             {"id": "1139319947", "episode": 37, "title": "Folge 37: Der Gorilla ist weg", "release_date": "1984-01-01", "barcode": "190295925208"},
             {"id": "1139322758", "episode": 38, "title": "Folge 38: Der Zoo zieht um", "release_date": "1984-01-01", "barcode": "190295925192"},
+            {"id": "463231091", "episode": 39, "title": "Folge 39: Benjamin Blümchen kauft ein", "release_date": "2007-04-27", "barcode": "825646644476"},
             {"id": "1139316756", "episode": 40, "title": "Folge 40: zieht aus", "release_date": "1985-01-01", "barcode": "190295924997"},
             {"id": "1139318036", "episode": 41, "title": "Folge 41: als Pirat", "release_date": "1985-01-01", "barcode": "190295924829"},
             {"id": "1139319156", "episode": 42, "title": "Folge 42: als Ritter", "release_date": "1985-01-01", "barcode": "190295924690"},
@@ -11644,6 +11663,7 @@
             {"id": "1139294922", "episode": 98, "title": "Folge 98: und die Murmeltiere", "release_date": "2004", "barcode": "190295921699"},
             {"id": "1139289171", "episode": 99, "title": "Folge 99: Der Geheimgang", "release_date": "2004", "barcode": "190295921675"},
             {"id": "1139284022", "episode": 100, "title": "Folge 100: Ottos neue Freundin - Teil 1", "release_date": "2007-03-30", "barcode": "190295919641"},
+            {"id": "1139302678", "episode": 101, "title": "Folge 101: Ottos neue Freundin - Teil 2", "release_date": "2007-03-30", "barcode": "190295921644"},
             {"id": "1139307236", "episode": 102, "title": "Folge 102: Das Pinguin-Ei", "release_date": "2007-03-30", "barcode": "190295921620"},
             {"id": "1139305431", "episode": 103, "title": "Folge 103: 5:0 für Benjamin", "release_date": "2007-03-30", "barcode": "190295921590"},
             {"id": "1139304559", "episode": 104, "title": "Folge 104: Die Zoo-Olympiade", "release_date": "2007-03-30", "barcode": "190295921569"},
@@ -14044,6 +14064,7 @@
           "albums": [
             {"id": "1851523250", "episode": 1, "title": "Pippi Langstrumpf 1. Das Hörspiel", "release_date": "2025-11-24", "barcode": "9783837398281"},
             {"id": "1471616699", "title": "Pippi im Taka-Tuka-Land (Hörspiel zum Film)", "release_date": "1989", "barcode": "886447615591"},
+            {"id": "1485698331", "title": "Pippi Langstrumpf geht an Bord", "release_date": "2003-10-20", "barcode": "4064066013448"},
             {"id": "1471616605", "title": "Pippi Langstrumpf (Hörspiel zum Film)", "release_date": "2015-02-20", "barcode": "886447615553"},
             {"id": "1471615485", "title": "Pippi geht von Bord (Hörspiel zum Film)", "release_date": "2015-02-21", "barcode": "886447615584"},
             {"id": "1471618559", "title": "Pippi außer Rand und Band (Hörspiel zum Film)", "release_date": "2015-02-23", "barcode": "886447615607"},
@@ -14165,7 +14186,7 @@
       "series_facts": {
         "era_boundaries": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T16:03:31.889191+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T16:03:31.889191+00:00", "label": "klassik", "release_date_range": "2020-2020"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T16:03:31.889191+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T23:08:14.219365+00:00", "label": "modern", "release_date_range": "2022-"}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T16:03:31.889191+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-20T09:59:59.084743+00:00", "label": "modern", "release_date_range": "2022-"}
         ],
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-10-03T00:47:39.392646+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T00:47:39.392646+00:00", "number": 1, "range_end": null, "reason": "Episode 1 ('Ein tollpatschiger Held') belongs to the modern CGI era (2022–). The 2008-era episode 'Das Buch, das alles sagt' is excluded as sub_series_bleed (belongs to die_schluempfe_klassik)."},
@@ -14559,6 +14580,7 @@
             {"id": "1506173008", "title": "Zuhause so viel Spaß - Single", "release_date": "2020-04-08", "barcode": "886448388494"},
             {"id": "1571739532", "title": "Dinofreunde - Single", "release_date": "2021-06-18", "barcode": "886449362882"},
             {"id": "1713978676", "title": "Der Freundschafts-Song - EP", "release_date": "2023-11-17", "barcode": "196871556453"},
+            {"id": "1711434773", "title": "Pommesgabel", "release_date": "2024-02-02", "barcode": "196871407755"},
             {"id": "1763048047", "title": "Heavy Halloween - Single", "release_date": "2024-09-06", "barcode": "196872355765"},
             {"id": "1772886825", "title": "Pommesgabel (Reload)", "release_date": "2024-11-29", "barcode": "196872537987"},
             {"id": "1828423108", "title": "Metal", "release_date": "2026-01-30", "barcode": "196873355207"},
@@ -14676,6 +14698,7 @@
             {"id": "1442489633", "title": "Heut' Ist Partytime", "release_date": "2002-01-01", "barcode": "00044006601823"},
             {"id": "1442495441", "title": "Roby Und Die Piraten", "release_date": "2002-01-01", "barcode": "00044006603520"},
             {"id": "1442416630", "title": "Sicher ist sicher", "release_date": "2002-01-01", "barcode": "00044006604527"},
+            {"id": "1767815829", "title": "Beatles für Kinder (Remastered 2024)", "release_date": "2003", "barcode": "00602475234487"},
             {"id": "1442243760", "title": "24 Türchen", "release_date": "2003-01-01", "barcode": "00602498094150"},
             {"id": "1832718259", "title": "Ferien mit Pongo - Single", "release_date": "2003-01-01", "barcode": "199506305006"},
             {"id": "1442765937", "title": "Hejo Weihnachtsmann", "release_date": "2003-01-01", "barcode": "00602498085646"},
@@ -14711,6 +14734,7 @@
             {"id": "1535797969", "title": "Best Of! Vol. 2", "release_date": "2020-11-13", "barcode": "00602435285436"},
             {"id": "1588740321", "title": "Lasst uns Freunde sein! - Meine schönsten Freundschaftslieder und Duette", "release_date": "2021-10-29", "barcode": "00600753951231"},
             {"id": "1631875850", "title": "Kinderdisco Sommerparty mit Volker Rosin", "release_date": "2022-07-01", "barcode": "00602448212023"},
+            {"id": "1636671487", "title": "Das Disco Krokodil", "release_date": "2022-11-04", "barcode": "00602448258410"},
             {"id": "1667958934", "title": "Kinderfasching & Karneval Kinderdisco mit Volker Rosin", "release_date": "2023-02-08", "barcode": "00602455244000"},
             {"id": "1675173762", "title": "Frühling & Ostern Kinderdisco mit Volker Rosin", "release_date": "2023-03-03", "barcode": "00602455468390"},
             {"id": "1686502484", "title": "Tanz mit der Gans - Single", "release_date": "2023-05-19", "barcode": "00602455688668"},
@@ -15401,6 +15425,7 @@
         "apple_music": {
           "artist_ids": ["182493885"],
           "albums": [
+            {"id": "375805197", "title": "Augen Ohren Nase", "release_date": "2006-08-23", "barcode": "4260010752511"},
             {"id": "375805923", "title": "Ritter Kunibert", "release_date": "2006-08-23", "barcode": "4260010752528"},
             {"id": "1536003110", "title": "Seeräuber Wackelzahn", "release_date": "2006-08-23", "barcode": "4260320878741"},
             {"id": "375811044", "title": "Der Winter Ist Da", "release_date": "2006-09-19", "barcode": "4260010752702"},
@@ -15756,11 +15781,13 @@
             {"id": "961596267", "title": "Kinderlieder - Kindergarten & Mitmachen (Vol. 1)", "release_date": "2015-01-30", "barcode": "886445046403"},
             {"id": "961585711", "title": "Kinderlieder - Spiel & Spaß (Vol. 1)", "release_date": "2015-01-30", "barcode": "886445046373"},
             {"id": "975154036", "title": "Kinderlieder - Bewegen", "release_date": "2015-03-20", "barcode": "886444972840"},
+            {"id": "975167409", "title": "Kinderlieder - Lernen (Vol. 1)", "release_date": "2015-03-20", "barcode": "886444972833"},
             {"id": "975154113", "title": "Kinderlieder - Spielen", "release_date": "2015-03-20", "barcode": "886444972857"},
             {"id": "1032302710", "title": "Kinderlieder - Aktion", "release_date": "2015-08-28", "barcode": "886445084313"},
             {"id": "1037790328", "title": "Weihnachtslieder für Kinder (Vol. 1)", "release_date": "2015-09-25", "barcode": "886445284263"},
             {"id": "1087907036", "title": "Kinderlieder - Spiel & Spaß (Vol. 2)", "release_date": "2016-03-04", "barcode": "886445775235"},
             {"id": "1087930488", "title": "Kinderlieder - Klatschspiele (Vol. 1)", "release_date": "2016-03-11", "barcode": "886445284324"},
+            {"id": "1123591935", "title": "Kinderlieder - Sommerparty", "release_date": "2016-06-24", "barcode": "886445721683"},
             {"id": "1137118587", "title": "Kinderlieder - Die Besten", "release_date": "2016-08-19", "barcode": "886445863703"},
             {"id": "1137117313", "title": "Kinderlieder - Die Schönsten", "release_date": "2016-08-19", "barcode": "886445863697"},
             {"id": "1137118571", "title": "Kinderlieder - Geburtstag & Party", "release_date": "2016-08-19", "barcode": "886445863710"},
@@ -16551,6 +16578,7 @@
             {"id": "1520547063", "title": "Unsere schönsten Einmaleins-Lieder", "release_date": "2015-07-31", "barcode": "00602507302078"},
             {"id": "1520590036", "title": "Unsere schönsten Lieder zum Englisch lernen", "release_date": "2015-07-31", "barcode": "00602507302047"},
             {"id": "1453153851", "title": "Die 60 besten Kinderlieder (zum Lernen)", "release_date": "2015-09-04", "barcode": "00602547295644"},
+            {"id": "1520631528", "title": "Die 60 besten Kinderlieder, Vol. 4 - Lernlieder", "release_date": "2015-09-04", "barcode": "00602507302122"},
             {"id": "1521049091", "title": "Unsere schönsten Kinderdisco-Lieder, Vol. 3", "release_date": "2016-04-01", "barcode": "00602507301118"},
             {"id": "1520618103", "title": "Unsere schönsten Lieder für Winter und Weihnachten", "release_date": "2016-11-18", "barcode": "00602507301064"},
             {"id": "1521471473", "title": "alltours - alltourini Kinderhits, Vol. 4", "release_date": "2017-01-01", "barcode": "00602507388577"},
@@ -17059,12 +17087,12 @@
       "content_type": "music",
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T17:45:55.056581+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T17:45:55.056581+00:00", "label": "fruehe phase", "release_date_range": "2018-2021"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T17:45:55.056581+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T17:45:55.056581+00:00", "label": "farbe-alben era", "release_date_range": "2021-2026"}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T17:45:55.056581+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-20T10:02:17.797691+00:00", "label": "fruehe phase", "release_date_range": "2018-2021"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T17:45:55.056581+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-20T10:02:17.797691+00:00", "label": "farbe-alben era", "release_date_range": "2021-2026"}
         ],
         "known_gaps": [
-          {"number": 4, "range_end": null, "reason": "Cowboy EP: Spotify has it but excluded it as music_single — now corrected to include. Still gap-free.", "curated_by": "minimax-m2.7", "curated_at": "2026-10-03T02:17:57.833243+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T02:17:57.833243+00:00"},
-          {"number": 5, "range_end": null, "reason": "Kuhfisch EP: Spotify has it but excluded it as music_single — now corrected to include. Still gap-free.", "curated_by": "minimax-m2.7", "curated_at": "2026-10-03T02:17:57.833243+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T02:17:57.833243+00:00"}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-03T02:17:57.833243+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T02:17:57.833243+00:00", "number": 4, "range_end": null, "reason": "Cowboy EP: Spotify has it but excluded it as music_single — now corrected to include. Still gap-free."},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-03T02:17:57.833243+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T02:17:57.833243+00:00", "number": 5, "range_end": null, "reason": "Kuhfisch EP: Spotify has it but excluded it as music_single — now corrected to include. Still gap-free."}
         ]
       }
     },
@@ -17096,6 +17124,7 @@
             {"id": "1485587888", "title": "Unter meinem Bett, Vol. 5", "release_date": "2019-11-15", "barcode": "4260173782141"},
             {"id": "1537093683", "title": "Unter meinem Bett, Vol. 6", "release_date": "2020-11-20", "barcode": "4260173788655"},
             {"id": "1623241331", "title": "Unter meinem Bett 7", "release_date": "2022-06-10", "barcode": "4260694140253"},
+            {"id": "1636314263", "title": "Unter meinem Bett. Best Of", "release_date": "2022-09-16", "barcode": "4260694140536"},
             {"id": "1703791671", "title": "Unter meinem Bett 8", "release_date": "2023-09-15", "barcode": "4260694140956"}
           ]
         }
@@ -18471,7 +18500,8 @@
             {"id": "6772235792", "title": "Achtung Außerirdische (Das Original-Hörspiel zum Film)", "release_date": "2023-04-01", "barcode": "4260009919963"},
             {"id": "6772233140", "title": "Helden fallen nicht vom Himmel (Das Original-Hörspiel zum Kinofilm)", "release_date": "2023-04-01", "barcode": "4260264439732"},
             {"id": "6772235619", "title": "Helden im Sturm (Das Original-Hörspiel zum Film)", "release_date": "2023-04-01", "barcode": "4260009919086"},
-            {"id": "6772235864", "title": "Plötzlich Filmheld! (Das Original-Hörspiel zum Film)", "release_date": "2023-04-01", "barcode": "4260264438865"}
+            {"id": "6772235864", "title": "Plötzlich Filmheld! (Das Original-Hörspiel zum Film)", "release_date": "2023-04-01", "barcode": "4260264438865"},
+            {"id": "1896360128", "title": "Pontypandy in Gefahr (Das Original-Hörspiel zum Film)", "release_date": "2023-04-01", "barcode": "4066339694941"}
           ]
         }
       },
@@ -19015,8 +19045,8 @@
       },
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "curate", "curated_at": "2026-09-21T07:38:22.901545+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-10-14T07:07:47.030312+00:00", "label": "2019_klassik", "release_date_range": "2019-2019"},
-          {"curated_by": "curate", "curated_at": "2026-09-21T07:38:22.901545+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-10-14T07:07:47.030312+00:00", "label": "2020_2021_neuauflage", "release_date_range": "2020-2021"}
+          {"curated_by": "curate", "curated_at": "2026-09-21T07:38:22.901545+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-20T09:56:19.436265+00:00", "label": "2019_klassik", "release_date_range": "2019-2019"},
+          {"curated_by": "curate", "curated_at": "2026-09-21T07:38:22.901545+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-20T09:56:19.436265+00:00", "label": "2020_2021_neuauflage", "release_date_range": "2020-2021"}
         ],
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-10-03T03:12:44.084963+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T03:12:44.084963+00:00", "number": 3, "range_end": null, "reason": "Spotify catalog gap: episode exists on Apple Music but not on Spotify"},
@@ -19278,6 +19308,7 @@
             {"id": "1529635536", "title": "Findus erklärt die Welt: Tiere entdecken in Wald und Wiese (Das Orginal-Hörspiel zum Naturbuch)", "release_date": "2020-09-25", "barcode": "4029759150558"},
             {"id": "1621738060", "title": "Findus erklärt die Welt: Meine ersten Experimente und Erfindungen", "release_date": "2022-06-24", "barcode": "4029759178385"},
             {"id": "1672015790", "title": "Findus erklärt die Welt: Mein Gartenjahr (Frühling & Sommer)", "release_date": "2023-03-17", "barcode": "4029759178422"},
+            {"id": "1705281223", "title": "Findus erklärt die Welt: Mein Gartenjahr (Herbst & Winter)", "release_date": "2023-09-22", "barcode": "4029759192053"},
             {"id": "1721273472", "title": "Findus erklärt die Welt: Der Urknall und das Weltall", "release_date": "2024-01-05", "barcode": "4029759194767"},
             {"id": "1735987280", "title": "Findus erklärt die Welt: Eine Kugel namens Erde", "release_date": "2024-03-29", "barcode": "4029759195757"},
             {"id": "1739781043", "title": "Findus erklärt die Welt: Der Mensch von innen und außen", "release_date": "2024-04-19", "barcode": "4029759195764"},
@@ -19654,7 +19685,10 @@
           ]
         },
         "apple_music": {
-          "artist_ids": ["1703088793"]
+          "artist_ids": ["1703088793"],
+          "albums": [
+            {"id": "1666292919", "title": "Ronja Räubertochter", "release_date": "1982-02-01", "barcode": "4066339183407"}
+          ]
         }
       }
     },
@@ -19979,7 +20013,10 @@
           ]
         },
         "apple_music": {
-          "artist_ids": ["1703088793"]
+          "artist_ids": ["1703088793"],
+          "albums": [
+            {"id": "1565349294", "title": "Mio, mein Mio", "release_date": "2006-02-28", "barcode": "9783837390896"}
+          ]
         }
       }
     },
@@ -20226,7 +20263,9 @@
           "albums": [
             {"id": "1685935364", "title": "Der kleine Wassermann", "release_date": "2007", "barcode": "4064066564780"},
             {"id": "1610785639", "title": "Der kleine Wassermann (Das Hörspiel)", "release_date": "2007", "barcode": "4066338364722"},
-            {"id": "1686048211", "title": "Der kleine Wassermann - Frühling im Mühlenweiher", "release_date": "2013-01-01", "barcode": "4057664057563"}
+            {"id": "1686055836", "title": "Der kleine Wassermann - Herbst im Mühlenweiher", "release_date": "2007", "barcode": "4057664052780"},
+            {"id": "1686048211", "title": "Der kleine Wassermann - Frühling im Mühlenweiher", "release_date": "2013-01-01", "barcode": "4057664057563"},
+            {"id": "1686156377", "title": "Der kleine Wassermann - Sommerfest im Mühlenweiher", "release_date": "2014-01-01", "barcode": "4057664049827"}
           ]
         }
       }
@@ -20258,6 +20297,7 @@
             {"id": "1808930855", "title": "Die Kleine Hexe (Part. 1)", "release_date": "1978", "barcode": "3614979162415"},
             {"id": "1808929321", "title": "Die Kleine Hexe (Part. 2)", "release_date": "1978", "barcode": "3614979162262"},
             {"id": "1808930037", "title": "Die Kleine Hexe (Part. 3)", "release_date": "1978", "barcode": "3614979162316"},
+            {"id": "1808930399", "title": "Die Kleine Hexe (Part. 4)", "release_date": "1978", "barcode": "3614979162354"},
             {"id": "1685880726", "title": "Die kleine Hexe", "release_date": "2008-01-01", "barcode": "4064066564797"},
             {"id": "1610777749", "title": "Die kleine Hexe - Das Hörspiel", "release_date": "2021-11-29", "barcode": "4066338364760"}
           ]
@@ -20366,7 +20406,9 @@
           "albums": [
             {"id": "1EDL1HJ6jTVDU7HV4ZomVj", "title": "Hörbe mit dem großen Hut (Kinderbuch-Klassiker als Hörspiel)", "release_date": "1980", "barcode": "4099995397178"},
             {"id": "5FD9TSOgubeepZsSQdk2oS", "title": "Hörbe mit dem großen Hut", "release_date": "2004-01-01", "barcode": "4064066565923"},
-            {"id": "1pBDr5wejsLIJopr4oIXUt", "title": "Hörbe und sein Freund Zwottel", "release_date": "2004-01-01", "barcode": "4064067423994"}
+            {"id": "1pBDr5wejsLIJopr4oIXUt", "title": "Hörbe und sein Freund Zwottel", "release_date": "2004-01-01", "barcode": "4064067423994"},
+            {"id": "2e582DUt8x1agSPHu2o4fu", "title": "Hörbe mit dem großen Hut (Hörspiel)", "release_date": "2016-11-11", "barcode": "9783862319534"},
+            {"id": "5S5kPgpKnNCQomcXgOYW0i", "title": "Hörbe und sein Freund Zwottel (Hörspiel)", "release_date": "2018-09-21", "barcode": "9783742407719"}
           ]
         },
         "apple_music": {
@@ -21338,6 +21380,7 @@
           "albums": [
             {"id": "1764911394", "title": "Kindermeditation: Ich bin genau richtig! MiRAs Wolkenwunderland", "release_date": "2024-09-11", "barcode": "196872394801"},
             {"id": "1768240191", "title": "Kindermeditation: Ich bin geliebt! MiRAs Wolkenwunderland", "release_date": "2024-10-09", "barcode": "196872468434"},
+            {"id": "1780766816", "title": "Kindermeditation: Ich bin Liebe! MiRAs Wolkenwunderland", "release_date": "2024-11-27", "barcode": "196872483963"},
             {"id": "1807952343", "title": "Kindermeditation: Ich spreche meine Wahrheit! MiRAs Wolkenwunderland", "release_date": "2025-05-07", "barcode": "196873078533"}
           ]
         }
@@ -22208,6 +22251,7 @@
           "albums": [
             {"id": "1476558897", "title": "Kurzhörspiel - Bibi erzählt: Familiengeschichten", "release_date": "2016", "barcode": "190295367107"},
             {"id": "1476559558", "title": "Kurzhörspiel - Bibi erzählt: Junghexengeschichten", "release_date": "2016", "barcode": "190295366971"},
+            {"id": "1476559211", "title": "Kurzhörspiel - Bibi erzählt: Schulgeschichten", "release_date": "2016", "barcode": "190295366827"},
             {"id": "1477114243", "title": "Kurzhörspiel - Bibi erzählt: Rathausgeschichten", "release_date": "2017-03-10", "barcode": "190295366803"},
             {"id": "1477113585", "title": "Bibi erzählt: Weihnachtsgeschichten (Kurzhörspiel)", "release_date": "2017-11-10", "barcode": "190295366735"},
             {"id": "1477114620", "title": "Kurzhörspiel - Bibi erzählt: Tiergeschichten", "release_date": "2018-03-23", "barcode": "190295366711"},
