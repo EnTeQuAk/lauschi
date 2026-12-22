@@ -45,20 +45,50 @@ def _make_response(json_data: dict):
     return r
 
 
-def test_requests_include_groups_param(provider, monkeypatch):
-    """The Spotify filter param is include_groups; album_type is only a
-    response field and gets silently ignored as a query param."""
-    captured: dict = {}
+def test_each_group_is_asked_for_on_its_own(provider, monkeypatch):
+    """Asked for all groups at once, Spotify leaves out compilations of some
+    artists (24 of Rolf Zuckowski's). The filter param is include_groups;
+    album_type is only a response field and gets silently ignored."""
+    by_group = {
+        "album": [_album_item("a", "Album", "album")],
+        "single": [_album_item("s", "Single", "single")],
+        "compilation": [_album_item("c", "Sammlung", "compilation")],
+    }
 
     def fake_get(url, *, headers=None, params=None, timeout=None):
-        captured["params"] = params or {}
-        return _make_response({"items": [], "next": None})
+        assert "album_type" not in params
+        items = by_group.get(params["include_groups"], by_group["album"])
+        return _make_response({"items": items, "next": None})
 
     monkeypatch.setattr(requests, "get", fake_get)
-    provider.artist_albums("artist123")
+    assert [a.id for a in provider.artist_albums("artist123")] == ["a", "s", "c"]
 
-    assert captured["params"].get("include_groups") == "album,single,compilation"
-    assert "album_type" not in captured["params"]
+
+def test_every_page_of_a_group_is_read(provider, monkeypatch):
+    def fake_get(url, *, headers=None, params=None, timeout=None):
+        if url == "https://api.spotify.com/v1/page2":
+            return _make_response(
+                {"items": [_album_item("c2", "Zwei", "compilation")], "next": None}
+            )
+        if params["include_groups"] != "compilation":
+            return _make_response({"items": [], "next": None})
+        first = [_album_item("c1", "Eins", "compilation")]
+        return _make_response(
+            {"items": first, "next": "https://api.spotify.com/v1/page2"}
+        )
+
+    monkeypatch.setattr(requests, "get", fake_get)
+    assert [a.id for a in provider.artist_albums("artist123")] == ["c1", "c2"]
+
+
+def test_an_album_two_groups_list_comes_once(provider, monkeypatch):
+    def fake_get(url, *, headers=None, params=None, timeout=None):
+        return _make_response(
+            {"items": [_album_item("a", "Album", "album")], "next": None}
+        )
+
+    monkeypatch.setattr(requests, "get", fake_get)
+    assert [a.id for a in provider.artist_albums("artist123")] == ["a"]
 
 
 def test_filters_appears_on_items(provider, monkeypatch):

@@ -177,30 +177,33 @@ class SpotifyProvider(CachedHttpProvider):
 
     def artist_albums(self, artist_id: str) -> list[Album]:
         def fetch():
-            # First page carries the query params; pagination URLs from
-            # ``data["next"]`` already encode them, so subsequent calls
-            # pass no params. Splitting the first call out reads cleaner
-            # than the reset-to-{} pattern.
             # The filter param is include_groups; album_type is only a
             # response field and gets silently ignored as a query param,
             # which floods the result with appears_on albums (other
             # artists' releases this artist features on).
-            data = self._get(
-                f"artists/{artist_id}/albums",
-                market="DE",
-                limit=50,
-                include_groups="album,single,compilation",
-            )
-            raw: list[dict] = list(data.get("items", []))
-            url = data.get("next") or ""
-            while url:
-                time.sleep(0.1)
-                data = self._get(url)
-                raw.extend(data.get("items", []))
-                url = data.get("next") or ""
-            return raw
+            # Each group gets its own request, since Spotify leaves
+            # compilations out for some artists when it is asked for
+            # all groups at once.
+            found: dict[str, dict] = {}
+            for group in ("album", "single", "compilation"):
+                # Pagination URLs from ``data["next"]`` already encode the
+                # query params, so only the first page passes them.
+                data = self._get(
+                    f"artists/{artist_id}/albums",
+                    market="DE",
+                    limit=50,
+                    include_groups=group,
+                )
+                while True:
+                    for album in data.get("items", []):
+                        found.setdefault(album["id"], album)
+                    if not data.get("next"):
+                        break
+                    time.sleep(0.1)
+                    data = self._get(data["next"])
+            return list(found.values())
 
-        raw = self._cached(f"artist_albums:{artist_id}", fetch)
+        raw = self._cached(f"artist_albums_by_group:{artist_id}", fetch)
         return [
             Album(
                 id=a["id"],
