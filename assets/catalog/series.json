@@ -23662,6 +23662,38 @@
           ]
         }
       }
+    },
+    {
+      "id": "conni_co",
+      "title": "Conni & Co",
+      "episode_pattern": "^Conni & Co (\\d+):",
+      "content_type": "audiobook",
+      "providers": {
+        "spotify": {
+          "artist_ids": ["0AsVTcl7J55jSWWQ5UKRSs"],
+          "albums": [
+            {"id": "6wwA2ZL3yznC4dvSOI5VoV", "episode": 1, "title": "Conni & Co 1: Conni & Co", "release_date": "2022-06-29", "barcode": "4066338957689"},
+            {"id": "4GPFUkFhwcg397t8o060Ut", "episode": 2, "title": "Conni & Co 2: Conni und der Neue", "release_date": "2022-06-29", "barcode": "4066338957641"},
+            {"id": "2YAH0cUIKEgRUECzwjT5Q2", "episode": 3, "title": "Conni & Co 3: Conni und die Austauschschülerin", "release_date": "2022-08-29", "barcode": "4066339039391"},
+            {"id": "59BIf0CZJP2uA6d6mtcLhY", "episode": 4, "title": "Conni & Co 4: Conni, Anna und das wilde Schulfest", "release_date": "2022-08-29", "barcode": "4066339039384"},
+            {"id": "2U829skEy56xk52dVlUBWp", "episode": 5, "title": "Conni & Co 5: Conni, Billi und die Mädchenbande", "release_date": "2023-04-27", "barcode": "4066339638105"},
+            {"id": "2cG9H2AB7KREhqVPvUGgsS", "episode": 6, "title": "Conni & Co 6: Conni, Mandy und das große Wiedersehen", "release_date": "2023-05-29", "barcode": "4066339641464"},
+            {"id": "4QYPPVfUlLe0zzIbjG4I1h", "episode": 7, "title": "Conni & Co 7: Conni, Phillip und das Supermädchen", "release_date": "2023-08-30", "barcode": "4066339866560"},
+            {"id": "32Xp9bUNlnuwm3S1atX3Tp", "episode": 8, "title": "Conni & Co 8: Conni, Paul und die Sache mit der Freundschaft", "release_date": "2013-06-25", "barcode": "4066338225863"},
+            {"id": "50I7vTuFeIc5f4YhCBRrOi", "episode": 9, "title": "Conni & Co 9: Conni, Phillip und ein Kuss im Schnee", "release_date": "2023-08-30", "barcode": "4066339866577"},
+            {"id": "44pz7pRvuNNLu8NCSIWfzl", "episode": 10, "title": "Conni & Co 10: Conni, Dina und das Liebesquiz (Ein Hörbuch über Freundschaft und Verliebtsein für Mädchen ab 10 Jahren)", "release_date": "2024-04-29", "barcode": "4099995312447"},
+            {"id": "7zk9GycXrFA0xDSQMRSMJP", "episode": 11, "title": "Conni & Co 11: Conni, das Kleeblatt und die Pferde am Meer (Ein spannendes Abenteuer auf dem Reiterhof für Mädchen ab 10 Jahren)", "release_date": "2024-06-27", "barcode": "4099995499315"},
+            {"id": "5FkR5qjuBKUHioTZgFbKmj", "episode": 13, "title": "Conni & Co 13: Conni, Mandy und das wilde Wochenende", "release_date": "2017-06-30", "barcode": "4064067639579"},
+            {"id": "4ZHgP0aZ65JRpxz5D7kxrp", "episode": 14, "title": "Conni & Co 14: Conni, das Kleeblatt und das Wald-Camp", "release_date": "2018-06-28", "barcode": "4064067639326"},
+            {"id": "1xnwrZemc7UlUGm4bTU7eI", "episode": 15, "title": "Conni & Co 15: Conni, das Traumzimmer und andere Baustellen", "release_date": "2019-05-31", "barcode": "4064067704291"},
+            {"id": "1oKbBbyNqWn6lLYjtUiEMZ", "episode": 17, "title": "Conni & Co 17: Conni, Billi und das schwimmende Klassenzimmer", "release_date": "2021-05-26", "barcode": "4064066982829"},
+            {"id": "2fD49SlTldMb4h17u96v9d", "episode": 18, "title": "Conni & Co 18: Conni, Anna und das große Pferdeglück", "release_date": "2022-06-29", "barcode": "4066338957665"},
+            {"id": "6m8QtUQuuQziyPnA5GssSk", "title": "Conni & Co: Conni & Co - Das Hörbuch zum Film", "release_date": "2016-07-01", "barcode": "4066338225825"},
+            {"id": "0rQOjtJwGJaclQ61BOoRgf", "title": "Conni & Co: Conni & Co 2 - Das Hörbuch zum Film", "release_date": "2017-03-24", "barcode": "4066338225580"}
+          ]
+        },
+        "apple_music": {"no_artist_page": "Apple Music has no page for these readings and none of their barcodes. Its Conni page has only the film Hörspiele, which are conni_co_kinofilm's (checked 2026-12)."}
+      }
     }
   ]
 }
