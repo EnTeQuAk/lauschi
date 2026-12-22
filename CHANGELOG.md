@@ -1,5 +1,22 @@
 # Changelog
 
+## v2026.12.1 (Dezember 2026)
+
+🎯 **Über 200 neue Hörspiele, Hörbücher und Alben**
+Wir sind den ganzen Katalog durchgegangen und haben ergänzt, was gefehlt hat. Neu dabei sind Peppa Pigs ABC-Geschichten, die Klassiker von Hanni und Nanni, „Meine Welt“ von WAS IST WAS, die Heidi-Hörspiele von 2020 und die Hörspiele zu den Kinofilmen von Asterix und Jurassic World. Auf Apple Music gibt es außerdem Nils Holgersson als Hörbuch in 54 Teilen.
+
+⏳ **Neue Folgen im Katalog**
+Die Folgen aus dem Dezember sind im Katalog, unter anderem von PAW Patrol, SpongeBob Schwammkopf, LEGO Ninjago, Miraculous, Peppa Pig und Der kleine Hui Buh. Folgen, die erst im neuen Jahr erscheinen, wie Benjamin Blümchen 174 und Bibi Blocksberg 168, tauchen an ihrem Erscheinungstag von selbst auf.
+
+📂 **Folgen richtig sortiert**
+Hunderte Folgen haben jetzt ihre Nummer und sind danach sortiert, zum Beispiel bei Conni, Globi, den Olchis und SimsalaGrimm.
+
+🎵 **Mehr Musik**
+Neue Alben und Lieder gibt es unter anderem von Volker Rosin, Deine Freunde, Senta, Marko Simsa und Eule findet den Beat. Ein gemeinsames Album findet ihr jetzt bei allen Künstlern, die darauf singen.
+
+🔊 **Bessere Unterstützung für Screenreader**
+Die Zurück-Knöpfe im Eltern-Bereich werden jetzt auf Deutsch vorgelesen, und der Knopf zum Verlassen hat einen Namen.
+
 ## v2026.11.7 (November 2026)
 
 ⏳ **Neue Folgen im Katalog**
