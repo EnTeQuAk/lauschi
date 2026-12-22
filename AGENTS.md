@@ -146,6 +146,11 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    skips it. A prior curation with invalid album records (e.g. an
    off-vocabulary exclude_reason) aborts the run; normalize first with
    `lauschi-catalog reconcile --all --normalize`.
+   An album a person excluded stays out in every copy of the release: a
+   run excludes the other store's copy with the same barcode, and the copy
+   a store moved to a new id. Only `duplicate`, `music_single`,
+   `partial_release` and `compilation` stay on their store, since they
+   depend on what else it has.
    An album no artist page lists stays in the curation by id: one the
    entry ships that a page dropped, and one an audit or a person named
    (Benjamin Blümchen's Folge 39 on Apple Music is on no page). The

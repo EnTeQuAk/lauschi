@@ -91,6 +91,7 @@ from lauschi_catalog.catalog.prompt import (
     format_reference_lines,
 )
 from lauschi_catalog.catalog.reasons import carried_reason
+from lauschi_catalog.catalog.reference_map import barcode_key
 from lauschi_catalog.catalog.series_ops import SERIES_ID_PATTERN
 from lauschi_catalog.fanout import run_bounded
 from lauschi_catalog.prompts import load_curate_skill
@@ -1114,6 +1115,58 @@ def _name_root_as_owner(
     return named
 
 
+#: Reasons that compare a release with what else its store has. A single
+#: is out where an album has its song, and the other store may lack it.
+_REASONS_OF_ONE_STORE = frozenset(
+    {"duplicate", "music_single", "partial_release", "compilation"}
+)
+
+
+def _carry_hand_exclusions(
+    decisions: list["AlbumDecision"], prior_albums: Sequence[dict]
+) -> int:
+    """Exclude every copy of a release a person excluded.
+
+    A barcode names one release on both stores, and it stays the same when
+    a store moves the release to a new id. ``prior_albums`` are the rows of
+    the curation before this run, which still hold an id the page dropped.
+    A copy the model excluded takes the person's reason as well, since a
+    music single could otherwise return as the only release of its song.
+    A release the person included in another copy is theirs to settle.
+    Returns how many decisions changed.
+    """
+    by_hand = [
+        a
+        for a in prior_albums
+        if a.get("decided_by") == "operator" and a.get("barcode")
+    ]
+    kept = {barcode_key(a["barcode"]) for a in by_hand if a["include"]}
+    excluded = {
+        barcode_key(a["barcode"]): a
+        for a in by_hand
+        if not a["include"] and a.get("exclude_reason") not in _REASONS_OF_ONE_STORE
+    }
+    carried = 0
+    for d in decisions:
+        chosen = excluded.get(barcode_key(d.barcode))
+        if chosen is None or barcode_key(d.barcode) in kept:
+            continue
+        if d.decided_by == "operator" or bleed_owner(d.notes) is not None:
+            continue
+        d.include = False
+        d.exclude_reason = carried_reason(chosen.get("exclude_reason")) or "unspecified"
+        d.episode_num = None
+        d.number_from = None
+        d.notes = (
+            f"Decided by hand on the copy {chosen['provider']}:{chosen['album_id']}: "
+            f"{chosen.get('notes') or 'no note'}"
+        )
+        d.confidence = "high"
+        d.decided_by, d.decided_at = "operator", chosen.get("decided_at")
+        carried += 1
+    return carried
+
+
 def _settle_barcode_twins(
     decisions: list["AlbumDecision"], entry: "CatalogEntry | None"
 ) -> int:
@@ -1303,21 +1356,24 @@ def settle_batch_decisions(
     line_of: str | None,
     series_names: list[str],
     seen_details: dict[str, dict],
+    prior_albums: Sequence[dict] = (),
     content_type: str = "hoerspiel",
     on_progress: Progress = _noop,
 ) -> None:
     """Bring the model's batch decisions into the state the catalog ships.
 
     The steps are deterministic and their order matters. Identity comes
-    first, since every later step reads titles, and a release the page
-    lists twice under one barcode keeps one copy. A split-off line then
+    first, since every later step reads titles. What a person excluded
+    stays out in every copy of the release, and a release the page lists
+    twice under one barcode keeps one copy. A split-off line then
     leaves its doubt to the root, claims the twins of what it kept, and
     names the root on the rest. A main series keeps what it ships of a
     line without an entry. Numbers come last, from the title, the track
     names and the twin on the other provider, so they follow the albums
     that are still included. ``decisions`` is changed in place.
     ``line_of`` is the root's title for a split-off line, for the
-    progress lines.
+    progress lines, and ``prior_albums`` are the rows of the curation
+    before this run.
     """
     # Identity fields come from the provider record, also on a carried
     # decision; the episode number must follow the true title.
@@ -1326,6 +1382,12 @@ def settle_batch_decisions(
         on_progress(
             f"  Restored {restored} title(s) that were not the provider's; episode "
             f"numbers follow the provider's titles.\n"
+        )
+    by_hand = _carry_hand_exclusions(decisions, prior_albums)
+    if by_hand:
+        on_progress(
+            f"  {by_hand} copy/copies of a release a person excluded (same "
+            f"barcode) left out.\n"
         )
     left_out = _settle_barcode_twins(decisions, entry)
     if left_out:
@@ -3346,6 +3408,7 @@ async def _run_large(
         line_of=line_of,
         series_names=_series_names(meta, catalog_entry),
         seen_details=shared_deps.seen_details,
+        prior_albums=(existing_curation or {}).get("albums", []),
         content_type=content_type,
         on_progress=on_progress,
     )
