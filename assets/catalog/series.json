@@ -1167,22 +1167,13 @@
         ],
         "sub_series": [
           {
+            "curated_by": "minimax-m2.7",
+            "curated_at": "2026-10-03T08:49:29.244385+00:00",
+            "audited_by": "minimax-m2.7",
+            "audited_at": "2026-10-03T08:49:29.244385+00:00",
             "label": "kurzhoerspiele",
             "album_ids": ["spotify:4pJk9KXJPxIQsb8iEVm1tn", "spotify:5LKLw2DejyrWbDKPAlCk8P"],
-            "reason": "Short narrated stories in the 'Bibi erzählt' format, distinct from the main numbered episode sequence. These albums are confirmed bleed into bibi_blocksberg_bibi_erzaehlt.",
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-03T08:49:29.244385+00:00",
-            "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-03T08:49:29.244385+00:00"
-          },
-          {
-            "label": "specials",
-            "album_ids": ["apple_music:1810660072", "spotify:1WY5rwSQDbfHbVyeBzPYbn"],
-            "reason": "Standalone special release 'Kampf um Kartoffelbrei (Special)' excluded as sub-series bleed, outside the main numbered episode sequence. These albums are confirmed bleed into bibi_blocksberg_kampf_um_kartoffelbrei.",
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-03T08:49:29.244385+00:00",
-            "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-03T08:49:29.244385+00:00"
+            "reason": "Short narrated stories in the 'Bibi erzählt' format, distinct from the main numbered episode sequence. These albums are confirmed bleed into bibi_blocksberg_bibi_erzaehlt."
           }
         ]
       }
@@ -2737,8 +2728,8 @@
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:16:04.584574+00:00", "label": "modern", "release_date_range": "2019-"}
         ],
         "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T22:55:49.544410+00:00", "number": 8, "range_end": null, "reason": "Episode exists on Apple Music ('retten Jo') but not on Spotify"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:03:32.502779+00:00", "number": 10, "range_end": null, "reason": "Episode exists in official series ('im Nebel') but missing from both streaming catalogs"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-22T13:09:01.896947+00:00", "number": 8, "range_end": null, "reason": "Episode exists on Apple Music ('retten Jo') but not on Spotify"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:16:04.584574+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-22T13:09:01.896947+00:00", "number": 10, "range_end": null, "reason": "Episode exists in official series ('im Nebel') but missing from both streaming catalogs"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T21:48:44.872078+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-02T21:48:44.872078+00:00", "number": 173, "range_end": null, "reason": "Spotify has not yet added episode 173 to their catalog as of 2026-10-02. Apple Music lists it as a pre-release for 2026-11-06."}
         ]
       }
@@ -8977,7 +8968,7 @@
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-05T08:05:56.306529+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-15T16:46:11.955815+00:00", "label": "continuation", "release_date_range": "2014-"}
         ],
         "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:41:45.116133+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:09:34.584839+00:00", "number": 44, "range_end": null, "reason": "Folge 44 'Gefährlich rieselt der Schnee' exists on Spotify as an unnumbered full album (included); Apple Music has no equivalent."}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:41:45.116133+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-22T13:13:06.488958+00:00", "number": 44, "range_end": null, "reason": "Folge 44 'Gefährlich rieselt der Schnee' exists on Spotify as an unnumbered full album (included); Apple Music has no equivalent."}
         ]
       }
     },
@@ -13119,7 +13110,9 @@
             {"id": "1Q34XHfg9qbLJ5hvino3Am", "title": "Fliege hoch zum Regenbogen", "release_date": "2026-09-25", "barcode": "4069977542827"},
             {"id": "3T6LyRDfaJJbFZd8vjcPi6", "title": "Weißt du schon, wie alt du bist", "release_date": "2026-10-09", "barcode": "4069977572091"},
             {"id": "2UVdhBVris02PcxflpmWih", "title": "Kleine liebe Monster", "release_date": "2026-10-23", "barcode": "4069977598237"},
-            {"id": "0JPVnsCkuYezgg8vusQJNy", "title": "Die 30 besten Kinderlieder 2026", "release_date": "2026-11-06", "barcode": "4069977443803"}
+            {"id": "0JPVnsCkuYezgg8vusQJNy", "title": "Die 30 besten Kinderlieder 2026", "release_date": "2026-11-06", "barcode": "4069977443803"},
+            {"id": "3PcLCIXQ59oOIICYP8iHLZ", "title": "Freut euch, ihr Kinder, es beginnt die Winterzeit", "release_date": "2026-12-04", "barcode": "4069977658108"},
+            {"id": "0B2mFdXkMScsUHglbTxgvG", "title": "Ich wünsch mir Frieden auf der Welt", "release_date": "2026-12-18", "barcode": "4069977666417"}
           ]
         },
         "apple_music": {
@@ -13295,17 +13288,41 @@
             {"id": "0Av6IM3nN41CuQ6E3VWRsI", "title": "Bei uns in der Kita - 22 Lieder im Herbst + Winter", "release_date": "2016-09-16", "barcode": "00602547515780"},
             {"id": "4TOQUUWEZeQ9ZNnfFDR0M0", "title": "Schule ist mehr - 14 Lieder für die Grundschulzeit", "release_date": "2016-09-23", "barcode": "00602547258113"},
             {"id": "3ZZ0Bfd3QJAEsqF2MeJaLb", "title": "Rolfs neue Vogelhochzeit", "release_date": "2017-04-07", "barcode": "00602557395174"},
+            {"id": "0hbpjuemJRNcViAScTKgNc", "title": "Der Zahnlückenblues … und die Zahnfee lässt grüßen", "release_date": "2018-09-21", "barcode": "00600753838051"},
+            {"id": "6zeXEvQUwV55xFB8hSE9nT", "title": "Kommt, wir wolln Laterne laufen", "release_date": "2018-09-21", "barcode": "00602567634409"},
+            {"id": "4vura3Ap5EGZXfKm8LXZ5y", "title": "Rolfs Liedergeheimnisse", "release_date": "2021-02-26", "barcode": "00600753930977"},
+            {"id": "65WtMcJMzdx9OMnNUCZmRf", "title": "...und ganz doll mich (Ich mag)", "release_date": "2021-03-05", "barcode": "00602435858449"},
+            {"id": "2zIGVUVvlaol1fTBrRZfWQ", "title": "Mein Jahr des Kindes", "release_date": "2021-03-05", "barcode": "00602435857961"},
+            {"id": "490IJauDSiZTPh0U4QwQy4", "title": "Hey du da im Radio", "release_date": "2021-04-02", "barcode": "00602435981437"},
+            {"id": "1EtDPG0Uju2blhBqouf9vt", "title": "Rolfs Hasengeschichte - Die Lieder", "release_date": "2022-02-25", "barcode": "00602445459759"},
+            {"id": "7mAE52A0vjUyMr5zYTYTvQ", "title": "Meine Hits und Herzenslieder", "release_date": "2022-05-06", "barcode": "00600753963098"},
+            {"id": "4KkfzDsyL8iRy4FC5XYllC", "title": "Weiter so (mit 75)", "release_date": "2022-09-02", "barcode": "00602448324238"},
+            {"id": "4iwp2KygLqFx7e8nhA6rMj", "title": "Rolfs Wintergeheimnisse", "release_date": "2022-10-14", "barcode": "00600753970584"},
+            {"id": "0xoIautM99lWlMpqe28TN8", "title": "Rolf Zuckowski Weihnachten – Meine schönsten Winter- und Weihnachtslieder für Kinder & die ganze Familie", "release_date": "2022-10-21", "barcode": "00602448703750"},
             {"id": "6Ayw2onb8b7M5rMBy8vbgJ", "title": "Rolf Zuckowski präsentiert: Reiten ist mehr", "release_date": "2023-03-31", "barcode": "00602448948038"},
+            {"id": "33LBVAjlVSVZRjJlSbdyLv", "title": "Winter Kinderlieder mit Rolf Zuckowski", "release_date": "2023-12-26", "barcode": "00602458974447"},
+            {"id": "3RN6jSQcg2MHUrAJKD8ByV", "title": "Wir fahr’n mit dem Halunder Jet (nach Helgoland)", "release_date": "2024-03-15", "barcode": "00602465332346"},
+            {"id": "1lk9Up4alYi7ZUe8gFOYaB", "title": "Neue Schule - Neue Freunde", "release_date": "2024-05-31", "barcode": "00602465850185"},
+            {"id": "2ORQ1Yv2p8QTGWXQXEmFQ4", "title": "Spielen und Lernen mit Rolf Zuckowski", "release_date": "2024-10-25", "barcode": "00602475433361"},
+            {"id": "1cIAnuPGm8xd8rbmncnYgz", "title": "Einschlaflieder mit Rolf Zuckowski", "release_date": "2024-11-08", "barcode": "00602475433460"},
+            {"id": "78Sv9L786NDIH3OyvsLNOS", "title": "Mit meinen Hits durch das ganze Jahr", "release_date": "2025-02-07", "barcode": "00602475939603"},
+            {"id": "14bp8S8HC6snxbQur1T6aP", "title": "Ferienhits mit Rolf Zuckowski", "release_date": "2025-02-14", "barcode": "00602475987031"},
+            {"id": "78wFQ2ubyQTmRDgKq24fE6", "title": "Kindergeburtstag mit Rolf Zuckowski", "release_date": "2025-02-14", "barcode": "00602475987024"},
+            {"id": "7iNqnbo6GEWM1kU9BVCQyT", "title": "Die schönsten Kita-Hits von Rolf Zuckowski", "release_date": "2025-04-25", "barcode": "00602475987604"},
+            {"id": "12NGyYhq1HcA5VMVwbipHL", "title": "Sommer mit Rolf Zuckowski", "release_date": "2025-05-30", "barcode": "00602475988946"},
+            {"id": "5jtEL819fXm6rXTrGqn8Yw", "title": "Herbst Kinderlieder mit Rolf Zuckowski", "release_date": "2025-09-05", "barcode": "00602475989028"},
             {"id": "4ThoiOZmkF8ZLIatJDyajl", "title": "Laterne Laufen mit Rolf Zuckowski", "release_date": "2025-10-10", "barcode": "00602488200325"},
             {"id": "5jFoc0eAgpmnwnv9wBpv1L", "title": "Karneval & Fasching – Spaßlieder mit Rolf Zuckowski", "release_date": "2026-01-09", "barcode": "00199957217453"},
+            {"id": "44B7T1ux9lar79rRDZpG3Z", "title": "Nikki das Nachtlicht", "release_date": "2026-02-20", "barcode": "00199957308823"},
             {"id": "2YqfxpKgyXpwExidhnHJ1z", "title": "Frühling und Ostern Kinderlieder von Rolf Zuckowski", "release_date": "2026-03-06", "barcode": "00199957598514"},
-            {"id": "51CLpxea0ZIX3qej6yrewz", "title": "Weihnachten und Winter mit Rolf Zuckowski", "release_date": "2026-10-30", "barcode": "00881061794080"}
+            {"id": "2v858c6aFCS43tW9c0nQh7", "title": "Kinderlieder zum Schulanfang mit Rolf Zuckowski und seinen Freunden", "release_date": "2026-08-07", "barcode": "00881061318064"},
+            {"id": "51CLpxea0ZIX3qej6yrewz", "title": "Weihnachten und Winter mit Rolf Zuckowski", "release_date": "2026-10-30", "barcode": "00881061794080"},
+            {"id": "4gjAsV0zDjrkSE5NEvE1zA", "title": "Starke Kinder - Lieder, die Mut machen", "release_date": "2026-11-06", "barcode": "00881061737360"}
           ]
         },
         "apple_music": {
           "artist_ids": ["13498146"],
           "albums": [
-            {"id": "1555443355", "title": "Good-bye Mama Good-bye / Spielzeug der Zeit - Single", "release_date": "1977", "barcode": "00602435863108"},
             {"id": "1443270708", "title": "Zeit für Kinder - Zeit für uns", "release_date": "1985-01-01", "barcode": "00042282769626"},
             {"id": "1442545400", "title": "Starke Kinder", "release_date": "1989-01-01", "barcode": "00042284161527"},
             {"id": "1452839460", "title": "Das große Abendteuer Musik mit Rolf Zuckowski", "release_date": "1989-11-08", "barcode": "00028944285567"},
@@ -13333,7 +13350,6 @@
             {"id": "1555436995", "title": "Mein Jahr des Kindes - Single", "release_date": "2021-03-05", "barcode": "00602435857961"},
             {"id": "1560352261", "title": "Hey du da im Radio (feat. Deine Freunde) - Single", "release_date": "2021-04-02", "barcode": "00602435981437"},
             {"id": "1620464052", "title": "Meine Hits und Herzenslieder", "release_date": "2022-05-06", "barcode": "00600753963098"},
-            {"id": "1630319236", "title": "Little Darling - Single", "release_date": "2022-07-01", "barcode": "00602448164186"},
             {"id": "1675281973", "title": "Rolf Zuckowski präsentiert: Reiten ist mehr", "release_date": "2023-04-21", "barcode": "00602448948038"},
             {"id": "1688448748", "title": "Sommer mit Rolf Zuckowski", "release_date": "2023-05-26", "barcode": "00602455880604"},
             {"id": "1703122321", "title": "Herbst Kinderlieder mit Rolf Zuckowski", "release_date": "2023-09-01", "barcode": "00602458453713"},
@@ -14537,6 +14553,8 @@
             {"id": "3P7nLHXs3QdtdtwqRVmXkX", "title": "Roby und die Piraten", "release_date": "1998", "barcode": "00044006603520"},
             {"id": "34jYhTS33lMWh9jnALH2wD", "title": "Affenschrille Hitbananen", "release_date": "2000", "barcode": "00044006641522"},
             {"id": "2Q8czElTs337X1yp2Hs1hG", "title": "Der Frosch im roten Cabrio", "release_date": "2000-06-05", "barcode": "00602547728784"},
+            {"id": "1VMZ1CQy0cQTz1hjKVA0Db", "title": "Es gibt viel Spaß beim Löwe-Bär", "release_date": "2001-01-01", "barcode": "199506307499"},
+            {"id": "5XGmYM4aq6lGZKGIeAomU9", "title": "Fridolin Fuchs", "release_date": "2001-01-01", "barcode": "199507013900"},
             {"id": "1NH3oGHuam4rtIUkxVyMO3", "title": "Roby und das Geheimnis der Magie", "release_date": "2001-01-01", "barcode": "00602458431087"},
             {"id": "5CR8hZVrX8rTT2L2ZgCAb8", "title": "Das Kamel tanzt gern Cha Cha Cha", "release_date": "2002-01-01", "barcode": "00044006687520"},
             {"id": "6BPUbiMCOj0WDsITUEJ89A", "title": "Hallo, kleiner Kuschelbär", "release_date": "2002-01-01", "barcode": "00044006601625"},
@@ -14546,7 +14564,9 @@
             {"id": "6nud5wQAgOSW1dNAWWiNpK", "title": "Volker Rosin - Liederbox Vol. 1", "release_date": "2002-01-01", "barcode": "00602537328758"},
             {"id": "630ipLhnfKB792fsCuVUrT", "title": "Hejo Weihnachtsmann", "release_date": "2003", "barcode": "00602498085646"},
             {"id": "1yUkT5YLGeaabuswsanxMM", "title": "24 Türchen", "release_date": "2003-01-01", "barcode": "00602498094150"},
+            {"id": "4MotuMrpmLtuKqhD1NbrZp", "title": "Ferien mit Pongo", "release_date": "2003-01-01", "barcode": "199506305006"},
             {"id": "0uLfusn9QCffSu5GtZ4KxM", "title": "Hoppelhase Hans", "release_date": "2003-01-01", "barcode": "00044006607924"},
+            {"id": "3Ard20eHhLuj0dRruPeqdF", "title": "Ich bin Smiley", "release_date": "2003-01-01", "barcode": "199506306294"},
             {"id": "2A6wIe1cUgiyg7kQApcOoB", "title": "Schöne Bescherung", "release_date": "2003-01-01", "barcode": "00602498085622"},
             {"id": "0usnfP6OACQXsJ2HtLFrx1", "title": "Discobär & Hexentanz", "release_date": "2003-01-14", "barcode": "00044006641423"},
             {"id": "750F28vWYz9m50cxSpBQtp", "title": "Affenschrille Hitbananen 2", "release_date": "2004-01-01", "barcode": "00602498161517"},
@@ -14561,6 +14581,7 @@
             {"id": "25j8WsyGPIFV6ISE2Ssgts", "title": "Komm lass uns tanzen - Das Beste aus der Kinderdisco", "release_date": "2009-01-01", "barcode": "00602517881327"},
             {"id": "6k3LaJlVHocXcqrdV6aiHX", "title": "Minidisco International", "release_date": "2010-01-01", "barcode": "00602527417875"},
             {"id": "5Tm70NTILWHVT2Y1iAHNse", "title": "Tanzen macht Spaß", "release_date": "2010-01-01", "barcode": "00602527244778"},
+            {"id": "1MTo3cPSgPbEBMYOMHKkgP", "title": "Bei uns sind alle glücklich", "release_date": "2010-10-01", "barcode": "700540180940"},
             {"id": "5fyHv95Srub6wiaVac0KkR", "title": "Der Nikolaus will tanzen", "release_date": "2011-01-01", "barcode": "00602527741109"},
             {"id": "5iQe009BChZJiR4Gvw1iOa", "title": "Tierisch in Bewegung", "release_date": "2011-01-01", "barcode": "00602527568089"},
             {"id": "5ziXA04XS51BV1nhjqRWu4", "title": "Turnen macht Spaß 2", "release_date": "2011-01-01", "barcode": "00602527722184"},
@@ -14570,6 +14591,7 @@
             {"id": "0HnB2INxHg3WpAiczHZjui", "title": "Volker Rosin - Liederbox Vol. 2", "release_date": "2014-01-01", "barcode": "00602537776788"},
             {"id": "0lesbmpNRlFOXagwE2HOin", "title": "Tanz mit mir! Seine schönsten Hits", "release_date": "2014-01-03", "barcode": "00602537603824"},
             {"id": "31SYFMw6kTMSeSrgfHi1Ey", "title": "Der blaue Hund will tanzen (Live)", "release_date": "2015-01-01", "barcode": "199507025514"},
+            {"id": "55zuI6dBGzRM9LbN0eFknS", "title": "Volkers Hits und Blasmusik", "release_date": "2015-01-01", "barcode": "700087760049"},
             {"id": "5I1xV9wDPzDHUyN4GwlnH2", "title": "Der blaue Hund will tanzen", "release_date": "2015-04-10", "barcode": "00602547234049"},
             {"id": "1UMCJ3Ds6rMeRLvEJwWw2H", "title": "KiKA Tanzalarm! Das Beste von Volker Rosin", "release_date": "2015-09-25", "barcode": "00602547420510"},
             {"id": "6haEyE4IHRrzdi0eerSkWl", "title": "Volle Kraft voraus", "release_date": "2016-03-18", "barcode": "00602547711229"},
@@ -14577,13 +14599,24 @@
             {"id": "0lEBTInxLvhmnGCxxWJbBG", "title": "Best Of!", "release_date": "2019-01-04", "barcode": "00602577071560"},
             {"id": "4WXMdERNy0IkTnEh0dd97R", "title": "Let's Party - Die schönsten Hits aus der Sonnentherme", "release_date": "2019-09-18", "barcode": "700088152515"},
             {"id": "5Q8D7jMstKaZrKh6xCc18H", "title": "Weckt den Weihnachtsmann", "release_date": "2019-11-08", "barcode": "00602508287886"},
+            {"id": "33uvHvBWGbUfvwqT0LzwCm", "title": "Best Of! Vol. 2", "release_date": "2020-11-13", "barcode": "00602435285436"},
+            {"id": "3rEDnuQWqWeg1FZ0RgN2gm", "title": "Lasst uns heute Freunde sein", "release_date": "2021-10-22", "barcode": "00602438914180"},
+            {"id": "0mMYceQxSYfQJYPw8houcQ", "title": "Lasst uns Freunde sein! - Meine schönsten Freundschaftslieder und Duette", "release_date": "2021-10-29", "barcode": "00600753951231"},
+            {"id": "6TqViYLy565wiPgrZEAeFp", "title": "Kinderdisco Sommerparty mit Volker Rosin", "release_date": "2022-07-01", "barcode": "00602448212023"},
+            {"id": "1zyaIGqSkb3UdJggMmL1Ub", "title": "Kika Tanzalarm (A-E-I-O-U)", "release_date": "2022-09-16", "barcode": "4260169832249"},
             {"id": "0s2PJDyQ7vhjWBqgQu1ge1", "title": "Das Disco Krokodil", "release_date": "2022-11-04", "barcode": "00602448258410"},
+            {"id": "7cD35hqCcn7CmUXHlirkp1", "title": "Kinderfasching & Karneval Kinderdisco mit Volker Rosin", "release_date": "2023-02-08", "barcode": "00602455244000"},
+            {"id": "44lNPfKiuBmNU1MbDUTIX6", "title": "Tanz mit der Gans", "release_date": "2023-05-19", "barcode": "00602455688668"},
             {"id": "1hs2Yi5Xdc1Ps2KvQQ1BlY", "title": "Das Disco Krokodil - Die Sommer-Edition", "release_date": "2023-06-02", "barcode": "00602455863362"},
             {"id": "0nIkAvX7mu0uLYEkCeapdE", "title": "Tierische Kinderdisco", "release_date": "2024-05-03", "barcode": "00602465096439"},
+            {"id": "20uUnypmX0EqgMvC4W7NFX", "title": "Frühling & Ostern Kinderdisco mit Volker Rosin", "release_date": "2025-02-19", "barcode": "00602475998303"},
+            {"id": "4bsyeQmF1euIHU7YGh8aAF", "title": "Kinderdisco beim Autofahren mit Volker Rosin", "release_date": "2025-02-23", "barcode": "00602478020841"},
             {"id": "26T5yJ1z5YnIPTZSsCCB15", "title": "Herbst Kinderdisco mit Volker Rosin", "release_date": "2025-02-28", "barcode": "00602478020148"},
+            {"id": "7tNXWOmczd06je3Pd0MOqM", "title": "Lollipop - Meine besten Oldies und Coverversionen für Kinder", "release_date": "2025-04-11", "barcode": "00602478150630"},
             {"id": "7keVRV96wJ9iL1vOEzlcJu", "title": "Après Ski Hits für Kids", "release_date": "2026-01-30", "barcode": "00199957390774"},
             {"id": "4Y87cRYgG27Se6NpATsICX", "title": "Tanzalarm! Die Kinderdisco - Kinderparty mit Volker Rosin", "release_date": "2026-10-09", "barcode": "00881061711995"},
-            {"id": "201N7K6Vs1oIcs3mx4Ed5E", "title": "Fröhliche Weihnachten mit Volker Rosin", "release_date": "2026-11-06", "barcode": "00881061816010"}
+            {"id": "201N7K6Vs1oIcs3mx4Ed5E", "title": "Fröhliche Weihnachten mit Volker Rosin", "release_date": "2026-11-06", "barcode": "00881061816010"},
+            {"id": "6jzjWdT2pk9zlA9Vm1Enlu", "title": "Weihnacht ist viel mehr als ein Geschenk", "release_date": "2026-11-06", "barcode": "04034677201176"}
           ]
         },
         "apple_music": {
@@ -15195,8 +15228,10 @@
             {"id": "14w2vF8UYBmfNnMz2b7Hzo", "title": "Neue und alte Laternenlieder", "release_date": "2015-06-17", "barcode": "4250887800989"},
             {"id": "3gUzTXZjRx4uaNvOvcV6fH", "title": "Frohe Weihnacht", "release_date": "2015-07-15", "barcode": "4250887800996"},
             {"id": "2TXlaGyrmW8Pwmzj9kbxNv", "title": "Kinderlieder für Kinder", "release_date": "2015-08-01", "barcode": "4250928309655"},
+            {"id": "7JCARWP3Wgappcrqv93RoC", "title": "Durch die Straßen auf und nieder - Viele schöne Herbst- und Laternenlieder", "release_date": "2015-08-07", "barcode": "4250928309860"},
             {"id": "4KiMGTMubmY1uBLsREcyPL", "title": "Die 30 schönsten Laternenlieder", "release_date": "2015-09-11", "barcode": "4250928320971"},
             {"id": "2sclNWquW4b58fwBYRljpe", "title": "Husch, husch, ins Bettchen - 17 neue Gute Nacht-Lieder", "release_date": "2015-09-11", "barcode": "4250928321503"},
+            {"id": "5N8FmNbg9Uta6SqoOd6G7q", "title": "Nikolaus - 15 Lieder für den 6. Dezember und rund um den Nikolaustag", "release_date": "2015-11-19", "barcode": "4250928358745"},
             {"id": "0DuG08uZL00wyTH1b1BMuo", "title": "Weihnachten - Die schönsten neuen Kinderlieder 1", "release_date": "2015-11-20", "barcode": "4250928359797"},
             {"id": "51r56UO8kWBduRgmQPKyAW", "title": "Weihnachten - Die schönsten neuen Kinderlieder 2", "release_date": "2015-11-20", "barcode": "4250928360304"},
             {"id": "6KZbSKH0AeCSJWy2InlWoe", "title": "Piraten-Sommer-Party: Sonnige Kinderlieder", "release_date": "2016-01-27", "barcode": "4250928386069"},
@@ -15338,7 +15373,27 @@
             {"id": "1kr2YnsANZ42In4DA0gDTS", "title": "Wir sind Astronauten", "release_date": "2025-12-30", "barcode": "4070169677906"},
             {"id": "2BFhaG1cKl2bMDkeX4WitC", "title": "Komm, sing mir nach durchs ganze Jahr", "release_date": "2026-01-09", "barcode": "4070169110618"},
             {"id": "6GUMGnQb90D3vyE7eEFXSp", "title": "Dschungelparty (Im Dschungel steigt 'ne Party)", "release_date": "2026-01-23", "barcode": "4070169021792"},
+            {"id": "2rzSgp655AsmVh8iyM9LMW", "title": "Das Jahr geht auf die Reise", "release_date": "2026-01-30", "barcode": "4070169139046"},
+            {"id": "5wIBoOHkVCZ2GWNBJuOW01", "title": "Das Schneeglöckchen", "release_date": "2026-02-19", "barcode": "4068413216780"},
+            {"id": "3jgUVLL4YTrt7aUpkUbuGc", "title": "Der traurige Bär Bjarne", "release_date": "2026-02-20", "barcode": "4070169699694"},
+            {"id": "70PeGgZs74atRwXlZhaCtj", "title": "Osterhasentanz", "release_date": "2026-02-27", "barcode": "4068413217022"},
+            {"id": "7Dd0bsjOV82KaZ0nJiyLiL", "title": "Der Osterhase hat Rücken", "release_date": "2026-03-07", "barcode": "4064946780354"},
+            {"id": "1tn1UTZDPH570SqhSVLTlm", "title": "Im Frühling lacht die Sonne (Kanon)", "release_date": "2026-03-13", "barcode": "825723976520"},
+            {"id": "0802PzEoyfN3FYUrf0ehPO", "title": "Das Lied der Waldtiere", "release_date": "2026-03-27", "barcode": "4068413219521"},
+            {"id": "4UT2555hckOFQbG2AXG7D9", "title": "Gänseblümchen auf der Wiese", "release_date": "2026-04-24", "barcode": "4068413230366"},
+            {"id": "0GkvAGslQDRt0OQJUIl2ew", "title": "Schmetterlingstanz (Ich breite meine Flügel aus)", "release_date": "2026-05-01", "barcode": "4064946737877"},
+            {"id": "3tLALFF5fH3pZACTbS8OcP", "title": "Komm, wir machen Yoga (Ommschis Kinderyoga-Hit)", "release_date": "2026-05-08", "barcode": "4064946740969"},
+            {"id": "0C1s1ub5IFlwnZLGLJkITT", "title": "Tschüss Krippenzeit (Tschüsslied zum Übergang von Krippe, Kita & Schule)", "release_date": "2026-05-29", "barcode": "4068413240655"},
+            {"id": "1YRqzYB4C4E24Q5FI1IEZs", "title": "Oh, die Sonne scheint", "release_date": "2026-06-19", "barcode": "4064946753174"},
+            {"id": "0G8Ps1FTirSzR98spZKAJQ", "title": "Hagen (die schönste Stadt)", "release_date": "2026-07-10", "barcode": "4064946770737"},
+            {"id": "4L6nT6aHxiZkHR800uf6N1", "title": "Zirkuslied", "release_date": "2026-07-31", "barcode": "4068413252382"},
+            {"id": "6X48cm3M9yeXb6NFPhEhg4", "title": "Lieber Tag", "release_date": "2026-08-14", "barcode": "4064946777057"},
+            {"id": "4lrFMELLbzTSsZGi9CdVYN", "title": "Mein Kürbis", "release_date": "2026-08-28", "barcode": "4068413259794"},
+            {"id": "0hAYtzl5CPH3u9Efu6iaNn", "title": "Ich kann fliegen (Fantasiereise)", "release_date": "2026-09-04", "barcode": "4064946797130"},
+            {"id": "6DRCf9fkPR57wpTPk70RkH", "title": "Wie ist denn das Wetter?", "release_date": "2026-09-24", "barcode": "4068413266013"},
             {"id": "489fyTWXoJ0VNOOgEizr4d", "title": "Herbstzeit, du bist wunderschön", "release_date": "2026-09-25", "barcode": "4070169633124"},
+            {"id": "4MsqfSnBvl6be4BXPI2pZA", "title": "Laterne, leuchte hell", "release_date": "2026-10-30", "barcode": "4068413274322"},
+            {"id": "0IlEOTwkHZn9o8P89R4JtT", "title": "Es ist Winter", "release_date": "2026-11-26", "barcode": "4068413281436"},
             {"id": "1oDRaCKHWbzqlBwAl35DXS", "title": "Dann ist Winter", "release_date": "2026-11-27", "barcode": "4070169612051"}
           ]
         },
@@ -15575,6 +15630,7 @@
             {"id": "1868343959", "title": "Dschungelparty (Im Dschungel steigt 'ne Party) - Single", "release_date": "2026-01-23", "barcode": "4070169021792"},
             {"id": "1876911060", "title": "Das Jahr geht auf die Reise - Single", "release_date": "2026-01-30", "barcode": "4070169139046"},
             {"id": "1878761507", "title": "Das Schneeglöckchen (feat. Toni Geiling) - Single", "release_date": "2026-02-19", "barcode": "4068413216780"},
+            {"id": "1894165658", "title": "Der traurige Bär Bjarne - Single", "release_date": "2026-02-20", "barcode": "4070169699694"},
             {"id": "1878761979", "title": "Osterhasentanz (feat. Toni Geiling) - Single", "release_date": "2026-02-27", "barcode": "4068413217022"},
             {"id": "6791632801", "title": "Der Osterhase hat Rücken - Single", "release_date": "2026-03-07", "barcode": "4064946780354"},
             {"id": "1886383083", "title": "Im Frühling lacht die Sonne (Kanon) - Single", "release_date": "2026-03-13", "barcode": "825723976520"},
@@ -15793,6 +15849,7 @@
             {"id": "1WqaJkBlsb8fEz7xAI2P5Y", "title": "Sankt Martin ritt durch Schnee und Wind - Die 25 schönsten Laternenlieder", "release_date": "2014-08-15", "barcode": "4250782327062"},
             {"id": "3FYN4ZpwvDrMQCfB42fnqx", "title": "Piepmatzlieder - 25 frische Singhits für fröhliche Kinder zum Schaukeln, Trippeln, Stampfen & Zappeln", "release_date": "2014-12-12", "barcode": "4250782371850"},
             {"id": "7JCARWP3Wgappcrqv93RoC", "title": "Durch die Straßen auf und nieder - Viele schöne Herbst- und Laternenlieder", "release_date": "2015-08-07", "barcode": "4250928309860"},
+            {"id": "5N8FmNbg9Uta6SqoOd6G7q", "title": "Nikolaus - 15 Lieder für den 6. Dezember und rund um den Nikolaustag", "release_date": "2015-11-19", "barcode": "4250928358745"},
             {"id": "3SkwpSi6XC3E5lnhsDXBeT", "title": "Was machen die Mäuse im Advent? 24 Lieder für die Weihnachtszeit", "release_date": "2015-11-20", "barcode": "4250928360373"},
             {"id": "0q7KeTbGePSz4be590oT0z", "title": "Hallo Herbst, hallo Winter!", "release_date": "2016-08-15", "barcode": "4250605389369"},
             {"id": "21hUUlY3PTf4eSEz95IxkL", "title": "Mein Papa", "release_date": "2016-11-08", "barcode": "4250887820673"},
@@ -15801,6 +15858,7 @@
             {"id": "7E4qljS1AEpfayjIouA7ez", "title": "Hallo Frühling, hallo Sommer! 20 Lieder für die helle Jahreshälfte", "release_date": "2017-02-24", "barcode": "4250887857570"},
             {"id": "4XrLySVjrps6ZDaLl8RaQV", "title": "Ich bin ein bunter Schmetterling - 24 Lieblingslieder aus der Eltern-Kind-Gruppe", "release_date": "2017-12-10", "barcode": "4251177562891"},
             {"id": "60AORjDFcoccINjOU5X0gI", "title": "Wir machen was mit Klanghölzern - Kinderlieder und Playbacks zum Mitsingen", "release_date": "2018-02-22", "barcode": "4251177588709"},
+            {"id": "1AcHqW4oClh2zvcefDgHib", "title": "Laterne, Laterne - Die 10 schönsten Kinderlieder zu Sankt Martin (Laternenlieder zum Mitsingen mit Gesangsversionen und Playbacks)", "release_date": "2018-05-15", "barcode": "4061707024245"},
             {"id": "4dNxkFONG9Jfrn5hFZXQ7Q", "title": "Teddybär, ich mag dich sehr: Bekannte und neue Lieder für Babys", "release_date": "2018-08-01", "barcode": "4061707057229"},
             {"id": "3Le1qp2N1qSdmOiHrb4LaD", "title": "Kinderlieder für alle vier Jahreszeiten", "release_date": "2018-08-05", "barcode": "4061707060380"},
             {"id": "65uu1grjvV7Ly3mLcjC4Ii", "title": "Wenn Weihnachtswichtel tanzen gehen - 24 Lieder für Advent und Weihnachten", "release_date": "2018-09-01", "barcode": "4061707067044"},
@@ -15809,6 +15867,7 @@
             {"id": "5Zv8tXARHaA74vboc4ouRf", "title": "Aus der Raupe wird ein Schmetterling - Fröhlich krabbelige Kinderlieder", "release_date": "2019-07-03", "barcode": "4061707186301"},
             {"id": "7xSB9J0gKRhd8vYZiJtzVv", "title": "Ich bin da - 24 Wohlfühllieder für Kinder (Lustige und ruhige Entspannungs-, Massage- und Mutmachlieder für mehr Körperwahrnehmung)", "release_date": "2019-08-01", "barcode": "4061707208492"},
             {"id": "2FHnOJxTzqZuXOY3S6GXlb", "title": "Wenn Martin kommt, kommt auch das Licht (Das neue Laternenlied zu Sankt Martin)", "release_date": "2019-09-02", "barcode": "4061707224614"},
+            {"id": "6o11457W01M4VTiZHm4xUy", "title": "Kürbis, Kürbis, schau mich an (Kürbislieder, Herbstsongs & Halloweenhits)", "release_date": "2019-10-11", "barcode": "4061707242120"},
             {"id": "2iSy7qonQ66xOh7W13Uao8", "title": "Mach Musik zu Haus! (Lieder, Verse und Spielideen für eine fröhliche Eltern-Kind-Musikzeit im Wohnzimmer)", "release_date": "2020-05-06", "barcode": "4061707364211"},
             {"id": "7ADnbjNMHmWuGJbf0ksbiu", "title": "Tanz den Löwentanz - Meine liebsten Mitmachlieder", "release_date": "2020-07-01", "barcode": "4061707394157"},
             {"id": "0cNxnuoQoBeCAqhD5TKVda", "title": "Weihnachten ist immer schön", "release_date": "2020-11-29", "barcode": "4061707462313"},
@@ -15823,7 +15882,6 @@
             {"id": "3SkCVx7nAtXrAgp3H8W044", "title": "Nüsse EP", "release_date": "2022-02-11", "barcode": "00602445546343"},
             {"id": "3f5jQvQqoAZzX4rt6kMIsK", "title": "Frieden für die ganze Welt", "release_date": "2022-04-02", "barcode": "4061707926716"},
             {"id": "4svVe3AOMEAxszmoozI6pN", "title": "Finger und Hände - Mit Kinderliedern lernen (22 Kinderlieder zum Mitsingen & Mitmachen)", "release_date": "2022-05-07", "barcode": "4061707942792"},
-            {"id": "677bhTUZBFQd0n4JBMxmUQ", "title": "Fritzi, die freche Fliege (Der Fliegentanz)", "release_date": "2022-05-20", "barcode": "4061707965487"},
             {"id": "0nXxx7mN2DujRC5dzc4iUB", "title": "TikTok ist für alle da", "release_date": "2022-07-08", "barcode": "4067248013953"},
             {"id": "1jmIiEo0MZugpnAI5GGjFu", "title": "Wir alle sind Kita (Das Eingewöhnungslied)", "release_date": "2022-07-20", "barcode": "4067248029718"},
             {"id": "1i3Xiw3nS3K9JJgBNHBEn7", "title": "Kommt, wir rechnen, schreiben, lesen", "release_date": "2022-07-29", "barcode": "4067248042298"},
@@ -15845,8 +15903,6 @@
             {"id": "1rdaF7ppns4a1ebTYxupqW", "title": "Ich liebe alle Sterne (Laternenlied)", "release_date": "2023-10-13", "barcode": "4067248233498"},
             {"id": "19LZt7Dy1WQyWWgCh2ChgN", "title": "Weihnachtsfrieden", "release_date": "2023-11-26", "barcode": "810482841882"},
             {"id": "154T3JdwclJ2t32PmoQ25J", "title": "Wir singen gemeinsam", "release_date": "2024-01-26", "barcode": "4067248230121"},
-            {"id": "757bAQ81V7lT0qSe73eyH1", "title": "Kleiner Käfer", "release_date": "2024-04-02", "barcode": "4067248197226"},
-            {"id": "5kupwwEU5j8uKIR7Nj6Qbl", "title": "Die Feuerwanzen", "release_date": "2024-04-12", "barcode": "4067248348857"},
             {"id": "4g2Usi3amETRtISOvCED4y", "title": "Ich bin gut so, wie ich bin", "release_date": "2024-04-14", "barcode": "198471545486"},
             {"id": "3npaTzoMzTq1bVmtlgA6pb", "title": "Ein Boot aus Papier", "release_date": "2024-06-14", "barcode": "4067248736562"},
             {"id": "1LpNhvmudupnOSnVL73JMp", "title": "Das Tücherlied (Einkaufslied mit Farben)", "release_date": "2024-06-28", "barcode": "4067248819869"},
@@ -15913,7 +15969,6 @@
             {"id": "1608041695", "title": "Nüsse EP - Single", "release_date": "2022-02-11", "barcode": "00602445546350"},
             {"id": "1617105816", "title": "Frieden für die ganze Welt - Single", "release_date": "2022-04-02", "barcode": "4061707926716"},
             {"id": "1622595787", "title": "Finger und Hände - Mit Kinderliedern lernen (22 Kinderlieder zum Mitsingen & Mitmachen)", "release_date": "2022-05-07", "barcode": "4061707942792"},
-            {"id": "1623165325", "title": "Fritzi, die freche Fliege (Der Fliegentanz) - Single", "release_date": "2022-05-20", "barcode": "4061707965487"},
             {"id": "1632896219", "title": "TikTok ist für alle da - Single", "release_date": "2022-07-08", "barcode": "4067248013953"},
             {"id": "1635140092", "title": "Wir alle sind Kita (Das Eingewöhnungslied) - Single", "release_date": "2022-07-20", "barcode": "4067248029718"},
             {"id": "1636326387", "title": "Kommt, wir rechnen, schreiben, lesen - Single", "release_date": "2022-07-29", "barcode": "4067248042298"},
@@ -15935,8 +15990,6 @@
             {"id": "1709519653", "title": "Ich liebe alle Sterne (Laternenlied) - Single", "release_date": "2023-10-13", "barcode": "4067248233498"},
             {"id": "1718431040", "title": "Weihnachtsfrieden - Single", "release_date": "2023-11-26", "barcode": "810482841882"},
             {"id": "1726926135", "title": "Wir singen gemeinsam - Single", "release_date": "2024-01-26", "barcode": "4067248230121"},
-            {"id": "1735375984", "title": "Kleiner Käfer - Single", "release_date": "2024-04-02", "barcode": "4067248197226"},
-            {"id": "1737846583", "title": "Die Feuerwanzen - Single", "release_date": "2024-04-12", "barcode": "4067248348857"},
             {"id": "1739430121", "title": "Ich bin gut so, wie ich bin - Single", "release_date": "2024-04-14", "barcode": "198471545486"},
             {"id": "1747551564", "title": "Ein Boot aus Papier - Single", "release_date": "2024-06-14", "barcode": "4067248736562"},
             {"id": "1747897930", "title": "Das Tücherlied (Einkaufslied mit Farben) - EP", "release_date": "2024-06-28", "barcode": "4067248819869"},
@@ -16741,16 +16794,27 @@
             {"id": "6uYysZmyYfoW6LAncvzmzT", "title": "Kinderlieder für Bewegung und Entspannung - EP", "release_date": "2023-08-18", "barcode": "5054197760303"},
             {"id": "5nvuA0ySxLrO6pZtLudSPo", "title": "Kinderlieder für den Herbst - EP", "release_date": "2023-09-01", "barcode": "5054197760112"},
             {"id": "3Q442wxkCQFQ4adGwi0U3h", "title": "Meine Lieblingskinderlieder für die Weihnachtszeit", "release_date": "2023-10-27", "barcode": "5054197853319"},
+            {"id": "2TKyyVx8Aw0emzwANQ8QTv", "title": "Best of Karnevals- und Faschingslieder", "release_date": "2024-01-26", "barcode": "5054197959875"},
+            {"id": "0I82ixI0mnGOplEBdnOUai", "title": "Best of Frühlingslieder", "release_date": "2024-02-16", "barcode": "5054197996177"},
+            {"id": "4XrQlUVOFNPUJswpO6Gk6P", "title": "Best of Geburtstags- und Partylieder", "release_date": "2024-02-23", "barcode": "5021732233165"},
             {"id": "2Q43vrH8DGwEw2wyZ5Voiv", "title": "Meine Lieblingskinderlieder für die Osterzeit", "release_date": "2024-03-08", "barcode": "5021732233066"},
+            {"id": "0zMvgklkDkMDG59armeHng", "title": "Best of Tierlieder", "release_date": "2024-03-22", "barcode": "5021732247421"},
             {"id": "3giX1xPVKghu6a2MaVv4PP", "title": "Meine Lieblingskinderlieder über Jahreszeiten und das Wetter", "release_date": "2024-04-12", "barcode": "5021732272577"},
             {"id": "5OZ0HZZkWb2DiHf1sjNanb", "title": "Meine Lieblingskinderlieder", "release_date": "2024-05-24", "barcode": "5021732357137"},
             {"id": "6CQgoIWe6KUYjNjzURpDSh", "title": "Meine Lieblingskinderlieder für den Urlaub", "release_date": "2024-06-07", "barcode": "5021732394392"},
+            {"id": "494nwZJrWlBeDGE8P1FzIs", "title": "Best of Bewegungs- und Spiellieder", "release_date": "2024-06-21", "barcode": "5021732415004"},
+            {"id": "02brXMDwTOVhaWO55kiP9B", "title": "Best of Sommerlieder", "release_date": "2024-07-05", "barcode": "5021732418395"},
             {"id": "4glW65c5AZypL1VAq5egDL", "title": "Meine Lieblingskinderlieder für die Schule", "release_date": "2024-07-19", "barcode": "5021732434913"},
+            {"id": "5ofCN9ddtq99JF72YpnEZG", "title": "Best of Mitsinglieder", "release_date": "2024-08-02", "barcode": "5021732454720"},
             {"id": "015ngy1F32hKMTGi1h8Ryh", "title": "Meine Lieblingskinderlieder zum Einschlafen", "release_date": "2024-08-16", "barcode": "5021732463012"},
+            {"id": "6WIbkQkCEGiNaU64qHuaqC", "title": "Best of Kindergartenlieder", "release_date": "2024-08-30", "barcode": "5021732470447"},
             {"id": "1NgmH5DfPZSHFPfzmbLZji", "title": "Meine Lieblingskinderlieder für Halloween", "release_date": "2024-09-27", "barcode": "5021732492524"},
+            {"id": "2sbbT3RIF7h32OIVe8EUFZ", "title": "Best of Herbstlieder", "release_date": "2024-10-04", "barcode": "5021732495037"},
             {"id": "4EdCIX7eCBKk6RgmXABFJG", "title": "Meine Lieblingskinderlieder zum Laternelaufen", "release_date": "2024-10-04", "barcode": "5021732494979"},
+            {"id": "25Sgc0t7hhdLQ4hXU7bDEq", "title": "Best of Schlaflieder", "release_date": "2024-10-11", "barcode": "5021732490346"},
             {"id": "0V4PxVhoCWP8TgOMVyC4AY", "title": "Meine Lieblingskinderlieder für den Winter", "release_date": "2024-10-18", "barcode": "5021732523174"},
             {"id": "1NOU6ldjBF3sxO2aXlQTtq", "title": "Meine Lieblingskinderlieder für Weihnachten", "release_date": "2024-10-25", "barcode": "5021732527370"},
+            {"id": "0SqBiUFE7ERouGRp7HBtae", "title": "Best of Weihnachts- und Winterlieder", "release_date": "2024-11-01", "barcode": "5021732536419"},
             {"id": "3OdBIyTZ3kE8rHl7UrHAng", "title": "Meine Lieblingskinderlieder für die Silvesterparty", "release_date": "2024-11-15", "barcode": "5021732492593"},
             {"id": "7F4nJB7NVYAVgskJpFIxor", "title": "Meine Lieblingskinderlieder über schöne Sachen", "release_date": "2025-02-14", "barcode": "5021732630230"},
             {"id": "36BvQlAZIUZTqROIp2Vy4a", "title": "Achtsamkeitslied", "release_date": "2025-06-13", "barcode": "5021732832757"},
@@ -17177,11 +17241,11 @@
             {"id": "0r856aeFy3HguUOguPfYQO", "title": "Meine Lieder – Mein Leben – Die Songs zum Buch", "release_date": "2025-04-07", "barcode": "4068992369044"},
             {"id": "0jgc4hHkBdS4GWtc4nIjcT", "title": "Meine Lieder – Mein Leben – Farewell-Gala-Konzert (Live)", "release_date": "2025-05-24", "barcode": "4068992713984"},
             {"id": "1I7K9ONW6zvyn1jiVjKuei", "title": "Meine schönsten Kinderlieder", "release_date": "2025-12-05", "barcode": "00199957103596"},
-            {"id": "2cyuVWl6E7r131A7v3GTI2", "title": "Zo groot als een boom", "release_date": "2026-01-23", "barcode": "00602488273183"},
             {"id": "4UuaTvIxIKYflL6w5hX4Vx", "title": "Die Liebe bleibt – Ein Minimusical zur Osterzeit", "release_date": "2026-02-06", "barcode": "4068992669526"},
-            {"id": "1yvG6UEmYnXcxIIgu6ruAj", "title": "Sa stort som ett träd", "release_date": "2026-02-13", "barcode": "00602488273244"},
+            {"id": "4oJiUyFQTokO1FIBS7PRYx", "title": "Vikis – Ich und Du – Schulsong der Viktor-Schule Xanten", "release_date": "2026-05-29", "barcode": "4068992731599"},
             {"id": "5dUV7oxb8ndxrKxfkezwAd", "title": "Meine Schulhymnen", "release_date": "2026-06-18", "barcode": "4068992754949"},
-            {"id": "1yatXMNUXf8jsDQPpca6RJ", "title": "So wie wir sind – Meine Hymnen", "release_date": "2026-07-16", "barcode": "4068992754932"}
+            {"id": "1yatXMNUXf8jsDQPpca6RJ", "title": "So wie wir sind – Meine Hymnen", "release_date": "2026-07-16", "barcode": "4068992754932"},
+            {"id": "3lvuoADXBZxHugPoMfKHtO", "title": "Weihnachtszauber", "release_date": "2026-11-23", "barcode": "4068992879406"}
           ]
         },
         "apple_music": {
@@ -17299,9 +17363,7 @@
             {"id": "6771448643", "title": "Vikis – Ich und Du – Schulsong der Viktor-Schule Xanten - Single", "release_date": "2026-05-29", "barcode": "4068992731599"},
             {"id": "6781163766", "title": "Meine Schulhymnen", "release_date": "2026-06-18", "barcode": "4068992754949"},
             {"id": "6781162839", "title": "So wie wir sind – Meine Hymnen", "release_date": "2026-07-16", "barcode": "4068992754932"},
-            {"id": "6837270169", "title": "Weihnachtszauber - Single", "release_date": "2026-11-23", "barcode": "4068992879406"},
-            {"id": "6834220833", "title": "Είμαι σούπερ - Single", "release_date": "2026-12-04", "barcode": "00881061215042"},
-            {"id": "6837056605", "title": "Eu sou ótimo - Single", "release_date": "2026-12-11", "barcode": "00881061215080"}
+            {"id": "6837270169", "title": "Weihnachtszauber - Single", "release_date": "2026-11-23", "barcode": "4068992879406"}
           ]
         }
       },
