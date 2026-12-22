@@ -499,7 +499,7 @@ features), `.cache/{provider}/` (7-day provider API cache, gitignored),
 `logs/catalog/` (pipeline run logs, gitignored).
 
 Validated by `lauschi-catalog validate` (tools/ package). Today: 317 series
-(158 of them split-off children), 8,384 curated Spotify and 7,900 Apple Music
+(158 of them split-off children), 8,386 curated Spotify and 7,904 Apple Music
 albums.
 
 ## Environment Variables
