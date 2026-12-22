@@ -95,6 +95,7 @@ def decision(
     exclude_reason: str | None = None,
     confidence: str = "high",
     notes: str | None = None,
+    number_from: str | None = None,
 ) -> AlbumDecision:
     """An AlbumDecision as the batch phase returns it."""
     return AlbumDecision(
@@ -107,4 +108,5 @@ def decision(
         exclude_reason=exclude_reason,
         confidence=confidence,
         notes=notes,
+        number_from=number_from,
     )

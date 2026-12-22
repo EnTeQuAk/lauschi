@@ -54,6 +54,7 @@ def update_album(
 
             if episode_num is not _SENTINEL:
                 album["episode_num"] = episode_num
+                album.pop("number_from", None)
 
             if title is not _SENTINEL:
                 album["title"] = title

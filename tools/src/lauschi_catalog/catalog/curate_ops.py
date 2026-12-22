@@ -1469,6 +1469,7 @@ def _preseed_decisions(
                     decided_by=ea.get("decided_by", "unknown"),
                     decided_at=ea.get("decided_at"),
                     barcode=ea.get("barcode") or "",
+                    number_from=ea.get("number_from"),
                 )
             )
         except Exception as exc:
@@ -1583,6 +1584,7 @@ def _restore_identity(
             continue
         d.title = found["name"]
         d.episode_num = extract_episode(pattern, d.title) if pattern else None
+        d.number_from = None
         corrected += 1
     return corrected
 
@@ -1761,7 +1763,8 @@ def _settle_number_reuse(
     40 is a 2007 story and a 2019 story). The app shows one tile per
     number; the newest release keeps it, the older story keeps its title
     and loses the number. A number a person set stays with their story,
-    however old. Release dates decide, so a group without them is left
+    however old, and one from the reference index gives way to the store's.
+    Release dates decide, so a group without them is left
     alone. Same-title twins are the duplicate settle's business.
     Returns how many numbers were cleared.
     """
@@ -1775,7 +1778,12 @@ def _settle_number_reuse(
         if len(titles) < 2 or any(not m.release_date for m in members):
             continue
         newest = max(
-            members, key=lambda m: (_numbered_by_a_person(m), m.release_date or "")
+            members,
+            key=lambda m: (
+                _numbered_by_a_person(m),
+                m.number_from is None,
+                m.release_date or "",
+            ),
         )
         for m in members:
             if (
@@ -1787,6 +1795,7 @@ def _settle_number_reuse(
                 continue
             number = m.episode_num
             m.episode_num = None
+            m.number_from = None
             m.notes = (
                 f"Number {number} reused by the newer {newest.title!r} "
                 f"({newest.release_date}); this story keeps its title only."
@@ -1805,7 +1814,8 @@ def _drop_unsupported_numbers(
 
     A re-curation carries prior decisions forward, numbers included, so a
     number the model once guessed would live forever. A number comes from
-    the title or the track names via the pattern, a person, or nothing.
+    the title or the track names via the pattern, a person, the reference
+    index (``reference_numbers``), or nothing.
     When the tracks are unknown the number stays: dropping on missing
     data would be a guess the other way. Returns how many were dropped.
     """
@@ -1815,7 +1825,7 @@ def _drop_unsupported_numbers(
     for d in decisions:
         if not d.include or d.episode_num is None or _numbered_by_a_person(d):
             continue
-        if title_number(pattern, d.title) == d.episode_num:
+        if d.number_from is not None or title_number(pattern, d.title) == d.episode_num:
             continue
         detail = seen_details.get(f"{d.provider}:{d.album_id}")
         if not detail or not detail.get("tracks"):
@@ -1850,6 +1860,7 @@ def _reextract_episode_numbers(
         new_ep = title_number(pattern, d.title)
         if new_ep is not None and new_ep != d.episode_num:
             d.episode_num = new_ep
+            d.number_from = None
             changed += 1
     return changed
 
@@ -1903,6 +1914,10 @@ class AlbumDecision(BaseModel):
     decided_at: str | None = None
     #: the release's barcode from the provider record, empty while unknown
     barcode: str = ""
+    #: set where the number is the reference index's, not the store's
+    number_from: Literal["reference_index"] | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
 
     @model_validator(mode="after")
     def _notes_required_when_unsure(self) -> "AlbumDecision":

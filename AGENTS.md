@@ -86,7 +86,8 @@ mise run catalog-evals        # Eval cases against the live model (see "Evaluati
 mise run catalog-web          # Catalog web UI (state browse, background jobs, review queue)
 ```
 
-CLI subcommands without a mise task: `lint`, `reconcile`, `eval`, `delete`.
+CLI subcommands without a mise task: `lint`, `reconcile`, `eval`, `delete`,
+`number`.
 
 **Single-provider and single-series:**
 ```bash
@@ -120,10 +121,11 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    `episode_pattern` in series.json is the run's pattern; the agents
    propose one only where there is none and may extend a catalog
    pattern, not narrow it. Episode numbers come from the title pattern, the
-   track names, or the same album on the other provider; nothing else. The
-   one exception is a number a person sets in the web UI, where a store
-   titles a release wrong or a title names no number: a re-curate keeps it
-   as it is. The
+   track names, or the same album on the other provider. A re-curate also
+   keeps two kinds of number it did not read itself: one a person sets in
+   the web UI, where a store titles a release wrong or a title names no
+   number, and one from the reference index (see "Numbers from the
+   reference index"), until the store names one. The
    steps that compare titles (duplicates, the same title on the other
    provider) strip the series' name from them first: the entry's title and
    its aliases in series.json, never the aliases a run proposes. Id, title
@@ -170,7 +172,7 @@ Each series flows through seven stages (`catalog-pipeline` runs them in order):
    the reference index holds for the brand: its lines with their titles and
    running times, and its products that sit in no line. Which line a title
    belongs to is then a fact in front of the model, not a lookup it may
-   skip. It never supplies an episode number.
+   skip. The run takes no episode number from it.
    A line without an entry is still left to that line, and finalize
    proposes the entry. What a main series ships of such a line stays
    included all the same, marked `decided_by: awaits_split`, until a
@@ -283,6 +285,25 @@ the index has nothing for an entry, the override file says so (format in
 the module's docstring). It names the index's own series ids, so it lives
 outside the repo next to the source, and `REFERENCE_INDEX_MAP` in `.env`
 holds its path.
+
+#### Numbers from the reference index
+
+Some stores list numbered books by title alone (the Conni readings), and
+the app then sorts them by release date. `lauschi-catalog number [<id>...]`
+gives such an album the number the index has for exactly the same title,
+apart from brackets, filler words and the brand's name. `--dry-run` shows
+the numbers first, and `apply` ships them. The app shows a number as
+"Folge 7", which is why these albums stay unnumbered:
+
+- a title that two albums or two index episodes share, and a number the
+  index gives two titles
+- a title that names another number, or a number the entry ships already
+- titles of a second line that starts at 1 again, such as Specials
+- all of an entry whose own numbers the index line does not agree with
+
+The album's `number_from: reference_index` in the curation says where the
+number is from. Run the command again after you add a series or new
+releases come in.
 
 #### Evaluating a change
 

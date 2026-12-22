@@ -170,6 +170,7 @@ def move_albums(
             taken = dict(identity)
             curations[target_id]["albums"].append(taken)
         taken.pop("exclude_reason", None)
+        taken.pop("number_from", None)
         taken.update(
             include=True,
             episode_num=title_number(
@@ -183,6 +184,7 @@ def move_albums(
         if given is None:
             given = dict(identity)
             curations[source_id]["albums"].append(given)
+        given.pop("number_from", None)
         given.update(
             include=False,
             exclude_reason="sub_series_bleed",

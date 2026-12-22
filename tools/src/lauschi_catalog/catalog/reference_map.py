@@ -72,7 +72,7 @@ class EntryMapping:
     leftover: tuple[ReferenceLine, ...] = ()
 
 
-_STOP = frozenset(
+FILLER_WORDS = frozenset(
     "der die das und ein eine einer eines den dem des im in am an auf zu zum zur "
     "von vom mit fur für folge teil hörspiel horspiel cd episode special the and of a".split()
 )
@@ -89,7 +89,7 @@ def story_words(title: str, drop: frozenset[str] = frozenset()) -> frozenset[str
     text = re.sub(r"\(.*?\)|\[.*?\]", " ", text)
     words = re.findall(r"[a-zäöüß]+", text)
     return frozenset(
-        w for w in words if w not in _STOP and w not in drop and len(w) > 1
+        w for w in words if w not in FILLER_WORDS and w not in drop and len(w) > 1
     )
 
 

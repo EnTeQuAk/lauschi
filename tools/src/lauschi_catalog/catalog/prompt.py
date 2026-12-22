@@ -169,8 +169,8 @@ def format_reference_lines(
     instructions of a run on a shared artist page.
 
     Titles per line with their running time, and the brand's products
-    the index files under no line. No episode numbers: they come from the
-    provider metadata.
+    the index files under no line. No episode numbers: a run reads them from the
+    provider metadata, and ``reference_numbers`` adds the index's afterwards.
     """
     parts = [
         "## The brand's lines in the public reference index",
