@@ -7329,6 +7329,7 @@
           "albums": [
             {"id": "1T4jGoUmgMhk9iqg3xJNiy", "title": "Flucht durch Europa (Das Original-Hörspiel zum Kinofilm)", "release_date": "2012-10-05", "barcode": "4029759159346"},
             {"id": "4XoNDBJY8BW1krmxamQ1iC", "title": "Fröhliches Madagascar (Das Original-Hörspiel zum Film-Special)", "release_date": "2012-11-02", "barcode": "4029759159308"},
+            {"id": "1pdFp27DLrwxCB1RWQSSoo", "title": "Die Pinguine aus Madagascar (Das Original Hörspiel zum Kinofilm)", "release_date": "2014-11-28", "barcode": "4029759158813"},
             {"id": "2JbYveq3PE8sQwjFJ6c8d6", "title": "Madagascar (Das Original-Hörspiel zum Kinofilm)", "release_date": "2019", "barcode": "4029759159322"},
             {"id": "055FPaP50BDiPvsnrl26cK", "title": "Madagascar 2 (Das Original-Hörspiel zum Kinofilm)", "release_date": "2019", "barcode": "4029759159339"}
           ]
@@ -7338,7 +7339,8 @@
           "albums": [
             {"id": "1554128063", "title": "Flucht durch Europa (Das Original-Hörspiel zum Kinofilm)", "release_date": "2005-07-11", "barcode": "4029759159346"},
             {"id": "1477954934", "title": "Madagascar (Das Original-Hörspiel zum Kinofilm)", "release_date": "2005-07-11", "barcode": "4029759144403"},
-            {"id": "1554129338", "title": "Fröhliches Madagascar (Das Original-Hörspiel zum Film-Special)", "release_date": "2012-11-02", "barcode": "4029759159308"}
+            {"id": "1554129338", "title": "Fröhliches Madagascar (Das Original-Hörspiel zum Film-Special)", "release_date": "2012-11-02", "barcode": "4029759159308"},
+            {"id": "1553499150", "title": "Die Pinguine aus Madagascar (Das Original Hörspiel zum Kinofilm)", "release_date": "2014-11-28", "barcode": "4029759158813"}
           ]
         }
       },
@@ -8735,6 +8737,7 @@
             {"id": "1476874050", "episode": 6, "title": "Folge 6: Bei der Polizei / Den Verbrechern auf der Spur", "release_date": "2008-03-01", "barcode": "4260229663684"},
             {"id": "6823759709", "episode": 7, "title": "Folge 7: Bei den Rittern / Bei den Römern", "release_date": "2008-03-01", "barcode": "4066004995380"},
             {"id": "1462647642", "episode": 8, "title": "Folge 8: Wie siehts aus im Krankenhaus? / Was macht der Zahnarzt?", "release_date": "2008-03-01", "barcode": "4260229663455"},
+            {"id": "6850215364", "episode": 9, "title": "Sammelbox 3, Folgen 7-9", "release_date": "2020-04-10", "barcode": "4066004995410"},
             {"id": "1462648075", "episode": 10, "title": "Folge 10: Das Wetter / Beim Förster im Wald", "release_date": "2008-03-01", "barcode": "4260229663479"},
             {"id": "1512824700", "episode": 11, "title": "Folge 11: Auf dem Flughafen / Bei der Feuerwehr", "release_date": "2008-03-01", "barcode": "4260229664124"},
             {"id": "6802306071", "episode": 12, "title": "Folge 12: Wie kommen die Babys auf die Welt? / Was mein Körper alles kann", "release_date": "2008-03-01", "barcode": "4066004995397"},
@@ -14958,6 +14961,7 @@
             {"id": "03cjJV5Fvc6UevANeZ2JG6", "title": "Der Elefantenpo", "release_date": "2026-01-16", "barcode": "199538229394"},
             {"id": "71XMisDnciHQ13cqDvV6ob", "title": "Willi von der Wasserwacht", "release_date": "2026-01-23", "barcode": "199806908570"},
             {"id": "3iewCpi8qvUXLgpGgwitlO", "title": "Abla Abschleppwagen (Ja, ich schlepp ab, ab, ab!)", "release_date": "2026-02-27", "barcode": "820200272584"},
+            {"id": "2KPileD9kgdK0ThjNDUkQu", "title": "Frühling und Ostern mit Kalle Klang", "release_date": "2026-03-20", "barcode": "820200471369"},
             {"id": "7G0NtavEtvJAORJDm0nrvH", "title": "Kita-Spaß mit Kalle Klang", "release_date": "2026-05-01", "barcode": "820200930002"},
             {"id": "4jnXlukP7H6TSArMXalTof", "title": "Klein, aber oho!", "release_date": "2026-05-15", "barcode": "820233169875"},
             {"id": "2AvhUTXwjPGaQjZbyTg9VY", "title": "Alligatooor", "release_date": "2026-06-19", "barcode": "820233492904"},
@@ -14983,6 +14987,7 @@
             {"id": "1689827401", "title": "Sing mit mir Kinderlieder", "release_date": "2015-08-06", "barcode": "4250548404884"},
             {"id": "1689827731", "title": "Sing mit mir Kinderlieder 2", "release_date": "2016-12-09", "barcode": "4250548405584"},
             {"id": "1689826770", "title": "Sing mit mir Kinderlieder 3", "release_date": "2017-10-20", "barcode": "4250548409889"},
+            {"id": "1689826468", "title": "Sing mit mir Kinderlieder, Vol. 4", "release_date": "2018-10-20", "barcode": "4250548412322"},
             {"id": "1689819242", "title": "Sing mit mir Spiel- und Bewegungslieder", "release_date": "2019-06-07", "barcode": "4250548414364"},
             {"id": "1689809725", "title": "Sing mit mir Weihnachtslieder", "release_date": "2019-10-25", "barcode": "4250548415132"},
             {"id": "1689841821", "title": "Sing Kinderlieder (Die 40 beliebtesten Kinderlieder zum Mitsingen)", "release_date": "2020-02-07", "barcode": "4250548412209"},
@@ -15076,6 +15081,7 @@
             {"id": "1863391729", "title": "Der Elefantenpo - Single", "release_date": "2026-01-16", "barcode": "199538229394"},
             {"id": "1870213410", "title": "Willi von der Wasserwacht - Single", "release_date": "2026-01-23", "barcode": "199806908570"},
             {"id": "1876505376", "title": "Abla Abschleppwagen (Ja, ich schlepp ab, ab, ab!) - Single", "release_date": "2026-02-27", "barcode": "820200272584"},
+            {"id": "1881622996", "title": "Frühling und Ostern mit Kalle Klang - EP", "release_date": "2026-03-20", "barcode": "820200471369"},
             {"id": "1893021123", "title": "Kita-Spaß mit Kalle Klang", "release_date": "2026-05-01", "barcode": "820200930002"},
             {"id": "1895846180", "title": "Klein, aber oho! - Single", "release_date": "2026-05-15", "barcode": "820233169875"},
             {"id": "6774568661", "title": "Alligatooor - Single", "release_date": "2026-06-19", "barcode": "820233492904"},
@@ -16671,7 +16677,6 @@
             {"id": "5puThxD6C4mmmahSedyiGd", "title": "Abenteuer Weltall", "release_date": "2023-02-27", "barcode": "4064946161641"},
             {"id": "3kTg3tVI09SKqffmCoCPOz", "title": "Summ, Summ, Summ! - Die beliebtesten Schlaflieder Vol. 2", "release_date": "2023-05-19", "barcode": "4029759183464"},
             {"id": "30USqal63wYX00fR7mUzGF", "title": "Tanzen und springen", "release_date": "2023-07-14", "barcode": "4064946208797"},
-            {"id": "3nftnFUhYkshVO8VIvoWy1", "title": "Unsere Stadt spricht alle Sprachen", "release_date": "2023-11-17", "barcode": "4066878005277"},
             {"id": "1pZ8L9tUqDMJ813V5GKJ3c", "title": "Fühl dich frei", "release_date": "2024-02-26", "barcode": "4064946295148"},
             {"id": "0GUaZAZebsTIb4TMN4Pgtv", "title": "Summ, Summ, Summ! - Die beliebtesten Schlaflieder, Vol. 3", "release_date": "2024-05-17", "barcode": "4029759197997"},
             {"id": "6rsevZUG4O9MfQwOaGjbMR", "title": "Mit der Bahn", "release_date": "2024-08-02", "barcode": "4029759201359"},
@@ -23194,6 +23199,7 @@
         "spotify": {
           "artist_ids": ["7sRF5KPi10c3pueaKGmArz"],
           "albums": [
+            {"id": "1acH1kQRhTTKbNSWDaY09k", "title": "Mio, mein Mio. Hörbuchklassiker", "release_date": "1954", "barcode": "4066338533883"},
             {"id": "6R85JdyKuN1SwPDMnfRM8Q", "title": "Astrid Lindgren erzählt: Karlsson vom Dach", "release_date": "1955", "barcode": "4064067429590"},
             {"id": "0aoF0ZLxsdO3PGoTqAtldz", "title": "Karlsson geht zur Geburtstagsfeier", "release_date": "1955", "barcode": "4066338971722"},
             {"id": "0Zlzie7V9eAE3veEIqjUUf", "title": "Karlsson vom Dach 1", "release_date": "1955", "barcode": "4064067428555"},
