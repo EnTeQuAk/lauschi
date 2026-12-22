@@ -4734,8 +4734,7 @@
       "aliases": ["Hanni & Nanni"],
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:19:38.016580+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:19:38.016580+00:00", "label": "klassik", "release_date_range": "1972-2024"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:19:38.016580+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:19:38.016580+00:00", "label": "neue_abenteuer", "release_date_range": "2025-"}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:19:38.016580+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:19:38.016580+00:00", "label": "klassik", "release_date_range": "1972-2024"}
         ]
       }
     },
@@ -4814,21 +4813,6 @@
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:20:48.585232+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:20:48.585232+00:00", "label": "original", "release_date_range": "1994-1999"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:20:48.585232+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:20:48.585232+00:00", "label": "continuation", "release_date_range": "2005-2013"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:20:48.585232+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:20:48.585232+00:00", "label": "modern", "release_date_range": "2018-"}
-        ],
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-24T12:45:47.846957+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-24T12:45:47.846957+00:00", "number": 25, "range_end": null, "reason": "Episode 25 not released or missing from catalog. Series jumps from episode 24 (2022) to episode 26 (modern era)."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T09:35:06.380479+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T09:35:06.380479+00:00", "number": 26, "range_end": null, "reason": "RETRACTED - episode 26 exists as 'Hexe Lilli und die Zaubernacht im Kindergarten' (2012), a standard double-story Hexe Lilli release format containing two stories in one album."}
-        ],
-        "sub_series": [
-          {
-            "label": "europa_mini",
-            "album_ids": ["1055052863", "1055054537", "1055082502", "1055088464", "1061923870", "1061926033", "1ateqhraMBgvZdaYeMuIok", "23Xt15lSmNEmJVmqjOqUeQ", "2qffSlb9FcXLjuAmVmxusg", "4NHm49J138o8iOADgQfLwk", "4fAxKCklCcMxl7LAxBeGDD", "6K5a3qRU976BpPIEG9mZnb"],
-            "reason": "Labeled 'EUROPA mini'; contain two short stories in standard double-episode format; belong to a distinct product line separate from the main numbered episodes",
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-02T22:12:24.476248+00:00",
-            "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-02T22:12:24.476248+00:00"
-          }
         ]
       }
     },
@@ -6091,8 +6075,7 @@
       "episode_pattern": ["^Folge (\\d+):"],
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:27:05.624754+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-18T18:11:03.761190+00:00", "label": "tv_serie", "release_date_range": "2012-2024"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:27:05.624754+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:27:05.624754+00:00", "label": "continuation", "release_date_range": "2025-"}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:27:05.624754+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-18T18:11:03.761190+00:00", "label": "tv_serie", "release_date_range": "2012-2024"}
         ]
       },
       "aliases": ["Mia and Me – Das Original-Hörspiel zur TV-Serie"]
@@ -6538,11 +6521,7 @@
       "aliases": ["Wickie und die starken Männer"],
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:13:15.548457+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T22:59:28.669413+00:00", "label": "klassik", "release_date_range": "1974-1979"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:13:15.548457+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T08:13:15.548457+00:00", "label": "cgi_reboot", "release_date_range": "2015-2016"}
-        ],
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T22:35:37.898452+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-02T22:35:37.898452+00:00", "number": 1, "range_end": 15, "reason": "Episodes 1-15 exist as distinct story segments distributed across multi-episode compilation CD volumes. Apple Music classic-era releases contain 2-4 episodes per CD; Spotify releases are single-episode format. The 15 distinct stories ('Die Falle' through 'Das goldene Schwert') are confirmed in the reference index 'Hörspiele zur Trickfilmserie' line. No episode is truly missing from this catalog."}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:13:15.548457+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T22:59:28.669413+00:00", "label": "klassik", "release_date_range": "1974-1979"}
         ]
       }
     },
@@ -8554,14 +8533,7 @@
       "aliases": ["Biene Maja"],
       "series_facts": {
         "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:37:59.011354+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:37:59.011354+00:00", "label": "klassik", "release_date_range": "1976-1978"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:37:59.011354+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:37:59.011354+00:00", "label": "cgi_reboot", "release_date_range": "2015-2018"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:37:59.011354+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:37:59.011354+00:00", "label": "doppelfolge_cgi_nachholung", "release_date_range": "2023-2023"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:37:59.011354+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:37:59.011354+00:00", "label": "continuation_2025", "release_date_range": "2025-"}
-        ],
-        "known_gaps": [
-          {"number": 17, "range_end": null, "reason": "CGI-Reboot-Episoden 17-26 wurden physisch auf CD veroeffentlicht, sind aber auf den Streaming-Providern noch nicht verfuegbar. Die 2025-Fortsetzung hat bisher ebenfalls nur Folgen 1-16. Damit fehlt Folge 17 im globalen Serienverlauf.", "curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:07:08.890631+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-02T23:07:08.890631+00:00"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:37:59.011354+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:37:59.011354+00:00", "number": 19, "range_end": null, "reason": "CGI-Reboot-Episoden 19–26 wurden physisch auf CD veröffentlicht, sind aber auf den Streaming-Providern noch nicht verfügbar. Die 2025-Fortsetzung hat bisher (Stand Juli 2025) Folgen 1–17."}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:37:59.011354+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:37:59.011354+00:00", "label": "klassik", "release_date_range": "1976-1978"}
         ]
       }
     },
@@ -8819,18 +8791,7 @@
           ]
         }
       },
-      "episode_pattern": "^(\\d+)/Das Hörspiel zur TV-Serie$",
-      "series_facts": {
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:08:04.515114+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:08:04.515114+00:00", "number": 8, "range_end": null, "reason": "TV series episode 08 not available on Apple Music; Spotify has '08/Das Hörspiel zur TV-Serie'."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:08:04.515114+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:08:04.515114+00:00", "number": 10, "range_end": null, "reason": "TV series episode 10 not available on Apple Music; Spotify has '10/Das Hörspiel zur TV-Serie'."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:40:00.083293+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:40:00.083293+00:00", "number": 11, "range_end": null, "reason": "Gute-Nacht-Geschichten episode 11 not available on Spotify; present on Apple Music as 'Folgen 11+12' double album."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:40:00.083293+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:40:00.083293+00:00", "number": 13, "range_end": null, "reason": "Gute-Nacht-Geschichten episode 13 not available on Spotify; present on Apple Music as 'Folge 13+14' double album."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:40:00.083293+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:40:00.083293+00:00", "number": 15, "range_end": null, "reason": "Gute-Nacht-Geschichten episode 15 not available on Spotify; present on Apple Music as 'Folge 15+16' double album."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:40:00.083293+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:40:00.083293+00:00", "number": 17, "range_end": null, "reason": "Gute-Nacht-Geschichten episode 17 not available on Spotify; present on Apple Music as 'Folgen 17+18' double album."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:40:00.083293+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:40:00.083293+00:00", "number": 19, "range_end": null, "reason": "Gute-Nacht-Geschichten episode 19 not available on Spotify; present on Apple Music as 'Folge 19+20' double album."}
-        ]
-      }
+      "episode_pattern": "^(\\d+)/Das Hörspiel zur TV-Serie$"
     },
     {
       "id": "lucky_luke",
@@ -10981,27 +10942,7 @@
           ]
         }
       },
-      "episode_pattern": ["^Folge (\\d+):", "^0*(\\d+)/"],
-      "series_facts": {
-        "era_boundaries": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:45:02.561217+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-10-14T05:20:27.850900+00:00", "label": "classic", "release_date_range": "2020-2023"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:45:02.561217+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-10-14T05:20:27.850900+00:00", "label": "continuation", "release_date_range": "2023-"}
-        ],
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-02T23:45:02.561217+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-02T23:45:02.561217+00:00", "number": 32, "range_end": 43, "reason": "Episodes 32-43 not released under this artist ID; episodes 44-46 belong to the Der kleine Hui Buh crossover series"}
-        ],
-        "sub_series": [
-          {
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-02T23:45:02.561217+00:00",
-            "audited_by": "gemma4:31b",
-            "audited_at": "2026-10-14T05:20:27.850900+00:00",
-            "label": "der_kleine_hui_buh",
-            "album_ids": ["apple_music:1856157442"],
-            "reason": "Dual-artist release 'Der kleine Hui Buh & Hedda Hex'; episode 44 of the Der kleine Hui Buh series, not a Hedda Hex episode. Confirmed by RTL+, data-load.me, and mora.jp listings."
-          }
-        ]
-      }
+      "episode_pattern": ["^Folge (\\d+):", "^0*(\\d+)/"]
     },
     {
       "id": "100_wolf",
@@ -12130,6 +12071,8 @@
             {"id": "3vQTtZU5EN1ib8Q3KRjgOn", "episode": 15, "title": "Folge 15 - Rauchsignale", "release_date": "2011-03-01", "barcode": "825646295807"},
             {"id": "5p5SsVbOmcaJCFZaxOflJC", "episode": 16, "title": "Folge 16 - Nashornjägern auf der Spur", "release_date": "2011-03-01", "barcode": "825646295791"},
             {"id": "1dP1knLDuLvDaLdPwtHBXm", "episode": 17, "title": "Folge 17 - KK fischt im Internet", "release_date": "2011-03-01", "barcode": "825646295784"},
+            {"id": "4pbnqH5lWntFfE8EZLdubC", "episode": 26, "title": "Schnee auf Mallorca", "release_date": "2019-07-05", "barcode": "190295398231"},
+            {"id": "5hqpaijDgptIIO2vMxG7wM", "episode": 27, "title": "Tote trinken keine Cola", "release_date": "2019-07-05", "barcode": "190295399078"},
             {"id": "07lAvUvijAgZqYuG5k9Ra0", "title": "Kugelblitz als Weihnachtsmann", "release_date": "2018-11-16", "barcode": "190295519117"},
             {"id": "0aXrCMRvN7F2PTJZeHaQ8i", "title": "Die Nikolaus-Bande (Der Adventskalender)", "release_date": "2018-11-30", "barcode": "190295501112"},
             {"id": "3Ik8gPVRTcFU55PVMwu4sP", "title": "Der Fall Shanghai", "release_date": "2019-07-05", "barcode": "190295398293"},
@@ -12138,9 +12081,11 @@
             {"id": "4N77PwFUHPIE6qKoZwvq1C", "title": "Das Geheimnis von Spooky Hill", "release_date": "2022-09-16", "barcode": "5054197918056"},
             {"id": "1w11l4b6TBgDj1cx8pstmY", "title": "Auf Gaunerjagd durch Deutschland", "release_date": "2023-08-04", "barcode": "5054197918216"},
             {"id": "5e0OYpymgepB33NPactKvp", "title": "Unter Hochspannung", "release_date": "2023-10-20", "barcode": "5054197918209"},
+            {"id": "2Bu2rFSmXlRnT2Ux6ChQWM", "title": "Das Geheimnis der gefiederten Schlange", "release_date": "2024-01-19", "barcode": "5054197956195"},
             {"id": "00l4724PhRgQfkoCgSYmNr", "title": "Der Fall Giftnudel", "release_date": "2024-04-05", "barcode": "5021732267306"},
             {"id": "4UtKU8tIOdxpr5LtybPQAm", "title": "Der Fall Kiwi", "release_date": "2024-07-05", "barcode": "4033694140840"},
             {"id": "3PwPv84ivTvcy0kHxLG3ae", "title": "Die Akte 2013", "release_date": "2024-09-20", "barcode": "4033694140857"},
+            {"id": "42RwFcOdxyKgDMabNWOLlL", "title": "Die Moskito-Bande", "release_date": "2024-11-22", "barcode": "4033694140864"},
             {"id": "3nX9eDNwNKTmtdea4QIHUw", "title": "Der Fall Rhinozeros", "release_date": "2025-05-30", "barcode": "4033694140871"},
             {"id": "5lxI2ZoC7FpkDyASfnhaU1", "title": "Piraten der Wüste", "release_date": "2025-09-05", "barcode": "4033694140888"},
             {"id": "55ITdCmKdzpL23deLCSwFB", "title": "Alarm in Windhuk", "release_date": "2025-10-24", "barcode": "4033694140895"},
@@ -12168,6 +12113,8 @@
             {"id": "1038198000", "episode": 15, "title": "Folge 15 - Rauchsignale", "release_date": "2011-03-01", "barcode": "825646295807"},
             {"id": "1038148406", "episode": 16, "title": "Folge 16 - Nashornjägern auf der Spur", "release_date": "2011-03-01", "barcode": "825646295791"},
             {"id": "1038102410", "episode": 17, "title": "Folge 17 - KK fischt im Internet", "release_date": "2011-03-01", "barcode": "825646295784"},
+            {"id": "1469411461", "episode": 26, "title": "Schnee auf Mallorca", "release_date": "2011-03-01", "barcode": "190295398231"},
+            {"id": "1469412048", "episode": 27, "title": "Folge 27: Tote trinken keine Cola", "release_date": "2011-03-01", "barcode": "190295399078"},
             {"id": "1441548959", "title": "Kugelblitz als Weihnachtsmann", "release_date": "2018-11-16", "barcode": "190295519117"},
             {"id": "1444770143", "title": "Die Nikolaus-Bande (Der Adventskalender)", "release_date": "2018-11-30", "barcode": "190295501112"},
             {"id": "1469398547", "title": "Der Fall Shanghai", "release_date": "2019-07-05", "barcode": "190295398293"},
@@ -12176,9 +12123,11 @@
             {"id": "1642733591", "title": "Das Geheimnis von Spooky Hill", "release_date": "2022-09-16", "barcode": "5054197340482"},
             {"id": "1700490614", "title": "Auf Gaunerjagd durch Deutschland", "release_date": "2023-08-04", "barcode": "5054197767975"},
             {"id": "1712618196", "title": "Unter Hochspannung", "release_date": "2023-10-20", "barcode": "5054197866036"},
+            {"id": "1725822300", "title": "Das Geheimnis der gefiederten Schlange", "release_date": "2024-01-19", "barcode": "5054197956195"},
             {"id": "1738286314", "title": "Der Fall Giftnudel", "release_date": "2024-04-05", "barcode": "5021732266958"},
             {"id": "1754561645", "title": "Der Fall Kiwi", "release_date": "2024-07-05", "barcode": "4033694440841"},
             {"id": "1764108202", "title": "Die Akte 2013", "release_date": "2024-09-20", "barcode": "4033694440858"},
+            {"id": "1778473304", "title": "Die Moskito-Bande", "release_date": "2024-11-22", "barcode": "4033694440865"},
             {"id": "1809041512", "title": "Der Fall Rhinozeros", "release_date": "2025-05-30", "barcode": "4033694440872"},
             {"id": "1830366763", "title": "Piraten der Wüste", "release_date": "2025-09-05", "barcode": "4033694440889"},
             {"id": "1836984983", "title": "Alarm in Windhuk", "release_date": "2025-10-24", "barcode": "4033694440896"},
@@ -12191,17 +12140,6 @@
       "series_facts": {
         "era_boundaries": [
           {"curated_by": "curate", "curated_at": "2026-11-29T22:45:00.411950+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:13:35.882417+00:00", "label": "klassik", "release_date_range": "2011-2011"}
-        ],
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 18, "range_end": null, "reason": "Episode 18 not available in current streaming catalogs; series has ~36 total episodes but only 1-17 and 27+ appear digitally"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 19, "range_end": null, "reason": "Episode 19 not available in current streaming catalogs"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 20, "range_end": null, "reason": "Episode 20 not available in current streaming catalogs"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 21, "range_end": null, "reason": "Episode 21 not available in current streaming catalogs"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 22, "range_end": null, "reason": "Episode 22 not available in current streaming catalogs"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 23, "range_end": null, "reason": "Episode 23 not available in current streaming catalogs"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 24, "range_end": null, "reason": "Episode 24 not available in current streaming catalogs"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 25, "range_end": null, "reason": "Episode 25 not available in current streaming catalogs"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T09:35:08.295448+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T09:35:08.295448+00:00", "number": 26, "range_end": null, "reason": "Episode 26 not available in current streaming catalogs"}
         ]
       },
       "aliases": ["Kugelblitz"]
@@ -12227,17 +12165,11 @@
             {"id": "6gyX2J0WzSu1o4qFfeSIzf", "title": "Ein Eisbär kriegt keine kalten Füße [Liliane Susewind (Ungekürzte Lesung)]", "release_date": "2016-10-27", "barcode": "4066004061337"},
             {"id": "4QtkWz0mnCqIK4X3AqUkKE", "title": "Giraffen übersieht man nicht [Liliane Susewind (Ungekürzte Lesung)]", "release_date": "2017-10-05", "barcode": "4066004062488"},
             {"id": "6smSde7bqfWEvSU42txaUl", "title": "Liliane Susewind, Ein Seehund taucht ab (Ungekürzte Lesung)", "release_date": "2019-11-27", "barcode": "4066004069661"},
-            {"id": "3iW99GOuGqmqVrwXNJL56G", "title": "Meine lustigsten Tierwitze [Liliane Susewind (Ungekürzte Lesung)]", "release_date": "2020-04-29", "barcode": "4066004091112"},
-            {"id": "6aiLtryPHEqFqS0cdrZBKq", "title": "Liliane Susewind - Eine Freundin für den Fuchs [Liliane Susewind ab 4, Band 14 (Ungekürzte Lesung)]", "release_date": "2021-08-25", "barcode": "9783732442614"}
+            {"id": "3iW99GOuGqmqVrwXNJL56G", "title": "Meine lustigsten Tierwitze [Liliane Susewind (Ungekürzte Lesung)]", "release_date": "2020-04-29", "barcode": "4066004091112"}
           ]
         }
       },
-      "content_type": "audiobook",
-      "series_facts": {
-        "known_gaps": [
-          {"curated_by": "unknown", "curated_at": null, "audited_by": "minimax-m2.7", "audited_at": "2026-06-11T07:26:35.242170+00:00", "number": 1, "range_end": 10, "reason": "Bands 1-10 (2008-2014 era) are not in the Spotify catalog; likely out of print or not licensed for streaming."}
-        ]
-      }
+      "content_type": "audiobook"
     },
     {
       "id": "loewenzahn",
@@ -12925,6 +12857,7 @@
             {"id": "5LgZKGvsb7Z4j4tdPcHnK8", "title": "Hörspiel-Special: Viktoria und Sarina auf dem Martinshof", "release_date": "2019-11-22", "barcode": "190295329433"},
             {"id": "08uZrNQB3wimWcwVIZCD15", "title": "Getrennt auf heißer Spur! (Hörspiel-Special)", "release_date": "2021-08-06", "barcode": "4033694010884"},
             {"id": "17mtkNCWhxF2EMmLwmQ4Ed", "title": "Hella in Falkenstein (Hörspiel-Special)", "release_date": "2026-09-11", "barcode": "4033694724446"},
+            {"id": "2kGZbKWqDZmJHyxIbU9p6O", "title": "Die Schmugglerpferde / Das Schlossfest (Hörspiele zur TV-Serie)", "release_date": "2026-09-25", "barcode": "1200214962098"},
             {"id": "5j0xsSAUkcisivseOpw4Ak", "title": "Die geheimnisvolle Statue / Der Hundedieb (Hörspiele zur TV-Serie)", "release_date": "2026-10-30", "barcode": "4033694146194"}
           ]
         },
@@ -13062,6 +12995,7 @@
             {"id": "1483474819", "title": "Viktoria und Sarina auf dem Martinshof", "release_date": "2019-11-22", "barcode": "190295329433"},
             {"id": "1577225954", "title": "Getrennt auf heißer Spur! (Hörspiel-Special)", "release_date": "2021-08-06", "barcode": "190296527715"},
             {"id": "6790411017", "title": "Hella in Falkenstein (Hörspiel-Special)", "release_date": "2026-09-11", "barcode": "4033694424445"},
+            {"id": "6807597470", "title": "Die Schmugglerpferde / Das Schlossfest (Hörspiele zur TV-Serie)", "release_date": "2026-09-25", "barcode": "4033694446188"},
             {"id": "6815811084", "title": "Die geheimnisvolle Statue / Der Hundedieb (Hörspiele zur TV-Serie)", "release_date": "2026-10-30", "barcode": "4033694446195"}
           ]
         }
@@ -13757,8 +13691,10 @@
             {"id": "1686261888", "title": "Endlich Ferien 5: Benni und Henrietta", "release_date": "2020-06-05", "barcode": "4064066595074"},
             {"id": "6827935799", "title": "Eingeschneit! Ein Winterabenteuer", "release_date": "2020-10-23", "barcode": "4071576103231"},
             {"id": "1686281064", "title": "Endlich Ferien 6: Hatice und Mette-Maja", "release_date": "2021-05-28", "barcode": "4064066983536"},
+            {"id": "1582862096", "title": "Die Schule der magischen Tiere - Hörspiel zum Film", "release_date": "2021-09-17", "barcode": "4066338232663"},
             {"id": "1686207054", "title": "Endlich Ferien 7: Max und Muriel", "release_date": "2022-06-24", "barcode": "4066338973399"},
             {"id": "1642750282", "title": "Die Schule der magischen Tiere 2 - Hörspiel zum Film", "release_date": "2022-09-23", "barcode": "4066339201675"},
+            {"id": "1683774080", "title": "Die Schule der magischen Tiere - Hörspiele: Witze!", "release_date": "2023-05-29", "barcode": "4066339727731"},
             {"id": "1689357610", "title": "Endlich Ferien 8: Franka & Cooper", "release_date": "2023-06-09", "barcode": "4066339779822"},
             {"id": "1761360366", "title": "Endlich Ferien 09: Elisa und Silber", "release_date": "2024-08-23", "barcode": "4099995642544"},
             {"id": "1769665977", "title": "Die Schule der magischen Tiere 3 - Hörspiel zum Kinofilm", "release_date": "2024-09-27", "barcode": "4099995853629"},
@@ -13766,13 +13702,9 @@
           ]
         }
       },
-      "episode_pattern": ["^Die Schule der magischen Tiere (\\d+):", "^(\\d+):"],
+      "episode_pattern": "^(\\d+):",
       "aliases": ["Die Schule der magischen Tiere - Hörspiele"],
       "series_facts": {
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-01T05:35:54.484526+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-01T05:35:54.484526+00:00", "number": 17, "range_end": null, "reason": "Main series paused after episode 16 (Dec 2025). Episode 17 not yet published."},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-01T05:35:54.484526+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-12-19T22:14:48.610539+00:00", "number": 18, "range_end": null, "reason": "Main series paused after episode 16 (Dec 2025). Episode 18 not yet published."}
-        ],
         "sub_series": [
           {
             "curated_by": "minimax-m2.7",
@@ -13814,6 +13746,7 @@
             {"id": "1SNAih5cZ1toqZNL1RwXlR", "title": "Oh Yeah!", "release_date": "2021-01-22", "barcode": "00602508946745"},
             {"id": "21iU8QtgINaMWyCLZGX9Mq", "title": "Boom Schakkalakka", "release_date": "2022-08-26", "barcode": "00602445300594"},
             {"id": "4hK6J6iIMycjyz1tXNCpKd", "title": "Dikka & Freunde: Kool Savas, LEA, Nico Santos und Co", "release_date": "2023-07-17", "barcode": "00602458236224"},
+            {"id": "7AjBtdHDEo6GxvItm9cacY", "title": "Astronaut", "release_date": "2023-08-11", "barcode": "00602458351835"},
             {"id": "4OnFkDmo8HQDoUxaL2zqHe", "title": "Auf die Plätzchen, Fertig, Los", "release_date": "2023-10-20", "barcode": "00602458716351"},
             {"id": "5zWifkkpJ1HuwGAQHCSy91", "title": "Alle Jahre wieder", "release_date": "2023-11-17", "barcode": "00602458866629"},
             {"id": "6ILvPb488BXvahK3GFY8Nf", "title": "Lasst uns frech und munter sein EP", "release_date": "2023-11-24", "barcode": "00602458787061"},
@@ -13825,6 +13758,7 @@
             {"id": "6CYKR3TwmkV5vHSGVOWpYl", "title": "Der tollste Tag deines Lebens", "release_date": "2024-05-10", "barcode": "00602465770216"},
             {"id": "6FkY1IX9ZDoO7mIIGmcAfy", "title": "Die tollsten Tage mit DIKKA", "release_date": "2024-05-17", "barcode": "00602458853346"},
             {"id": "63ThtvQO6K2GfOZp0pRy6u", "title": "Badewannensong", "release_date": "2024-07-26", "barcode": "00602468085386"},
+            {"id": "0tjFugr3lvDchnY359nQhb", "title": "Wenn ich groß bin", "release_date": "2024-09-27", "barcode": "00602475204695"},
             {"id": "5sVGQ575arA1rGe3arh87N", "title": "Ich bin Ich", "release_date": "2025-06-06", "barcode": "00602478288937"},
             {"id": "5B1NvoguoTzfsgBkAktnrn", "title": "BOAH ist das krass", "release_date": "2025-06-13", "barcode": "00602478608964"},
             {"id": "1L0Ze9NOsgxd6UXttCQaoo", "title": "Feliz na wie geht's", "release_date": "2025-11-28", "barcode": "00602475667506"},
@@ -14332,6 +14266,7 @@
             {"id": "1801167767", "episode": 15, "title": "Folge 15: Das Schatten-Monster - EP", "release_date": "2025-03-14", "barcode": "4069828224216"},
             {"id": "1801166979", "episode": 16, "title": "Folge 16: Didis Lieblingsspielzeug - EP", "release_date": "2025-03-14", "barcode": "4069828224223"},
             {"id": "1801168738", "episode": 17, "title": "Folge 17: Igitt, Gemüse! - EP", "release_date": "2025-03-14", "barcode": "4069828224254"},
+            {"id": "1801166092", "episode": 18, "title": "Folge 18: Die Übernachtungsparty - EP", "release_date": "2025-03-14", "barcode": "4069828224261"},
             {"id": "1801167761", "episode": 19, "title": "Folge 19: Papas Werkstatt - EP", "release_date": "2025-03-14", "barcode": "4069828224278"},
             {"id": "1801167208", "episode": 20, "title": "Folge 20: Wo ist Teddy? - EP", "release_date": "2025-03-14", "barcode": "4069828224292"},
             {"id": "1802173751", "episode": 21, "title": "Folge 21: Für immer wütend! - EP", "release_date": "2025-03-14", "barcode": "4069828240445"},
@@ -14450,14 +14385,16 @@
           "albums": [
             {"id": "4fCHEnxwC4DS5YishS2pcW", "title": "Hurra Kinderlieder 1", "release_date": "2018-09-28", "barcode": "00602567768876"},
             {"id": "4n0pHmPfqGjnYUjmUdWZU0", "title": "Hurra Kinderlieder 2", "release_date": "2020-08-28", "barcode": "00602507153397"},
+            {"id": "7dCnggq8AckZnwp9D3t2PB", "title": "Hacki Backi - Das Musik-Hörspiel", "release_date": "2021-10-29", "barcode": "00602435752952"},
+            {"id": "6zQF61d9Fk5ddxDFw1s0ed", "title": "Mitmachlieder - Hurra Kinderlieder zum Spielen", "release_date": "2023-03-08", "barcode": "00602455462534"},
+            {"id": "15eRXxJJKKutz5EAqujF5L", "title": "Tierlieder - Hurra Kinderlieder Tiere", "release_date": "2023-03-14", "barcode": "00602455462565"},
+            {"id": "3te9sStbKKLYRDSYVNhNkS", "title": "Kinderdisco - Hurra Kinderlieder Party", "release_date": "2023-03-21", "barcode": "00602455462596"},
             {"id": "2HYGqcoIqREJqgyVDfQGRC", "title": "Hurra Kinderlieder 3", "release_date": "2023-05-26", "barcode": "00602455753175"},
-            {"id": "7HlcptobbKxVleqE7lX99b", "title": "Die singenden Plätzchen (Schiebt uns bitte in den Ofen)", "release_date": "2023-10-13", "barcode": "00602458675108"},
-            {"id": "71pCL0AA4p26NLOcmEkhM6", "title": "Weihnachtsessen", "release_date": "2023-11-10", "barcode": "00602458800524"},
-            {"id": "0OYR9lGQ4aQoHj6hjThUDV", "title": "Nikomaus", "release_date": "2023-11-24", "barcode": "00602458778182"},
-            {"id": "3hqgHx7opXdfxOXZLN56LN", "title": "Wunschzettel Wahnsinn", "release_date": "2023-12-08", "barcode": "00602458848403"},
-            {"id": "10qK1YnXMAQ4qj9K9elXQH", "title": "Schlittenfahren", "release_date": "2023-12-15", "barcode": "00602458970043"},
+            {"id": "67VCQrJ6X4bBFdWmtLPbEV", "title": "Spiellieder Hurra Kinderlieder", "release_date": "2023-08-04", "barcode": "00602458311457"},
+            {"id": "4gRLvWnwxJygutgKefnPrS", "title": "Lernlieder Hurra Kinderlieder", "release_date": "2023-09-01", "barcode": "00602458311532"},
             {"id": "1I1FgNAPRD5kESXBSove3c", "title": "He du freche Schlange", "release_date": "2024-04-19", "barcode": "00602465574388"},
             {"id": "4GBDXLj4EXQqYrWhNRDhwJ", "title": "Sei nett zu den Tieren", "release_date": "2024-10-18", "barcode": "00602475326465"},
+            {"id": "5CWSXjCYnsQSCDdXFVAruS", "title": "Hurra Kinderlieder Weihnachten", "release_date": "2024-12-06", "barcode": "00602475651826"},
             {"id": "5FvkmJZQpCvKpIbxchEwxh", "title": "O O Osterhasen", "release_date": "2025-03-21", "barcode": "00602478019883"},
             {"id": "1fD9HTQ71JIphiuaUwnDBn", "title": "Super Weihnachtsmann", "release_date": "2025-12-05", "barcode": "00199957093132"},
             {"id": "5PYlqWXnevZKOGTP2x9Bn0", "title": "Gute Laune Kinderparty", "release_date": "2026-05-08", "barcode": "00199957968423"},
@@ -14474,6 +14411,7 @@
           "albums": [
             {"id": "1432797141", "title": "Hurra Kinderlieder 1", "release_date": "2018-09-28", "barcode": "00602567768876"},
             {"id": "1527673339", "title": "Hurra Kinderlieder 2", "release_date": "2020-08-28", "barcode": "00602507153397"},
+            {"id": "1589949686", "title": "Hacki Backi - Das Musik-Hörspiel", "release_date": "2021-10-29", "barcode": "00602435752952"},
             {"id": "1673865109", "title": "Mitmachlieder - Hurra Kinderlieder zum Spielen", "release_date": "2023-03-08", "barcode": "00602455462534"},
             {"id": "1674684431", "title": "Tierlieder - Hurra Kinderlieder Tiere", "release_date": "2023-03-14", "barcode": "00602455462565"},
             {"id": "1676144068", "title": "Kinderdisco - Hurra Kinderlieder Party", "release_date": "2023-03-21", "barcode": "00602455462596"},
@@ -14497,9 +14435,6 @@
       },
       "content_type": "music",
       "series_facts": {
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T19:13:51.111548+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T19:13:51.111548+00:00", "number": 4, "range_end": null, "reason": "No album titled 'Hurra Kinderlieder 4' found across Spotify or Apple Music; numbered sequence jumps from 3 (2023) with no successor as of 2026-05-29 data snapshot."}
-        ],
         "sub_series": [
           {
             "curated_by": "minimax-m2.7",
@@ -16049,7 +15984,6 @@
             {"id": "0qxoimCF3mt2tLDtHX96bZ", "title": "Hupp Tsching PAU!", "release_date": "1995-03-23", "barcode": "9783732445073"},
             {"id": "7HGzIi3sGrrFQVRI6nDDO5", "title": "Der Elefant", "release_date": "1996-09-27", "barcode": "9783732445660"},
             {"id": "6ss0OSP0GvJYm6JwvyeoGG", "title": "Kleine Hexe Luzi Lindwurm - Hexen-, Riesen-, Drachenlieder", "release_date": "1998-09-17", "barcode": "9783732445264"},
-            {"id": "5iTsQRKVvtPHIuTeIrZT1V", "title": "Endlich ist er da", "release_date": "1999-01-11", "barcode": "4064946114432"},
             {"id": "6At2D64cCtuwymOUmGy6DK", "title": "Anne Kaffeekanne - 12 Lieder zum Singen, Spielen und Tanzen", "release_date": "2000-01-01", "barcode": "9783732445677"},
             {"id": "4mM7tLeID7J7ZkreUVQBQC", "title": "Gehupft wie gesprungen", "release_date": "2000-01-01", "barcode": "9783732445202"},
             {"id": "3Dy9HqwqNsiQncsyWhO63i", "title": "In meinem Weihnachtswinterwald", "release_date": "2003-08-11", "barcode": "9783732445349"},
@@ -16061,9 +15995,8 @@
             {"id": "0TknSL5OZVl6o3OMiAQhzM", "title": "Zauberhände - Beruhigende und bewegende Lieder", "release_date": "2010-07-26", "barcode": "9783732445226"},
             {"id": "73KtajSW18Hvcm0W2v6RcT", "title": "Tiger Oma Samurai", "release_date": "2010-08-01", "barcode": "9783732445615"},
             {"id": "0B4A42sccuYXzlitOw9m1K", "title": "Singen - das geht so!", "release_date": "2011-06-15", "barcode": "9783732445219"},
-            {"id": "3UV82hjayq4uRGUkBbV8ti", "title": "Kommt ein Vogel geflogen. - Beliebte Kinderlieder zum Mitsingen, Spielen und Tanzen", "release_date": "2012-03-06", "barcode": "4064066891282"},
             {"id": "5cH2iiLekaToiIoyeJOq5n", "title": "Die 100 schönsten Lieder von Fredrik Vahle", "release_date": "2012-05-01", "barcode": "9783732445998"},
-            {"id": "2RyFc2NFkGlJ2k6uSM9uvY", "title": "Auf der Mauer, auf der Lauer ...", "release_date": "2013-07-16", "barcode": "4064066970857"},
+            {"id": "63fy22XNaOB32yFiDuNEx2", "title": "Fischbrötchen - Aus dem Leben einer naseweisen Schildkröte", "release_date": "2014-04-01", "barcode": "9783732445141"},
             {"id": "4Z58PPLfqHUXrx50aMvez4", "title": "Durch den Wald", "release_date": "2014-12-15", "barcode": "9783732445011"},
             {"id": "5A2csX4mwoQ5PhFgzNoi01", "title": "Lilo Lausch läuft leise", "release_date": "2015-10-22", "barcode": "9783732447077"},
             {"id": "3gVx2fI6Qv7NzoNby3t6Fy", "title": "Weihnachtsfreude Glitzerschnee", "release_date": "2017-09-21", "barcode": "9783732448975"},
@@ -16098,6 +16031,7 @@
             {"id": "1511557474", "title": "Tiger Oma Samurai", "release_date": "2010-08-01", "barcode": "9783732445615"},
             {"id": "1368449765", "title": "Singen - das geht so!", "release_date": "2011-06-15", "barcode": "9783732445219"},
             {"id": "1622352588", "title": "Die 100 schönsten Lieder von Fredrik Vahle", "release_date": "2012-05-01", "barcode": "9783732445998"},
+            {"id": "1622351622", "title": "Fischbrötchen - Aus dem Leben einer naseweisen Schildkröte", "release_date": "2014-04-01", "barcode": "9783732445141"},
             {"id": "1615570248", "title": "Durch den Wald", "release_date": "2014-12-15", "barcode": "9783732445011"},
             {"id": "1085493955", "title": "Lilo Lausch läuft leise", "release_date": "2015-10-22", "barcode": "9783732447077"},
             {"id": "1615570322", "title": "Weihnachtsfreude Glitzerschnee", "release_date": "2017-09-21", "barcode": "9783732448975"},
@@ -17579,6 +17513,7 @@
           "albums": [
             {"id": "76vW9dCZzixuVIwW1NZtom", "title": "Peter und der Wolf", "release_date": "2001-03-01", "barcode": "4064066967147"},
             {"id": "07iwFm7WF73lUnYA4LoHSi", "title": "Nightmusic and Magic Flute. Mozart for Children", "release_date": "2006-01-29", "barcode": "4066338406729"},
+            {"id": "6QdRE2nacEKsBdHWhIS4ah", "title": "Haydn-Hits für Kinder", "release_date": "2009-02-26", "barcode": "4066338406620"},
             {"id": "48bgqInPzZtYwbPuPtGVPA", "title": "The Four Seasons. Vivaldi for Children (A Concert with Birdsong, Thunder and Sleeping Shepherds for People Aged 5 and Above)", "release_date": "2010-01-28", "barcode": "4066338406866"},
             {"id": "4EA35UoUnOvVsgtqDCxEWk", "title": "Klezmer für Kinder (Ein Konzert zum Mitsingen, Mittanzen und Mitfeiern)", "release_date": "2011", "barcode": "4064066980283"},
             {"id": "0wkPcWDf0QjOWrpSRZQwSP", "title": "Walzerschritt und Polkahit (Johann Strauß für Kinder)", "release_date": "2011-07-23", "barcode": "4064066827366"},
@@ -17590,6 +17525,8 @@
             {"id": "4zgMfrkQMZLDXAp6TI8yxT", "title": "Geburtstagskonzert für die Prinzessin (Barockmusik für Kinder von Bach, Händel, Purcell u.a.)", "release_date": "2014-02-21", "barcode": "4064066825416"},
             {"id": "3UV19eFAwqKAFFvXmfBxTv", "title": "Mit Ketchup und Pommes Frites (Blues, Rock, Boogie, Rag, Jazz und Gospel)", "release_date": "2014-07-24", "barcode": "4064066982232"},
             {"id": "6sU6QEXVaPwLsAhPWoF8Qa", "title": "Bombo, Poncho und Gitarre", "release_date": "2015-01-23", "barcode": "4064066825447"},
+            {"id": "1hZ76veDARauoNTgFPZy7Q", "title": "Hummelflug und Bärentanz (Die schönsten Tiermotive der klassischen Musik)", "release_date": "2015-08-21", "barcode": "4064066980153"},
+            {"id": "2cINlxj85n0SFNvnudTo2G", "title": "Klassik-Hits zum Träumen (Murmels kleine Nachtmusik)", "release_date": "2015-08-21", "barcode": "4064066980245"},
             {"id": "4aadJBnWOhES0BsJW96rHl", "title": "Hänsel und Gretel (Nach der Oper von Engelbert Humperdinck)", "release_date": "2016-09-23", "barcode": "4064066827410"},
             {"id": "29XeJ5uLiSfBaeUcdgtPJP", "title": "Filipp Frosch und das Geheimnis des Wassers (Ein musikalisches Entdeckungs-Hörspiel rund um den Wasserkreislauf)", "release_date": "2017-01-13", "barcode": "4064067778605"},
             {"id": "30eBUKcRSmVqjZ3TClUBHZ", "title": "Blockflöten-Hits für Kinder", "release_date": "2018-03-09", "barcode": "4064066825454"},
@@ -17603,6 +17540,9 @@
             {"id": "4VMOEXisQIPTM2sioVFNm4", "title": "Dornröschen. Ballett von Peter Iljitsch Tschaikowski", "release_date": "2021-10-20", "barcode": "4066338335289"},
             {"id": "5kn9X3gQjbfRBXsL527CDN", "title": "Walzerschritt und Polkahit. Johann Strauß für Kinder", "release_date": "2024-10-09", "barcode": "4099995791150"},
             {"id": "51YdrAfOpbX2SRGv0jEm30", "title": "Die Bremer Stadtmusikanten (Das Märchen der Brüder Grimm zur Musik von Erke Duit)", "release_date": "2025-08-01", "barcode": "4069828702097"},
+            {"id": "6eM4SdDdETgMHJArqP4sOL", "title": "Die vier Jahreszeiten (Eine Geschichte zur Musik von Antonio Vivaldi)", "release_date": "2025-08-01", "barcode": "4069828702035"},
+            {"id": "7yTa3EOYQu0PJlp0scPAEk", "title": "Herr Beethoven macht Musik", "release_date": "2025-08-01", "barcode": "4069828702073"},
+            {"id": "3f2ZrKxah8H1pqCIBVezdq", "title": "Herr Mozart macht Musik", "release_date": "2025-08-01", "barcode": "4069828702059"},
             {"id": "0UoLxo3Or8lAaj0ktNZ9E5", "title": "Karneval der Tiere", "release_date": "2025-08-01", "barcode": "4069828702011"}
           ]
         },
@@ -17634,6 +17574,10 @@
             {"id": "1867484248", "title": "Dornröschen. Ballett von Peter Iljitsch Tschaikowski", "release_date": "2021-10-20", "barcode": "4066338335289"},
             {"id": "1865192667", "title": "Klassik für kleine Ohren. Von Bach bis Mozart", "release_date": "2022-09-21", "barcode": "4066339480469"},
             {"id": "1870573999", "title": "Walzerschritt und Polkahit. Johann Strauß für Kinder", "release_date": "2024-10-09", "barcode": "4099995791150"},
+            {"id": "1828602203", "title": "Die Bremer Stadtmusikanten", "release_date": "2025-08-01", "barcode": "4069828702080"},
+            {"id": "1828601366", "title": "Die vier Jahreszeiten", "release_date": "2025-08-01", "barcode": "4069828702028"},
+            {"id": "1828901103", "title": "Herr Beethoven macht Musik", "release_date": "2025-08-01", "barcode": "4069828702066"},
+            {"id": "1828602131", "title": "Herr Mozart macht Musik", "release_date": "2025-08-01", "barcode": "4069828702042"},
             {"id": "1828602195", "title": "Karneval der Tiere", "release_date": "2025-08-01", "barcode": "4069828702004"}
           ]
         }
@@ -17643,18 +17587,6 @@
         "era_boundaries": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:33:19.924677+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-10-14T05:20:23.971244+00:00", "label": "hoerspiel_jumbo_era", "release_date_range": "2001-2021"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:33:19.924677+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-10-14T05:20:23.971244+00:00", "label": "kapitel_format", "release_date_range": "2025-"}
-        ],
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 1, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 2, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 3, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 4, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 5, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 6, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 7, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 8, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 9, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T10:13:55.576495+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T10:13:55.576495+00:00", "number": 10, "range_end": null, "reason": "Series uses standalone titles - no numbered episodes to gap"}
         ]
       }
     },
@@ -17993,16 +17925,14 @@
           "artist_ids": ["2x8vG4f0HYXzMEo3xNsoiI"],
           "albums": [
             {"id": "5XuDFAJL94LuYW7JNXyFji", "title": "Die falschen Weihnachtsmänner (Der Adventskalender zum Hören)", "release_date": "2013-11-08", "barcode": "825646198054"},
-            {"id": "3XWLPwAl1wDl8vkL5BFzhi", "title": "Adventskalender: Nick, der Schlittenhund", "release_date": "2022-12-24", "barcode": "5054197430091"},
-            {"id": "2kGZbKWqDZmJHyxIbU9p6O", "title": "Die Schmugglerpferde / Das Schlossfest (Hörspiele zur TV-Serie)", "release_date": "2026-09-25", "barcode": "1200214962098"}
+            {"id": "3XWLPwAl1wDl8vkL5BFzhi", "title": "Adventskalender: Nick, der Schlittenhund", "release_date": "2022-12-24", "barcode": "5054197430091"}
           ]
         },
         "apple_music": {
           "artist_ids": ["220152697"],
           "albums": [
             {"id": "1069061899", "title": "Die falschen Weihnachtsmänner (Der Adventskalender zum Hören)", "release_date": "2013-11-08", "barcode": "825646198054"},
-            {"id": "1652303452", "title": "Adventskalender: Nick, der Schlittenhund", "release_date": "2022-11-11", "barcode": "5054197430077"},
-            {"id": "6807597470", "title": "Die Schmugglerpferde / Das Schlossfest (Hörspiele zur TV-Serie)", "release_date": "2026-09-25", "barcode": "4033694446188"}
+            {"id": "1652303452", "title": "Adventskalender: Nick, der Schlittenhund", "release_date": "2022-11-11", "barcode": "5054197430077"}
           ]
         }
       },
@@ -18544,20 +18474,6 @@
       "series_facts": {
         "era_boundaries": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T20:29:29.422290+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T20:29:29.422290+00:00", "label": "kinofilm", "release_date_range": "2012-2018"}
-        ],
-        "known_gaps": [
-          {"number": 173, "range_end": null, "reason": "Not yet released on Spotify; Apple Music has the episode as apple_music:6806319256 (pre-release, 2026-11-06). Cross-provider catalog gap.", "curated_by": "minimax-m2.7", "curated_at": "2026-10-03T02:53:36.638762+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T02:53:36.638762+00:00"}
-        ],
-        "sub_series": [
-          {
-            "label": "kinofilm",
-            "album_ids": ["1237102110", "1237104158", "1237107921", "1237110207", "1349181673", "1hM6Tv4HKwuRnGNbtN4lLz", "2akmTQWswD0lQBMedOyhUU", "3dDoz1yLMHx0n6rllLAXeV", "6DKW0i593WcqpKBl0xx2Zb", "7GgmiV6ZH3yklTQpIrgQCC"],
-            "reason": "Movie tie-in Hörspiele (Fünf Freunde 1-4 + Tal der Dinosaurier) produced 2012-2018 as audio adaptations of live-action films. Distinct era from the main episodic series. Tracks show scene-chapter structure confirming Hörspiel production style. Reference index 'Filme' line confirms brand membership.",
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-03T02:53:36.638762+00:00",
-            "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-03T02:53:36.638762+00:00"
-          }
         ]
       }
     },
@@ -18641,12 +18557,8 @@
       },
       "series_facts": {
         "era_boundaries": [
-          {"label": "klassik", "release_date_range": "1996-2015", "curated_by": "minimax-m2.7", "curated_at": "2026-10-10T12:25:12.008868+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-10T12:25:12.008868+00:00"},
-          {"label": "erstlesergeschichten_modern", "release_date_range": "2019-2021", "curated_by": "minimax-m2.7", "curated_at": "2026-10-10T12:25:12.008868+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-10T12:25:12.008868+00:00"}
-        ],
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T20:31:37.014886+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T20:31:37.014886+00:00", "number": 7, "range_end": null, "reason": "Erstlesergeschichten sub-series appears to start at Episode 8 (modern re-release of beginner reader format)"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T20:31:37.014886+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T20:31:37.014886+00:00", "number": 11, "range_end": null, "reason": "Series may have ended at Episode 10; no known Episodes 11+ in Erstlesergeschichten format"}
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-10T12:25:12.008868+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-10T12:25:12.008868+00:00", "label": "klassik", "release_date_range": "1996-2015"},
+          {"curated_by": "minimax-m2.7", "curated_at": "2026-10-10T12:25:12.008868+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-10T12:25:12.008868+00:00", "label": "erstlesergeschichten_modern", "release_date_range": "2019-2021"}
         ]
       }
     },
@@ -18794,7 +18706,6 @@
         "spotify": {
           "artist_ids": ["2c0sDbsWQXZc2Ljq735WgV"],
           "albums": [
-            {"id": "4pbnqH5lWntFfE8EZLdubC", "episode": 26, "title": "Schnee auf Mallorca", "release_date": "2019-07-05", "barcode": "190295398231"},
             {"id": "3XW5PmFIq9AhIbmXKV7Cjg", "title": "Kommissar Kugelblitz in Berlin", "release_date": "2017-01-01", "barcode": "190295569587"},
             {"id": "5boocn7mGH6zphNOLX7A61", "title": "Kommissar Kugelblitz in Wien", "release_date": "2017-01-01", "barcode": "190295569662"},
             {"id": "6jeLDNwSWLfTF3diCCTjyt", "title": "Kugelblitz in London", "release_date": "2017-01-01", "barcode": "190295569280"},
@@ -18805,19 +18716,14 @@
             {"id": "7zeUeWFJU9uanvpv0mfVUL", "title": "Kugelblitz in Barcelona", "release_date": "2017-04-28", "barcode": "190295809386"},
             {"id": "59wjR1gCmVzl44pOxhMVhM", "title": "Kugelblitz in Spanien", "release_date": "2017-04-28", "barcode": "190295809331"},
             {"id": "6hF9zznEzRkbHHgJO5KMPI", "title": "Kugelblitz in Hamburg", "release_date": "2018-11-16", "barcode": "190295519131"},
-            {"id": "5hqpaijDgptIIO2vMxG7wM", "title": "Tote trinken keine Cola", "release_date": "2019-07-05", "barcode": "190295399078"},
             {"id": "75xFoEfwSYDtjWzuViymPN", "title": "Kugelblitz in München", "release_date": "2023-01-27", "barcode": "5054197918179"},
             {"id": "3pH7UbF2X7wEctx4rg87Ft", "title": "Kugelblitz in Venedig", "release_date": "2023-04-28", "barcode": "5054197918193"},
-            {"id": "2Bu2rFSmXlRnT2Ux6ChQWM", "title": "Das Geheimnis der gefiederten Schlange", "release_date": "2024-01-19", "barcode": "5054197956195"},
-            {"id": "42RwFcOdxyKgDMabNWOLlL", "title": "Die Moskito-Bande", "release_date": "2024-11-22", "barcode": "4033694140864"},
             {"id": "4ztLbXeJM2OMraKegwvdRE", "title": "in Istanbul", "release_date": "2026-05-15", "barcode": "4033694140901"}
           ]
         },
         "apple_music": {
           "artist_ids": ["161429596"],
           "albums": [
-            {"id": "1469412048", "title": "Folge 27: Tote trinken keine Cola", "release_date": "2011-03-01", "barcode": "190295399078"},
-            {"id": "1469411461", "title": "Schnee auf Mallorca", "release_date": "2011-03-01", "barcode": "190295398231"},
             {"id": "1420125083", "title": "Kommissar Kugelblitz in Berlin", "release_date": "2017-01-01", "barcode": "190295569587"},
             {"id": "1420127990", "title": "Kommissar Kugelblitz in Wien", "release_date": "2017-01-01", "barcode": "190295569662"},
             {"id": "1420033585", "title": "Kugelblitz in London", "release_date": "2017-01-01", "barcode": "190295569280"},
@@ -18830,17 +18736,9 @@
             {"id": "1441548534", "title": "Kugelblitz in Hamburg", "release_date": "2018-11-16", "barcode": "190295519131"},
             {"id": "1664517106", "title": "Kugelblitz in München", "release_date": "2023-01-27", "barcode": "5054197462955"},
             {"id": "1684691056", "title": "Kugelblitz in Venedig", "release_date": "2023-04-28", "barcode": "5054197660535"},
-            {"id": "1725822300", "title": "Das Geheimnis der gefiederten Schlange", "release_date": "2024-01-19", "barcode": "5054197956195"},
-            {"id": "1778473304", "title": "Die Moskito-Bande", "release_date": "2024-11-22", "barcode": "4033694440865"},
             {"id": "1892392893", "title": "in Istanbul", "release_date": "2026-05-15", "barcode": "4033694440902"}
           ]
         }
-      },
-      "series_facts": {
-        "known_gaps": [
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T20:37:11.308219+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T20:37:11.308219+00:00", "number": 16, "range_end": null, "reason": "Skipped in main series numbering (Folge 15 directly to 17), likely not a Städtereisen release"},
-          {"curated_by": "minimax-m2.7", "curated_at": "2026-06-17T20:37:11.308219+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-17T20:37:11.308219+00:00", "number": 25, "range_end": null, "reason": "Skipped in main series numbering (Folge 24 directly to 26), likely not a Städtereisen release"}
-        ]
       },
       "content_type": "hoerspiel"
     },
@@ -19095,6 +18993,7 @@
             {"id": "3ZHve85LhAvVCJCSh1A0d8", "title": "Ein Hase fällt nicht auf die Nase [Liliane Susewind, Band 11 (Ungekürzte Lesung)]", "release_date": "2020-03-25", "barcode": "4066004083001"},
             {"id": "6Tyx4LJvq60p3FMDVOPYry", "title": "Ein Luchs legt los [Liliane Susewind, Band 12 (Ungekürzte Lesung)]", "release_date": "2020-10-28", "barcode": "4066004071992"},
             {"id": "3C6bQ6rmbTKEoCYyQwbjMa", "title": "Ein Lämmchen im Wolfspelz [Liliane Susewind, Band 13 (Ungekürzte Lesung)]", "release_date": "2021-02-24", "barcode": "4066004201627"},
+            {"id": "6aiLtryPHEqFqS0cdrZBKq", "title": "Liliane Susewind - Eine Freundin für den Fuchs [Liliane Susewind ab 4, Band 14 (Ungekürzte Lesung)]", "release_date": "2021-08-25", "barcode": "9783732442614"},
             {"id": "5SRTvA2RJ8Dsbb5m83B69B", "title": "Liliane Susewind - Augen auf, kleine Ziege! [Liliane Susewind ab 4, Band 15 (Ungekürzte Lesung)]", "release_date": "2022-02-23", "barcode": "9783732442775"},
             {"id": "53Eow0zxQ5WrkaXlQMd7Rt", "title": "Liliane Susewind - 24 Tiere suchen ein Zuhause. Das Adventskalender-Hörbuch [Liliane Susewind ab 4, Band 16 (Ungekürzte Lesung)]", "release_date": "2022-09-28", "barcode": "9783732442904"},
             {"id": "3BCmOgDRvPbhxKrac7U8L5", "title": "Liliane Susewind - Affen können alles schaffen! [Liliane Susewind ab 4, Band 17 (Ungekürzte Lesung)]", "release_date": "2023-02-22", "barcode": "9783732443017"},
@@ -19367,14 +19266,14 @@
           "albums": [
             {"id": "1453362999", "episode": 1, "title": "Gute-Nacht-Geschichten Folgen 1+2: Die verzauberten Seerosen / Die goldene Perle, Vol. 1", "release_date": "2019-03-08", "barcode": "886447451618"},
             {"id": "1461097540", "episode": 3, "title": "Gute-Nacht-Geschichten Folge 3+4 - Tanz der Einhörner/Das verlorene Ei", "release_date": "2019-05-31", "barcode": "886447451625"},
+            {"id": "1474808673", "episode": 5, "title": "Gute-Nacht-Geschichten (Folge 3): Das liebe Gespenst / Rosinchens Lächeln", "release_date": "2019-08-23", "barcode": "886447557884"},
             {"id": "1487805330", "episode": 7, "title": "Folgen 7+8: Das Eisballett/Die goldene Brücke (Gute-'Nacht-Geschichten)", "release_date": "2019-11-29", "barcode": "886447919262"},
             {"id": "1495040591", "episode": 9, "title": "Folge 9+10: Das Bunte-Punkte-Fieber/Der Schrumpfzauber (Gute-Nacht-Geschichten)", "release_date": "2020-02-07", "barcode": "886447919279"},
             {"id": "1506192951", "episode": 11, "title": "Folgen 11+12: Die glitzernden Steine/Die Wunschfrüchte (Gute-Nacht-Geschichten)", "release_date": "2020-05-01", "barcode": "886448274025"},
             {"id": "1521434538", "episode": 13, "title": "Folge 13+14 - Der Traum der Hexe Alba/Das Lied der Delfine (Gute-Nacht-Geschichten)", "release_date": "2020-07-24", "barcode": "886448274049"},
             {"id": "1533279494", "episode": 15, "title": "Folge 15+16: In der Sternenbäckerei/Das Zirkuswunder (Gute-Nacht-Geschichten)", "release_date": "2020-10-16", "barcode": "886448274063"},
             {"id": "1547958928", "episode": 17, "title": "Folgen 17+18: Das Schmetterlingsballett/Der fliegende Teppich (Gute-Nacht-Geschichten)", "release_date": "2021-02-05", "barcode": "886448905134"},
-            {"id": "1568516370", "episode": 19, "title": "Folge 19+20: Jule und das Einhorn/Schatzsuche im Dschungel (Gute-Nacht-Geschichten)", "release_date": "2021-06-25", "barcode": "886448905141"},
-            {"id": "1474808673", "title": "Gute-Nacht-Geschichten (Folge 3): Das liebe Gespenst / Rosinchens Lächeln", "release_date": "2019-08-23", "barcode": "886447557884"}
+            {"id": "1568516370", "episode": 19, "title": "Folge 19+20: Jule und das Einhorn/Schatzsuche im Dschungel (Gute-Nacht-Geschichten)", "release_date": "2021-06-25", "barcode": "886448905141"}
           ]
         }
       },
@@ -20168,6 +20067,7 @@
         "spotify": {
           "artist_ids": ["1VORulhv2aMemo1kSvxdVX"],
           "albums": [
+            {"id": "4KQ7CvGTbdgwBJnxSFjLly", "title": "Momo", "release_date": "1975-01-01", "barcode": "4064067303715"},
             {"id": "00jYXBJOOOxN12Gk9CTvKm", "title": "Momo", "release_date": "2005", "barcode": "4064067700194"},
             {"id": "5ZSqHZinNuGiEvhRuIpTxi", "title": "Momo - Das Hörspiel", "release_date": "2023-08-30", "barcode": "4066339861831"},
             {"id": "2OJxlcuEHJOtEp0PAMDdeY", "title": "Momo – Das Hörspiel zum Kinofilm (Das Hörspiel zum Film)", "release_date": "2025-09-29", "barcode": "4069828795662"}
@@ -20181,19 +20081,6 @@
             {"id": "1837244852", "title": "Momo – Das Hörspiel zum Kinofilm (Das Hörspiel zum Film)", "release_date": "2025-09-29", "barcode": "4069828712973"}
           ]
         }
-      },
-      "series_facts": {
-        "sub_series": [
-          {
-            "label": "wrong_content_type_bucket",
-            "album_ids": [],
-            "reason": "Albums excluded by michael_ende curator under sub_series_bleed with no sub-series owner belong to michael_ende (the family root). apple_music:1686069382 'Momo' (1975, 106 chapter tracks, one narrator) was correctly excluded there as wrong_content_type (Hörbuch reading of the novel, not a dramatized Hörspiel). This Momo series correctly claims only dramatized Hörspiele.",
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-03T03:51:42.565159+00:00",
-            "audited_by": "minimax-m2.7",
-            "audited_at": "2026-10-03T03:51:42.565159+00:00"
-          }
-        ]
       }
     },
     {
@@ -21445,7 +21332,6 @@
         "spotify": {
           "artist_ids": ["5HQzBHnczgis11u7lSLVbt"],
           "albums": [
-            {"id": "7zOEj5nubbvFd780ym4Npm", "episode": 1, "title": "Drachenreiter 1", "release_date": "2013", "barcode": "4066338254085"},
             {"id": "41lsoQFkMMwIZSNzjpwXsh", "title": "Drachenreiter - Die Feder eines Greifs", "release_date": "2016-09-23", "barcode": "4260470420456"},
             {"id": "3RiJxrMS4vH97mgY9O1vwl", "title": "Drachenreiter - Die Vulkan-Mission", "release_date": "2017-10-20", "barcode": "4066004399065"},
             {"id": "4R83F6T675XJ0jczfB93am", "title": "Drachenreiter", "release_date": "2020-07-17", "barcode": "4066004236148"},
@@ -22042,19 +21928,6 @@
             {"id": "1055056779", "title": "Folge 23: Die Reise nach Mandolan", "release_date": "2007-03-31", "barcode": "886445542691"}
           ]
         }
-      },
-      "series_facts": {
-        "sub_series": [
-          {
-            "label": "klassiker",
-            "album_ids": ["1055056779", "1356622351", "4IzmCaIX0eEgRb7xsQFkfv", "7iQo6EXjMtLPorNrw2vlXW"],
-            "reason": "These albums belong to the main Hexe Lilli Klassiker line, not the Kinofilm sub-series. Per reference index: Das Buch des Drachen is in the Klassiker line; Die Reise nach Mandolan is Folge 23 of the main series.",
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-09-20T12:52:16.027759+00:00",
-            "audited_by": "minimax-m2.7",
-            "audited_at": "2026-09-20T12:52:16.027759+00:00"
-          }
-        ]
       }
     },
     {
@@ -22170,7 +22043,8 @@
             {"id": "7CDNI7CgMnR438Rrg8l2Dq", "episode": 8, "title": "Kampf um Kartoffelbrei (Special) - Teil 8: Mania greift ein", "release_date": "2025-08-08", "barcode": "4033694014080"},
             {"id": "2vS11F2lZ3gt85jebic2q6", "episode": 9, "title": "Kampf um Kartoffelbrei (Special) - Teil 9: Karla in Gefahr", "release_date": "2025-09-12", "barcode": "4033694014097"},
             {"id": "2m337lLnqHXhZZOCusT4ZX", "episode": 10, "title": "Kampf um Kartoffelbrei (Special) - Teil 10: Die verhexte Fledermaus", "release_date": "2025-10-17", "barcode": "4033694014103"},
-            {"id": "5Q1BcpSXzvQA7QIB5ff1UV", "episode": 11, "title": "Kampf um Kartoffelbrei (Special) - Teil 11: Das Hex-Duell", "release_date": "2025-11-14", "barcode": "4033694014110"}
+            {"id": "5Q1BcpSXzvQA7QIB5ff1UV", "episode": 11, "title": "Kampf um Kartoffelbrei (Special) - Teil 11: Das Hex-Duell", "release_date": "2025-11-14", "barcode": "4033694014110"},
+            {"id": "1WY5rwSQDbfHbVyeBzPYbn", "title": "Kampf um Kartoffelbrei (Special)", "release_date": "2025-12-01", "barcode": "4033694014172"}
           ]
         },
         "apple_music": {
@@ -22186,13 +22060,14 @@
             {"id": "1815272999", "episode": 8, "title": "Kampf um Kartoffelbrei (Special) - Teil 8: Mania greift ein", "release_date": "2025-08-08", "barcode": "4033694414088"},
             {"id": "1824733906", "episode": 9, "title": "Kampf um Kartoffelbrei (Special) - Teil 9: Karla in Gefahr", "release_date": "2025-09-12", "barcode": "4033694414095"},
             {"id": "1831888726", "episode": 10, "title": "Kampf um Kartoffelbrei (Special) - Teil 10: Die verhexte Fledermaus", "release_date": "2025-10-17", "barcode": "4033694414101"},
-            {"id": "1844414174", "episode": 11, "title": "Kampf um Kartoffelbrei (Special) - Teil 11: Das Hex-Duell", "release_date": "2025-11-14", "barcode": "4033694414118"}
+            {"id": "1844414174", "episode": 11, "title": "Kampf um Kartoffelbrei (Special) - Teil 11: Das Hex-Duell", "release_date": "2025-11-14", "barcode": "4033694414118"},
+            {"id": "1810660072", "title": "Kampf um Kartoffelbrei (Special)", "release_date": "2025-12-12", "barcode": "4033694428634"}
           ]
         }
       },
       "series_facts": {
         "known_gaps": [
-          {"number": 12, "range_end": null, "reason": "Not yet released on Spotify; standalone release date 2025-12-01 on Apple Music", "curated_by": "minimax-m2.7", "curated_at": "2026-10-03T08:55:56.538909+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T08:55:56.538909+00:00"}
+          {"number": 12, "range_end": null, "reason": "Teil 12 has no album of its own on either store, it is only on the collected edition.", "curated_by": "minimax-m2.7", "curated_at": "2026-10-03T08:55:56.538909+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-03T08:55:56.538909+00:00"}
         ]
       }
     },
@@ -23270,12 +23145,22 @@
         "spotify": {
           "artist_ids": ["1BElEHaU2xaZg7FOGsSird", "6wlMx6MhWCynm8yVU0K3V3"],
           "albums": [
+            {"id": "0Knp5SXB3RfeYYVKyhvZut", "title": "Die Schule der magischen Tiere 7: Wo ist Mr. M?", "release_date": "2016-04-29", "barcode": "4064067700682"},
+            {"id": "3R5QGeXiLeYbk9uD4zg12C", "title": "Die Schule der magischen Tiere - Endlich Ferien 1: Rabbat und Ida", "release_date": "2017-05-26", "barcode": "4064067704529"},
+            {"id": "0EucFZEiJuJ3psm31E6RF6", "title": "Die Schule der magischen Tiere - Endlich Ferien 2: Silas und Rick", "release_date": "2017-05-26", "barcode": "4064067704536"},
+            {"id": "0G0b3Kc6qzItvpk7TglhZD", "title": "Die Schule der magischen Tiere - Endlich Ferien 3: Henry und Leander", "release_date": "2018-05-31", "barcode": "4064067704567"},
+            {"id": "3o1rRndcuuKj3OdeS0bxeU", "title": "Die Schule der magischen Tiere - Endlich Ferien 4: Helene und Karajan", "release_date": "2019-05-31", "barcode": "4064067700521"},
+            {"id": "6vPp5wHskGPP5uVMvuvXoA", "title": "Die Schule der magischen Tiere - Endlich Ferien 5: Benni und Henrietta", "release_date": "2020-06-02", "barcode": "4064067703775"},
             {"id": "2PnEr61BvPlvOwTuXIIbLK", "title": "Die Schule der magischen Tiere Erstausstattung 11: Wilder, wilder Wald!", "release_date": "2020-12-21", "barcode": "4064067703744"},
+            {"id": "3b5wd28RfW3CwslIUBt2Q9", "title": "Die Schule der magischen Tiere - Endlich Ferien 6: Hatice und Mette-Maja", "release_date": "2021-05-26", "barcode": "4064066977474"},
             {"id": "6YSNaBEYTNfNZvITjkYMUR", "title": "Die Schule der magischen Tiere Erstausstattung: Das Hörbuch zum Film", "release_date": "2021-09-23", "barcode": "4064067703751"},
             {"id": "5XehQkbCWMxgWuFL5H8QaQ", "title": "Die Schule der magischen Tiere Erstausstattung 12: Voll das Chaos!", "release_date": "2021-10-21", "barcode": "4066338261489"},
+            {"id": "3C2NQOAQTkmx0CqjF8spI3", "title": "Die Schule der magischen Tiere - Endlich Ferien 7: Max und Muriel", "release_date": "2022-05-27", "barcode": "4066338898494"},
             {"id": "4k6ih8cBIMbq0Fpx6WwPni", "title": "Die Schule der magischen Tiere Erstausstattung 2: Das Hörbuch zum Film", "release_date": "2022-08-29", "barcode": "4066339028449"},
             {"id": "7evmK57SAtpWhMdQ1hzF7C", "title": "Die Schule der magischen Tiere Erstausstattung 13: Bravo, bravissimo!", "release_date": "2022-10-22", "barcode": "4066339225404"},
+            {"id": "0KzItGmx8zWKwE5GIRPtEp", "title": "Die Schule der magischen Tiere - Endlich Ferien 8: Franka und Cooper", "release_date": "2023-05-29", "barcode": "4066339659735"},
             {"id": "5hMaiEVIAR1R5niMgkovTH", "title": "Die Schule der magischen Tiere Erstausstattung 14: Ach du Schreck!", "release_date": "2023-08-30", "barcode": "4066339894334"},
+            {"id": "3Q8v6eUrInqM28X8wq2KMV", "title": "Die Schule der magischen Tiere - Endlich Ferien 9: Elisa und Silber", "release_date": "2024-05-24", "barcode": "4099995409529"},
             {"id": "0DrAfOmmmC81uvhTQpcpeQ", "title": "Die Schule der magischen Tiere Erstausstattung 3: Das Hörbuch zum Film", "release_date": "2024-09-26", "barcode": "4099995687774"},
             {"id": "4sfLgQS9ZmLZnDeo3sVWHX", "title": "Die Schule der magischen Tiere Erstausstattung 15: Vierundzwanzig", "release_date": "2024-11-28", "barcode": "4099995932867"}
           ]
