@@ -684,7 +684,10 @@
             {"id": "6lJ7alLhPIHLRz411gDUut", "episode": 101, "title": "Folge 101: Geistermusik", "release_date": "2025-12-05", "barcode": "196872295252"},
             {"id": "14GyPFeUi6pNCgjHgF9zUw", "episode": 102, "title": "Folge 102: Spur der Tresorknacker", "release_date": "2026-03-13", "barcode": "196873695839"},
             {"id": "7rLkOzBiK5q5GHP3L9IaJl", "episode": 103, "title": "Folge 103: SOS im Bike-Park", "release_date": "2026-07-03", "barcode": "196873695860"},
-            {"id": "0BaUryQ0pJ2OOYrMkDsHRS", "episode": 104, "title": "Folge 104: Teuflische Küche", "release_date": "2026-10-02", "barcode": "196873695969"}
+            {"id": "0BaUryQ0pJ2OOYrMkDsHRS", "episode": 104, "title": "Folge 104: Teuflische Küche", "release_date": "2026-10-02", "barcode": "196873695969"},
+            {"id": "7nqiSIHngZ2NgRihDGO6O0", "title": "Fußball-Alarm / Soccer Mania", "release_date": "2026-10-09", "barcode": "196874732380"},
+            {"id": "5Te6J9bK2wLKyka6akzSui", "title": "Im Reich der Rätsel / The Realm of Riddles", "release_date": "2026-10-09", "barcode": "196874732427"},
+            {"id": "4EgSF2O9VeTa03j1DcTw2q", "title": "Nacht unter Wölfen / Night among Wolves", "release_date": "2026-10-09", "barcode": "196874732328"}
           ]
         },
         "apple_music": {
@@ -794,25 +797,15 @@
             {"id": "1872987119", "episode": 102, "title": "Folge 102: Spur der Tresorknacker", "release_date": "2026-03-13", "barcode": "196873695846"},
             {"id": "6775767498", "episode": 103, "title": "Folge 103: SOS im Bike-Park", "release_date": "2026-07-03", "barcode": "196873695884"},
             {"id": "6806215909", "episode": 104, "title": "Folge 104: Teuflische Küche", "release_date": "2026-10-02", "barcode": "196873695976"},
-            {"id": "6847053943", "episode": 105, "title": "Folge 105: Fiese Fälscherbande", "release_date": "2027-02-05", "barcode": "196874890783"}
+            {"id": "6847053943", "episode": 105, "title": "Folge 105: Fiese Fälscherbande", "release_date": "2027-02-05", "barcode": "196874890783"},
+            {"id": "6812742082", "title": "Fußball-Alarm / Soccer Mania", "release_date": "2026-10-09", "barcode": "196874732397"},
+            {"id": "6812741465", "title": "Im Reich der Rätsel / The Realm of Riddles", "release_date": "2026-10-09", "barcode": "196874732434"},
+            {"id": "6812740796", "title": "Nacht unter Wölfen / Night among Wolves", "release_date": "2026-10-09", "barcode": "196874732311"}
           ]
         }
       },
       "episode_pattern": ["^(\\d{3})/", "^Folge (\\d+):"],
-      "aliases": ["Die drei Fragezeichen Kids"],
-      "series_facts": {
-        "sub_series": [
-          {
-            "curated_by": "curate",
-            "curated_at": "2026-10-14T07:19:42.718056+00:00",
-            "audited_by": "gemma4:31b",
-            "audited_at": "2026-10-14T07:21:05.611504+00:00",
-            "label": "specials",
-            "album_ids": ["apple_music:6812740796", "apple_music:6812741465", "apple_music:6812742082", "spotify:4EgSF2O9VeTa03j1DcTw2q", "spotify:5Te6J9bK2wLKyka6akzSui", "spotify:7nqiSIHngZ2NgRihDGO6O0"],
-            "reason": "Bilingual German/English special editions (Specials line in the reference index), distinct from the numbered Hörspiel episodes"
-          }
-        ]
-      }
+      "aliases": ["Die drei Fragezeichen Kids"]
     },
     {
       "id": "bibi_blocksberg",
@@ -3516,7 +3509,9 @@
             {"id": "6awlk4FyN1DajvQ3NmNUhC", "episode": 111, "title": "Folge 111: Road to 26!", "release_date": "2026-06-05", "barcode": "196874258903"},
             {"id": "7MQ4O73DvTJRUFN6jZIu4g", "episode": 112, "title": "Folge 112: Gemeinsam stark!", "release_date": "2026-07-31", "barcode": "196874423882"},
             {"id": "0sVGXTWo1pbvA1nsvfcF9D", "episode": 113, "title": "Folge 113: Natürlich die Besten!", "release_date": "2026-10-09", "barcode": "196874446669"},
-            {"id": "0jDRe0m0M81qVshaVYoeWb", "episode": 114, "title": "Folge 114: Schlammschlacht!", "release_date": "2026-12-04", "barcode": "196874446690"}
+            {"id": "0jDRe0m0M81qVshaVYoeWb", "episode": 114, "title": "Folge 114: Schlammschlacht!", "release_date": "2026-12-04", "barcode": "196874446690"},
+            {"id": "6Devvetx3d5kg2cCk6C0JC", "title": "Duell bei Flutlicht! / Duel by Floodlight", "release_date": "2026-10-02", "barcode": "196874732892"},
+            {"id": "2nsfRwUKbYlF75Uqntxd9f", "title": "Wo ist Tasman?/ Where is Tasman?", "release_date": "2026-10-02", "barcode": "196874732861"}
           ]
         },
         "apple_music": {
@@ -3635,25 +3630,14 @@
             {"id": "1896229493", "episode": 111, "title": "Folge 111: Road to 26!", "release_date": "2026-06-05", "barcode": "196874258910"},
             {"id": "6782030980", "episode": 112, "title": "Folge 112: Gemeinsam stark!", "release_date": "2026-07-31", "barcode": "196874423899"},
             {"id": "6807335154", "episode": 113, "title": "Folge 113: Natürlich die Besten!", "release_date": "2026-10-09", "barcode": "196874446676"},
-            {"id": "6822218016", "episode": 114, "title": "Folge 114: Schlammschlacht!", "release_date": "2026-12-04", "barcode": "196874446706"}
+            {"id": "6822218016", "episode": 114, "title": "Folge 114: Schlammschlacht!", "release_date": "2026-12-04", "barcode": "196874446706"},
+            {"id": "6812740356", "title": "Duell bei Flutlicht! / Duel by Floodlight", "release_date": "2026-10-02", "barcode": "196874732922"},
+            {"id": "6812736623", "title": "Wo ist Tasman?/ Where is Tasman?", "release_date": "2026-10-02", "barcode": "196874732878"}
           ]
         }
       },
       "episode_pattern": ["^Folge (\\d+):", "^(\\d+)/"],
-      "aliases": ["Die Teufelskicker"],
-      "series_facts": {
-        "sub_series": [
-          {
-            "curated_by": "curate",
-            "curated_at": "2026-10-14T07:16:51.014454+00:00",
-            "audited_by": "gemma4:31b",
-            "audited_at": "2026-11-15T16:38:48.264152+00:00",
-            "label": "specials",
-            "album_ids": ["apple_music:6812736623", "apple_music:6812740356", "spotify:2nsfRwUKbYlF75Uqntxd9f", "spotify:6Devvetx3d5kg2cCk6C0JC"],
-            "reason": "Bilingual German/English special editions of main-series episodes (Wo ist Tasman? and Duell bei Flutlicht!), a distinct product line from the main Hörspiele."
-          }
-        ]
-      }
+      "aliases": ["Die Teufelskicker"]
     },
     {
       "id": "tkkg_junior",
@@ -3707,7 +3691,9 @@
             {"id": "6BP783QfdWwFSgjbC9QOyQ", "episode": 43, "title": "Folge 43: Zwischen Wölfen und Banditen", "release_date": "2026-06-19", "barcode": "196874041642"},
             {"id": "6suLQ25fL2yjTfL3ZJJh1D", "episode": 44, "title": "Folge 44: Der verfluchte Reiterhof", "release_date": "2026-08-14", "barcode": "196874289228"},
             {"id": "7k6RfUKvlzvsi6oPa1fvM8", "episode": 45, "title": "Folge 45: Ein täuschender Tausch", "release_date": "2026-10-09", "barcode": "196874289273"},
-            {"id": "2NOjKvA3XxO7J3TauLYxUK", "title": "Die Fußball-Lüge", "release_date": "2024-06-07", "barcode": "196871655934"}
+            {"id": "2NOjKvA3XxO7J3TauLYxUK", "title": "Die Fußball-Lüge", "release_date": "2024-06-07", "barcode": "196871655934"},
+            {"id": "5qngMj1FsHNfhU8qOiRDhH", "title": "Auf frischer Tat ertappt / Scary Sleepover", "release_date": "2026-10-02", "barcode": "196874732762"},
+            {"id": "00V2xL6zD0wlgjZvZtNjoH", "title": "Vorsicht: Bissig! / Beware of the Beast", "release_date": "2026-10-02", "barcode": "196874732823"}
           ]
         },
         "apple_music": {
@@ -3759,7 +3745,9 @@
             {"id": "6787973788", "episode": 44, "title": "Folge 44: Der verfluchte Reiterhof", "release_date": "2026-08-14", "barcode": "196874289235"},
             {"id": "6803078149", "episode": 45, "title": "Folge: 45: Ein täuschender Tausch", "release_date": "2026-10-09", "barcode": "196874289297"},
             {"id": "6838665992", "episode": 46, "title": "Folge 46: Auf und davon", "release_date": "2027-01-15", "barcode": "196874912096"},
-            {"id": "1734654620", "title": "Die Fußball-Lüge", "release_date": "2024-06-07", "barcode": "196871655941"}
+            {"id": "1734654620", "title": "Die Fußball-Lüge", "release_date": "2024-06-07", "barcode": "196871655941"},
+            {"id": "6812740922", "title": "Auf frischer Tat ertappt / Scary Sleepover", "release_date": "2026-10-02", "barcode": "196874732793"},
+            {"id": "6812728590", "title": "Vorsicht: Bissig! / Beware of the Beast", "release_date": "2026-10-02", "barcode": "196874732847"}
           ]
         }
       },
@@ -7837,7 +7825,9 @@
             {"id": "6kvKXMZmyymdfR8uPaI9yG", "episode": 49, "title": "Folge 49: Fall 97: Die lasche Limonade/Fall 98: Die verknopfte Spur", "release_date": "2026-05-29", "barcode": "196873934235"},
             {"id": "20WXaLGyLlxrDPd52xty7c", "episode": 50, "title": "Folge 50: Fall 99: Das zitternde Licht/Fall 100: Die verchipsten Detektivlinge", "release_date": "2026-07-24", "barcode": "196873934297"},
             {"id": "5pAfxntxAdKwtP3cdIHUSt", "episode": 51, "title": "Folge 51: Fall 101: Die Kuh mit dem Schuh/Fall 102: Der verpfützte Keller", "release_date": "2026-09-25", "barcode": "196874107324"},
-            {"id": "3UxpHCsXNZozOhBg4jllrN", "episode": 52, "title": "Folge 52: Fall 103: Der Fall der Felle/Fall 104: Der komische Besuch", "release_date": "2026-11-27", "barcode": "196874107348"}
+            {"id": "3UxpHCsXNZozOhBg4jllrN", "episode": 52, "title": "Folge 52: Fall 103: Der Fall der Felle/Fall 104: Der komische Besuch", "release_date": "2026-11-27", "barcode": "196874107348"},
+            {"id": "1F9eIdgNo1f8xrhxRqsLzU", "title": "Der Skandal im Hof / Mystery in the Garden & Die Spur des Riesen / Tracks of a Giant", "release_date": "2026-10-09", "barcode": "196874732557"},
+            {"id": "3DW5CQkb2QFCBLv3ud3hTW", "title": "Der verschwundene Apfel / The Missing Apple & Der dicke Schmutz / Thick Dirt", "release_date": "2026-10-09", "barcode": "196874732595"}
           ]
         },
         "apple_music": {
@@ -7894,7 +7884,9 @@
             {"id": "1491138918", "title": "Fall 29: Der unsichtbare Pferdekopf / Fall 30: Der kratzige Kratzer", "release_date": "2020-01-31", "barcode": "886448053965"},
             {"id": "1522466348", "title": "Fall 35: Die sportliche Medaille / Fall 36: Das angeschlossene Schloss", "release_date": "2020-07-31", "barcode": "886448336921"},
             {"id": "1529073612", "title": "Fall 37: Die unvollständige Puppe / Fall 38: Die froschigen Streifen", "release_date": "2020-10-16", "barcode": "886448686583"},
-            {"id": "1538469800", "title": "Fall 39: Die offenen Türen / Fall 40: Der blättrige Besen", "release_date": "2020-12-11", "barcode": "886448776444"}
+            {"id": "1538469800", "title": "Fall 39: Die offenen Türen / Fall 40: Der blättrige Besen", "release_date": "2020-12-11", "barcode": "886448776444"},
+            {"id": "6812738869", "title": "Der Skandal im Hof / Mystery in the Garden  &  Die Spur des Riesen / Tracks of a Giant", "release_date": "2026-10-09", "barcode": "196874732588"},
+            {"id": "6812741145", "title": "Der verschwundene Apfel / The Missing Apple & Der dicke Schmutz / Thick Dirt", "release_date": "2026-10-09", "barcode": "196874732618"}
           ]
         }
       },
@@ -7918,15 +7910,6 @@
             "label": "Early era (Fall-prefix, no Folge number)",
             "album_ids": ["apple_music:1183824754", "apple_music:1184246409", "apple_music:1233637688", "apple_music:1275542652", "apple_music:1297906085", "apple_music:1357575212", "apple_music:1359683597", "apple_music:1395843788", "apple_music:1434283084", "apple_music:1449590415", "apple_music:1460110911", "apple_music:1470206416", "apple_music:1475758448", "apple_music:1481854116", "apple_music:1491138918", "apple_music:1522466348", "apple_music:1529073612", "apple_music:1538469800"],
             "reason": "Apple Music releases from 2017-2020 use 'Fall N' title format without extractable episode numbers. Episodes 1-20 on Apple Music follow this format; episodes 21+ switched to 'Folge N:' prefix. This is an era-specific naming convention, not a separate sub-series."
-          },
-          {
-            "curated_by": "curate",
-            "curated_at": "2026-10-14T05:54:25.228628+00:00",
-            "audited_by": "gemma4:31b",
-            "audited_at": "2026-11-15T15:35:46.951422+00:00",
-            "label": "bilingual",
-            "album_ids": ["apple_music:6812738869", "apple_music:6812741145", "spotify:1F9eIdgNo1f8xrhxRqsLzU", "spotify:3DW5CQkb2QFCBLv3ud3hTW"],
-            "reason": "Bilingual German/English editions of episodes (e.g. 'Der Skandal im Hof / Mystery in the Garden'), a distinct product line for language learning rather than the standard German Hörspiel episodes."
           }
         ]
       }
@@ -23533,6 +23516,207 @@
             {"id": "1358388141", "title": "Und der fliegende Elefant", "release_date": "2017-08-25", "barcode": "886446913995"},
             {"id": "1421984210", "title": "Sucht den verlorenen Stern", "release_date": "2018-08-17", "barcode": "886447206720"},
             {"id": "1499630670", "title": "Prinzessin Lillifee und die Zaubermuschel", "release_date": "2020-03-20", "barcode": "886448175384"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "peppa_pig_abc",
+      "title": "Peppa Pig: Das ABC",
+      "aliases": [],
+      "episode_pattern": null,
+      "content_type": "hoerspiel",
+      "split_from": "peppa_pig_hoerspiele",
+      "providers": {
+        "spotify": {
+          "artist_ids": ["46iD7xFc8ubzILibDQ7fL7"],
+          "albums": [
+            {"id": "7xzq44aF0GrwOE4PxUzuyj", "title": "Das ABC - A - Das Abrakadabra-Abenteuer", "release_date": "2026-06-19", "barcode": "196874036365"},
+            {"id": "1cdPv9Xp3JBDR7CbsnnXOj", "title": "Das ABC - B - Besuch von Herrn Bulle", "release_date": "2026-06-20", "barcode": "196874036426"},
+            {"id": "1rBWv1NcBiCET260RnPHgP", "title": "Das ABC - C - Cousine Chloé und der Campingplatz", "release_date": "2026-06-21", "barcode": "196874036464"},
+            {"id": "0nNrQh7kIq8Xh4jh3OdME8", "title": "Das ABC - D - Dampfschiff-Ausflug", "release_date": "2026-06-26", "barcode": "196874036488"},
+            {"id": "6sXvEByGo9LCXngq9z99cT", "title": "Das ABC - E - Erdbeer-Eis bei Ebbe", "release_date": "2026-06-27", "barcode": "196874036525"},
+            {"id": "3rGpezzPWiTcaLTAMuYV9j", "title": "Das ABC - F - Fußballspiel mit Freunden", "release_date": "2026-06-28", "barcode": "196874036563"},
+            {"id": "6TLHY2eKQVycMc92DimdNq", "title": "Das ABC - G - Gerald Giraffes Geburtstagsparty", "release_date": "2026-07-03", "barcode": "196874036587"},
+            {"id": "6qapY7VRcdNCkxna5naB6z", "title": "Das ABC - H - Eine Holz-Lok für Linus", "release_date": "2026-07-04", "barcode": "196874036600"},
+            {"id": "5bWGeUAOanzQXZIKYrc14C", "title": "Das ABC - I - Die Insekten-Insel", "release_date": "2026-07-05", "barcode": "196874036624"},
+            {"id": "0ViNl4fDF4KD4XNI7mqSgG", "title": "Das ABC - J - Jonglieren auf dem Jahrmarkt", "release_date": "2026-07-10", "barcode": "196874036648"},
+            {"id": "3YHyTcYlogzNu4fK3S8Fb1", "title": "Das ABC - K - Der Kinder-Tag", "release_date": "2026-07-11", "barcode": "196874036662"},
+            {"id": "7L0wnnyDAA6dRxYCdAue5M", "title": "Das ABC - L - Luftsprung-Stunde", "release_date": "2026-07-12", "barcode": "196874036686"},
+            {"id": "6etBxGrdqJDHnp2yKaz8sS", "title": "Das ABC - M - Marmelade, Mond und Meteore", "release_date": "2026-07-17", "barcode": "196874036709"},
+            {"id": "0YuY2wBPYxz666gLVOXLsf", "title": "Das ABC - N - Nachtausstellung im Naturmuseum", "release_date": "2026-07-18", "barcode": "196874036723"},
+            {"id": "42SVTaQLVFMxVfMlu6hPGK", "title": "Das ABC - O - Ordnung im Office", "release_date": "2026-07-19", "barcode": "196874036747"},
+            {"id": "3nM4e1fRbrkhHg133k3flq", "title": "Das ABC - P - Puzzles und Polly Piepmatz", "release_date": "2026-07-24", "barcode": "196874036785"},
+            {"id": "3amZOMwMeK0cBN4xCZpE5c", "title": "Das ABC - Q - Quellen, Quallen und Quatsch", "release_date": "2026-07-24", "barcode": "196874036822"},
+            {"id": "5rA4lgDTLtAKl9zEPqzObt", "title": "Das ABC - R - Regenschirm-Rettung", "release_date": "2026-07-24", "barcode": "196874036860"},
+            {"id": "0YRM2fvyj8TW12KuECDO5o", "title": "Das ABC - S - Spaß mit Kunst", "release_date": "2026-07-31", "barcode": "196874036891"},
+            {"id": "1KUf3FXzY7nEgJIOon58XA", "title": "Das ABC - T - T(ee) ist im Supermarkt im Angebot", "release_date": "2026-07-31", "barcode": "196874036914"},
+            {"id": "4iU5uuDvUMxONeq80wAmlA", "title": "Das ABC - U - Unterwasser im U-Boot", "release_date": "2026-07-31", "barcode": "196874036938"},
+            {"id": "4KJ94p1NntvIP1viCY6DvG", "title": "Das ABC - V - Verkleiden", "release_date": "2026-08-07", "barcode": "196874036952"},
+            {"id": "17Z7p5xYuwP5phhoGzRXaX", "title": "Das ABC - W - Wanderung im Wildblumenwald", "release_date": "2026-08-07", "barcode": "196874036976"},
+            {"id": "49dUPKYJuUMDWhsTGGovb0", "title": "Das ABC - X - Schnitzeljagd mit X", "release_date": "2026-08-07", "barcode": "196874037003"},
+            {"id": "2ibZDJ9Qzvp4M9JJWmQzvN", "title": "Das ABC - Y - Yoga-Stunde mit Yeti", "release_date": "2026-08-14", "barcode": "196874037027"},
+            {"id": "0zMchwqWi1zZzDNfPm132Y", "title": "Das ABC - Z - Ein zauberhafter Tag im Zoo", "release_date": "2026-08-14", "barcode": "196874037065"},
+            {"id": "5MN9jANg8RzB7Z6aPi8EVm", "title": "Das ABC - Ä - Ein Gärtchen für Peppa und Schorsch", "release_date": "2026-08-14", "barcode": "196874037119"},
+            {"id": "1A3CAKCbAqYaczravSDX85", "title": "Das ABC - Ö - Der Trödel-Morgen", "release_date": "2026-08-21", "barcode": "196874037164"},
+            {"id": "0or4u8mfIk4HdyFfxt0IKl", "title": "Das ABC - Ü - Die Übernachtungs-Überraschungsgeschichte", "release_date": "2026-08-21", "barcode": "196874037218"},
+            {"id": "0CFTL1IHVNYMlZpUWoJGty", "title": "Das ABC - ß - Badespaß", "release_date": "2026-08-21", "barcode": "196874037232"}
+          ]
+        },
+        "apple_music": {
+          "artist_ids": ["1489717131"],
+          "albums": [
+            {"id": "6768985101", "title": "Das ABC - A - Das Abrakadabra-Abenteuer", "release_date": "2026-06-19", "barcode": "196874036372"},
+            {"id": "6768989596", "title": "Das ABC - B - Besuch von Herrn Bulle", "release_date": "2026-06-20", "barcode": "196874036433"},
+            {"id": "6768989409", "title": "Das ABC - C - Cousine Chloé und der Campingplatz", "release_date": "2026-06-21", "barcode": "196874036471"},
+            {"id": "6768996658", "title": "Das ABC - D - Dampfschiff-Ausflug", "release_date": "2026-06-26", "barcode": "196874036495"},
+            {"id": "6768986730", "title": "Das ABC - E - Erdbeer-Eis bei Ebbe", "release_date": "2026-06-27", "barcode": "196874036532"},
+            {"id": "6768995564", "title": "Das ABC - F - Fußballspiel mit Freunden", "release_date": "2026-06-28", "barcode": "196874036570"},
+            {"id": "6778555971", "title": "Das ABC - G - Gerald Giraffes Geburtstagsparty", "release_date": "2026-07-03", "barcode": "196874036594"},
+            {"id": "6778558591", "title": "Das ABC - H - Eine Holz-Lok für Linus", "release_date": "2026-07-04", "barcode": "196874036617"},
+            {"id": "6778558249", "title": "Das ABC - I - Die Insekten-Insel", "release_date": "2026-07-05", "barcode": "196874036631"},
+            {"id": "6788301248", "title": "Das ABC - J - Jonglieren auf dem Jahrmarkt", "release_date": "2026-07-10", "barcode": "196874036655"},
+            {"id": "6785816387", "title": "Das ABC - K - Der Kinder-Tag", "release_date": "2026-07-11", "barcode": "196874036679"},
+            {"id": "6785809296", "title": "Das ABC - L - Luftsprung-Stunde", "release_date": "2026-07-12", "barcode": "196874036693"},
+            {"id": "6785812577", "title": "Das ABC - M - Marmelade, Mond und Meteore", "release_date": "2026-07-17", "barcode": "196874036716"},
+            {"id": "6789495613", "title": "Das ABC - N - Nachtausstellung im Naturmuseum", "release_date": "2026-07-18", "barcode": "196874036730"},
+            {"id": "6786206790", "title": "Das ABC - O - Ordnung im Office", "release_date": "2026-07-19", "barcode": "196874036754"},
+            {"id": "6787960217", "title": "Das ABC - P - Puzzles und Polly Piepmatz", "release_date": "2026-07-24", "barcode": "196874036808"},
+            {"id": "6785803686", "title": "Das ABC - Q - Quellen, Quallen und Quatsch", "release_date": "2026-07-24", "barcode": "196874036839"},
+            {"id": "6787960442", "title": "Das ABC - R - Regenschirm-Rettung", "release_date": "2026-07-24", "barcode": "196874036877"},
+            {"id": "6785816754", "title": "Das ABC - S - Spaß mit Kunst", "release_date": "2026-07-31", "barcode": "196874036907"},
+            {"id": "6793891492", "title": "Das ABC - T - T(ee) ist im Supermarkt im Angebot", "release_date": "2026-07-31", "barcode": "196874036921"},
+            {"id": "6792685930", "title": "Das ABC - U - Unterwasser im U-Boot", "release_date": "2026-07-31", "barcode": "196874036945"},
+            {"id": "6793447162", "title": "Das ABC - V - Verkleiden", "release_date": "2026-08-07", "barcode": "196874036969"},
+            {"id": "6785812748", "title": "Das ABC - W - Wanderung im Wildblumenwald", "release_date": "2026-08-07", "barcode": "196874036990"},
+            {"id": "6788309972", "title": "Das ABC - X - Schnitzeljagd mit X", "release_date": "2026-08-07", "barcode": "196874037010"},
+            {"id": "6795845193", "title": "Das ABC - Y - Yoga-Stunde mit Yeti", "release_date": "2026-08-14", "barcode": "196874037034"},
+            {"id": "6793448635", "title": "Das ABC - Z - Ein zauberhafter Tag im Zoo", "release_date": "2026-08-14", "barcode": "196874037072"},
+            {"id": "6793478229", "title": "Das ABC - Ä - Ein Gärtchen für Peppa und Schorsch", "release_date": "2026-08-14", "barcode": "196874037126"},
+            {"id": "6788680087", "title": "Das ABC - Ö - Der Trödel-Morgen", "release_date": "2026-08-21", "barcode": "196874037171"},
+            {"id": "6793046401", "title": "Das ABC - Ü - Die Übernachtungs-Überraschungsgeschichte", "release_date": "2026-08-21", "barcode": "196874037225"},
+            {"id": "6793046743", "title": "Das ABC - ß - Badespaß", "release_date": "2026-08-21", "barcode": "196874037256"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "was_ist_was_meine_welt",
+      "title": "WAS IST WAS: Meine Welt",
+      "aliases": ["WAS IST WAS Meine Welt"],
+      "episode_pattern": null,
+      "content_type": "hoerspiel",
+      "split_from": "was_ist_was",
+      "providers": {
+        "spotify": {
+          "artist_ids": ["7LFYAzMjcqC7wQxQ1SR6mD"],
+          "albums": [
+            {"id": "1z1oko2zKQgFVnsWU191ai", "title": "Was passiert im Badezimmer?", "release_date": "2025-07-11", "barcode": "4069828657328"},
+            {"id": "2t3BxR0nXaCpmofip8nkjd", "title": "Wow! Dinos!", "release_date": "2025-07-11", "barcode": "4069828657335"},
+            {"id": "7GcEkwSOcuNxFDaN7fFqXX", "title": "Ich freu mich auf den Kindergarten!", "release_date": "2025-09-12", "barcode": "4069828758728"},
+            {"id": "3zRg4X2cAFCfsdBOnMlGjI", "title": "Was passiert in der Nacht?", "release_date": "2025-11-14", "barcode": "4069829033879"},
+            {"id": "5vM4UGCJ3qjcWNU19yaefl", "title": "Ich mag Ponys!", "release_date": "2026-02-13", "barcode": "4069829535274"},
+            {"id": "4hNm3ttNwgbFJrrpgCzbLm", "title": "Tatütata, die Feuerwehr!", "release_date": "2026-05-15", "barcode": "4071498258705"},
+            {"id": "5uTp0gYvT3JmYVRnlAmHMn", "title": "So wütend, so froh - meine Gefühle", "release_date": "2026-08-14", "barcode": "4071498695227"},
+            {"id": "5jPrCp75WUPyeMldTN8MGz", "title": "Ich gehe zum Kinderarzt", "release_date": "2026-11-13", "barcode": "4071498739969"}
+          ]
+        },
+        "apple_music": {
+          "artist_ids": ["1825810858"],
+          "albums": [
+            {"id": "1825811391", "title": "Was passiert im Badezimmer?", "release_date": "2025-07-11", "barcode": "4069828657182"},
+            {"id": "1825810857", "title": "Wow! Dinos!", "release_date": "2025-07-11", "barcode": "4069828657212"},
+            {"id": "1834089739", "title": "Ich freu mich auf den Kindergarten!", "release_date": "2025-09-12", "barcode": "4069828753549"},
+            {"id": "1847393622", "title": "Was passiert in der Nacht?", "release_date": "2025-11-14", "barcode": "4069829033275"},
+            {"id": "1874583036", "title": "Ich mag Ponys!", "release_date": "2026-02-13", "barcode": "4069829533485"},
+            {"id": "6768690987", "title": "Tatütata, die Feuerwehr!", "release_date": "2026-05-15", "barcode": "4071498257715"},
+            {"id": "6791481468", "title": "So wütend, so froh - meine Gefühle", "release_date": "2026-08-14", "barcode": "4071498603260"},
+            {"id": "6796397396", "title": "Ich gehe zum Kinderarzt", "release_date": "2026-11-13", "barcode": "4071498718193"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "heidi_hoerspielserie_2020",
+      "title": "Heidi (Hörspielserie von 2020)",
+      "aliases": [],
+      "episode_pattern": "^Folge (\\d+):",
+      "split_from": "heidi_hoerspielserie_1970er",
+      "providers": {
+        "spotify": {
+          "artist_ids": ["38MJVhx6S7PeScYAIX2PRs"],
+          "albums": [
+            {"id": "0i3aaJ7CMYSdu4YxmA0LnA", "episode": 1, "title": "Folge 1: Das Bergkind in der Stadt", "release_date": "2020-07-17", "barcode": "4066004023113"},
+            {"id": "6IJ7FXf0SSQYvaCi2M0uh0", "episode": 2, "title": "Folge 2: Heidi kehrt heim", "release_date": "2020-07-24", "barcode": "4066004026084"},
+            {"id": "1zN3dDlk09ZfvrxCFX64Ah", "episode": 3, "title": "Folge 3: Gefahr in den Alpen", "release_date": "2020-07-31", "barcode": "4066004024059"},
+            {"id": "3CMdmi32u1yELjWL4a7QTh", "episode": 4, "title": "Folge 4: Erlebnisse in Frankfurt", "release_date": "2020-08-07", "barcode": "4066004024134"}
+          ]
+        },
+        "apple_music": {
+          "artist_ids": ["1594933755", "1596786124"],
+          "albums": [
+            {"id": "1515735685", "episode": 1, "title": "Folge 1: Das Bergkind in der Stadt", "release_date": "2020-07-17", "barcode": "4260507159526"},
+            {"id": "1515733836", "episode": 2, "title": "Folge 2: Heidi kehrt heim", "release_date": "2020-07-24", "barcode": "4260507159533"},
+            {"id": "1515731427", "episode": 3, "title": "Folge 3: Gefahr in den Alpen", "release_date": "2020-07-31", "barcode": "4260507159540"},
+            {"id": "1515731027", "episode": 4, "title": "Folge 4: Erlebnisse in Frankfurt", "release_date": "2020-08-07", "barcode": "4260507159557"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "asterix_kinofilm",
+      "title": "Asterix: Kinofilm",
+      "aliases": [],
+      "episode_pattern": null,
+      "content_type": "hoerspiel",
+      "split_from": "asterix",
+      "providers": {
+        "spotify": {
+          "artist_ids": ["55dz39BSDTWYbBFVZRj72b"],
+          "albums": [
+            {"id": "5K1KK3RQf0Bgt7LDidGrOH", "title": "Asterix im Land der Götter - Hörspiel zum Kinofilm", "release_date": "2014", "barcode": "4071576269487"},
+            {"id": "21dpUqcvmzriLRNtXvaVpz", "title": "Asterix und das Geheiminis des Zaubertranks - Hörspiel zum Kinofilm", "release_date": "2026-12-04", "barcode": "4071576269500"},
+            {"id": "2Dq2ZF5E6AtMP4NyYpPnOd", "title": "Asterix und das Königreich Nubien - Hörspiel zum Kinofilm", "release_date": "2026-12-11", "barcode": "4071576395476"}
+          ]
+        },
+        "apple_music": {
+          "artist_ids": ["29282350"],
+          "albums": [
+            {"id": "6833096914", "title": "Asterix im Land der Götter - Hörspiel zum Kinofilm", "release_date": "2026-12-04", "barcode": "4071576269494"},
+            {"id": "6833095266", "title": "Asterix und das Geheiminis des Zaubertranks - Hörspiel zum Kinofilm", "release_date": "2026-12-04", "barcode": "4071576269517"},
+            {"id": "6844202166", "title": "Asterix und das Königreich Nubien - Hörspiel zum Kinofilm", "release_date": "2026-12-11", "barcode": "4071576395483"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "jurassic_world_kinofilm",
+      "title": "Jurassic World: Kinofilm",
+      "aliases": ["Jurassic World", "Jurassic Park"],
+      "episode_pattern": null,
+      "content_type": "hoerspiel",
+      "split_from": "jurassic_world_neue_abenteuer",
+      "providers": {
+        "spotify": {
+          "artist_ids": ["4CxmOUGmRyfpzE5RrFe5nl"],
+          "albums": [
+            {"id": "1DN8X6i7Hz6lGCIOG9Yv0W", "title": "Jurassic World (Das Original-Hörspiel zum Kinofilm)", "release_date": "2015-10-30", "barcode": "4029759159186"},
+            {"id": "27LqEHZGZ34UnzaMaJpsPP", "title": "Das gefallene Königreich (Das Original-Hörspiel zum Kinofilm)", "release_date": "2019-07-26", "barcode": "4029759159193"},
+            {"id": "4RmB4cvlJoahiyN0SS35KT", "title": "Jurassic Park (Das Original-Hörspiel zum Kinofilm)", "release_date": "2022-06-17", "barcode": "4029759180180"},
+            {"id": "51QbRm61IDdCJpx3BNrdgO", "title": "Jurassic Park - Vergessene Welt (Das Original-Hörspiel zum Kinofilm)", "release_date": "2022-06-17", "barcode": "4029759180197"},
+            {"id": "754cy7JPfm35n1e57hPLnn", "title": "Ein neues Zeitalter (Das Original-Hörspiel zum Kinofilm)", "release_date": "2022-08-12", "barcode": "4029759178408"},
+            {"id": "0ydunMfQRN7o8RAWQNHVgL", "title": "Jurassic World: Die Wiedergeburt (Das Original-Hörspiel zum 4. Kinofilm)", "release_date": "2025-08-29", "barcode": "4029759209270"}
+          ]
+        },
+        "apple_music": {
+          "artist_ids": ["1007564301"],
+          "albums": [
+            {"id": "1555486652", "title": "Jurassic World (Das Original-Hörspiel zum Kinofilm)", "release_date": "2015-10-30", "barcode": "4029759159186"},
+            {"id": "1472016186", "title": "Jurassic World 2 - Das gefallene Königreich (Das Original-Hörspiel zum Kinofilm)", "release_date": "2019-07-26", "barcode": "4029759129226"},
+            {"id": "1628674319", "title": "Jurassic Park (Das Original-Hörspiel zum Kinofilm)", "release_date": "2022-06-17", "barcode": "4029759180180"},
+            {"id": "1628776428", "title": "Jurassic Park - Vergessene Welt (Das Original-Hörspiel zum Kinofilm)", "release_date": "2022-06-17", "barcode": "4029759180197"},
+            {"id": "1634785923", "title": "Ein neues Zeitalter (Das Original-Hörspiel zum Kinofilm)", "release_date": "2022-08-12", "barcode": "4029759178408"},
+            {"id": "1829954322", "title": "Jurassic World: Die Wiedergeburt (Das Original-Hörspiel zum 4. Kinofilm)", "release_date": "2025-08-29", "barcode": "4029759209270"}
           ]
         }
       }
