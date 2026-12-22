@@ -23,6 +23,7 @@
     {"id": "manuel_straube", "title": "Manuel Straube", "reason": "Dropped in the reference index review (2026-10-31): little-known act or film tie-in, not worth a catalog entry", "deleted_at": "2026-10-31T19:03:37+00:00"},
     {"id": "emmalu", "title": "EMMALU", "reason": "Dropped in the reference index review (2026-10-31): little-known act or film tie-in, not worth a catalog entry", "deleted_at": "2026-10-31T19:03:39+00:00"},
     {"id": "piano_papa", "title": "Piano Papa", "reason": "Dropped in the reference index review (2026-10-31): little-known act or film tie-in, not worth a catalog entry", "deleted_at": "2026-10-31T19:03:40+00:00"},
-    {"id": "mama_sandy", "title": "Mama Sandy", "reason": "Dropped in the reference index review (2026-10-31): little-known act or film tie-in, not worth a catalog entry", "deleted_at": "2026-10-31T19:03:42+00:00"}
+    {"id": "mama_sandy", "title": "Mama Sandy", "reason": "Dropped in the reference index review (2026-10-31): little-known act or film tie-in, not worth a catalog entry", "deleted_at": "2026-10-31T19:03:42+00:00"},
+    {"id": "lauras_stern_tv_serie", "title": "Lauras Stern: Tv Serie", "reason": "Its two albums are Teil 10 and 11 of the Gutenacht-Geschichten and ship in lauras_stern_gutenacht_geschichten.", "deleted_at": "2026-12-22T12:14:22+00:00"}
   ]
 }
