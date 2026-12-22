@@ -1,5 +1,6 @@
 """Spotify provider with disk caching."""
 
+import logging
 import os
 import sys
 import time
@@ -7,7 +8,7 @@ import time
 import requests
 
 from lauschi_catalog.catalog.paths import cache_dir
-from lauschi_catalog.providers._retry import parse_retry_after
+from lauschi_catalog.providers._retry import describe_wait, parse_retry_after
 from lauschi_catalog.providers.base import (
     _NOT_FOUND,
     Album,
@@ -16,6 +17,8 @@ from lauschi_catalog.providers.base import (
     Track,
     _is_not_found,
 )
+
+log = logging.getLogger(__name__)
 
 CACHE_DIR = cache_dir("spotify")
 
@@ -114,7 +117,14 @@ class SpotifyProvider(CachedHttpProvider):
                 continue
 
             if r.status_code == 429 and attempt < max_attempts - 1:
-                time.sleep(parse_retry_after(r.headers.get("Retry-After")))
+                wait = parse_retry_after(r.headers.get("Retry-After"))
+                log.warning(
+                    "429 for the Spotify token (attempt %d/%d, waiting %s)",
+                    attempt + 1,
+                    max_attempts,
+                    describe_wait(wait),
+                )
+                time.sleep(wait)
                 continue
             if 500 <= r.status_code < 600 and attempt < max_attempts - 1:
                 time.sleep(2 * 2**attempt)

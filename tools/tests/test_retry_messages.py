@@ -8,6 +8,8 @@ responses (wait for quota vs ride it out vs raise client timeout).
 
 import asyncio
 
+import httpx2
+import openai
 import pytest
 from pydantic_ai import ModelHTTPError
 
@@ -174,4 +176,45 @@ def test_server_suggested_delay_respected():
         )
     )
     assert result == "ok"
-    assert any("0.0s" in m for m in messages), messages
+    assert any("retrying in 0s" in m for m in messages), messages
+
+
+def _rate_limited(headers: dict[str, str]) -> openai.RateLimitError:
+    request = httpx2.Request("POST", "https://models.example/v1/chat/completions")
+    response = httpx2.Response(429, headers=headers, request=request)
+    return openai.RateLimitError("slow down", response=response, body=None)
+
+
+@pytest.mark.parametrize(
+    ("error", "expected"),
+    [
+        pytest.param(
+            ModelHTTPError(status_code=429, model_name="m", body={"retry_after": 8013}),
+            8013.0,
+            id="named in the body",
+        ),
+        pytest.param(
+            _rate_limited({"retry-after": "8013"}), 8013.0, id="named in the header"
+        ),
+        pytest.param(_rate_limited({}), 10.0, id="not named, so the usual backoff"),
+    ],
+)
+def test_a_rate_limited_model_call_waits_as_long_as_the_host_asks(
+    monkeypatch: pytest.MonkeyPatch, error: Exception, expected: float
+) -> None:
+    sleeps: list[float] = []
+
+    async def record_sleep(seconds: float) -> None:
+        sleeps.append(seconds)
+
+    monkeypatch.setattr(asyncio, "sleep", record_sleep)
+    outcomes = iter([error, None])
+
+    async def call_model() -> str:
+        outcome = next(outcomes)
+        if outcome is not None:
+            raise outcome
+        return "ok"
+
+    assert asyncio.run(run_with_rate_limit_retry(call_model)) == "ok"
+    assert sleeps == [expected]

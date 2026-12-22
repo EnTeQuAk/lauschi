@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import requests
 
-from lauschi_catalog.providers._retry import parse_retry_after
+from lauschi_catalog.providers._retry import describe_wait, parse_retry_after
 
 log = logging.getLogger(__name__)
 
@@ -201,10 +201,11 @@ class CachedHttpProvider(CatalogProvider):
         paginated page neither skips 401 rotation nor silently swallows
         429s.
         """
-        self._ensure_token()
         response: requests.Response | None = None
         last = self._max_retries - 1
         for attempt in range(self._max_retries):
+            # A 429 wait can outlast the token.
+            self._ensure_token()
             response = requests.get(
                 url,
                 headers={"Authorization": f"Bearer {self._token}"},
@@ -215,11 +216,11 @@ class CachedHttpProvider(CatalogProvider):
             if status == 429 and attempt < last:
                 wait = parse_retry_after(response.headers.get("Retry-After"))
                 log.warning(
-                    "429 from %s (attempt %d/%d, waiting %.0fs)",
+                    "429 from %s (attempt %d/%d, waiting %s)",
                     url[:80],
                     attempt + 1,
                     self._max_retries,
-                    wait,
+                    describe_wait(wait),
                 )
                 time.sleep(wait)
                 continue

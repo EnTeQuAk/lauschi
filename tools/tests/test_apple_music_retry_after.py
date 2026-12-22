@@ -12,10 +12,7 @@ from email.utils import format_datetime
 
 import pytest
 
-from lauschi_catalog.providers._retry import (
-    _RETRY_AFTER_DEFAULT,
-    _RETRY_AFTER_MAX,
-)
+from lauschi_catalog.providers._retry import _RETRY_AFTER_DEFAULT
 from lauschi_catalog.providers._retry import (
     parse_retry_after as _parse_retry_after,
 )
@@ -32,9 +29,7 @@ from lauschi_catalog.providers._retry import (
         ),
         pytest.param("0", 0.0, id="zero"),
         pytest.param("-3", 0.0, id="a bogus negative clamps to zero"),
-        pytest.param(
-            "3600", _RETRY_AFTER_MAX, id="a five-minute wait clamps to the cap"
-        ),
+        pytest.param("8013", 8013.0, id="a wait of hours is kept"),
     ],
 )
 def test_seconds_form_parses_and_clamps(raw, expected):
@@ -52,10 +47,10 @@ def test_parses_http_date_in_future():
     assert 8 <= parsed <= 12
 
 
-def test_clamps_http_date_far_future_to_max():
+def test_keeps_the_whole_wait_of_an_http_date_hours_away():
     future = datetime.now(timezone.utc) + timedelta(hours=2)
     header = format_datetime(future, usegmt=True)
-    assert _parse_retry_after(header) == _RETRY_AFTER_MAX
+    assert _parse_retry_after(header) == pytest.approx(7200, abs=2)
 
 
 def test_clamps_http_date_in_past_to_zero():
@@ -77,6 +72,8 @@ def test_clamps_http_date_in_past_to_zero():
         "not a number",
         "abc123",
         "tomorrow",
+        "inf",
+        "nan",
     ],
 )
 def test_returns_default_on_unparseable(raw):

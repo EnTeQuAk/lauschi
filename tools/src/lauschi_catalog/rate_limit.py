@@ -13,6 +13,7 @@ from tenacity import (
 )
 
 from lauschi_catalog.agent_deps import Progress, _noop
+from lauschi_catalog.providers._retry import describe_wait, parse_retry_after
 from lauschi_catalog.retry import _exception_chain, describe_failure, is_retryable
 
 #: Fresh attempts per agent call before the phase gives up. The audit
@@ -43,10 +44,9 @@ def extract_retry_delay(exc: BaseException) -> float | None:
         response = getattr(layer, "response", None)
         headers = getattr(response, "headers", None)
         if headers is not None and _is_rate_limit(layer):
-            try:
-                return min(max(float(headers.get("retry-after") or 0), 0.0), 60.0)
-            except TypeError, ValueError:
-                pass
+            hint = headers.get("retry-after")
+            if hint:
+                return parse_retry_after(hint)
     return None
 
 
@@ -71,7 +71,8 @@ async def run_with_rate_limit_retry(
 
     Uses tenacity for retry orchestration with our domain-specific
     retry predicate (is_retryable), server-suggested delay parsing
-    from 429 responses.
+    from 429 responses. A delay the server names is waited out in full,
+    ``max_delay`` caps only our own backoff.
 
     Set retry_timeout=False to let asyncio.TimeoutError propagate
     immediately (useful when the timeout is an outer operation
@@ -88,7 +89,7 @@ async def run_with_rate_limit_retry(
         if exc is not None:
             server_delay = extract_retry_delay(exc)
             if server_delay is not None:
-                return min(server_delay, max_delay)
+                return server_delay
         attempt = retry_state.attempt_number
         return min(base_delay * (2 ** (attempt - 1)), max_delay)
 
@@ -101,13 +102,13 @@ async def run_with_rate_limit_retry(
         if isinstance(exc, asyncio.TimeoutError):
             on_progress(
                 f"{phase} attempt {attempt}/{max_retries} "
-                f"timed out, retrying in {wait:.1f}s...",
+                f"timed out, retrying in {describe_wait(wait)}...",
             )
         else:
             on_progress(
                 f"{phase} attempt {attempt}/{max_retries} "
                 f"failed ({describe_failure(exc)}), "
-                f"retrying in {wait:.1f}s...",
+                f"retrying in {describe_wait(wait)}...",
             )
 
     attempt_count = 0

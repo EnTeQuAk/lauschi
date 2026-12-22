@@ -71,6 +71,43 @@ def test_spotify_429_retries_with_retry_after_and_succeeds(tmp_path, monkeypatch
     assert 3.0 in sleeps  # the server's hint, not the default
 
 
+def test_a_wait_longer_than_the_token_lives_gets_a_fresh_token(tmp_path, monkeypatch):
+    provider = _spotify(SpotifyProvider, tmp_path, monkeypatch)
+    clock = {"now": time.time()}
+    monkeypatch.setattr(time, "time", lambda: clock["now"])
+    monkeypatch.setattr(time, "sleep", lambda s: clock.update(now=clock["now"] + s))
+    first_token = provider._token
+    used: list[str] = []
+
+    def fake_get(url, headers=None, params=None, timeout=None):
+        used.append(headers["Authorization"])
+        if len(used) == 1:
+            return _response(429, {}, {"Retry-After": "8013"})
+        return _response(200, {"id": "a1"})
+
+    monkeypatch.setattr(requests, "get", fake_get)
+    assert provider._get("albums/a1") == {"id": "a1"}
+    assert used == [f"Bearer {first_token}", f"Bearer {provider._token}"]
+    assert provider._token != first_token
+
+
+def test_the_token_request_waits_as_long_as_spotify_asks(tmp_path, monkeypatch):
+    monkeypatch.setenv("SPOTIFY_CLIENT_ID", "id")
+    monkeypatch.setenv("SPOTIFY_CLIENT_SECRET", "sec")
+    monkeypatch.setattr(spotify_mod, "CACHE_DIR", tmp_path / "spotify-cache")
+    sleeps: list[float] = []
+    monkeypatch.setattr(time, "sleep", sleeps.append)
+    answers = iter(
+        [
+            _response(429, {}, {"Retry-After": "8013"}),
+            _response(200, {"access_token": "tok"}),
+        ]
+    )
+    monkeypatch.setattr(requests, "post", lambda *args, **kwargs: next(answers))
+    assert SpotifyProvider()._token == "tok"
+    assert sleeps == [8013.0]
+
+
 @pytest.mark.parametrize(("throttled", "succeeds"), [(4, True), (5, False)])
 def test_429_retry_budget_is_five_attempts(
     tmp_path, monkeypatch, throttled: int, succeeds: bool
