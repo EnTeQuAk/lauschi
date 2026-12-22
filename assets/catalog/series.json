@@ -3902,6 +3902,7 @@
             {"id": "1687693100", "episode": 63, "title": "63: Welt des Amazonas / Abenteuer Anden", "release_date": "2017-10-06", "barcode": "4064066049256"},
             {"id": "1687700028", "episode": 64, "title": "64: Inuit - Jäger im Eis / Abenteuer Arktis", "release_date": "2018-03-23", "barcode": "4064066049355"},
             {"id": "1687673808", "episode": 65, "title": "65: Wunder Evolution / Darwins Weltreise", "release_date": "2018-03-23", "barcode": "4064066049270"},
+            {"id": "1690224036", "title": "Pyramiden", "release_date": "2012", "barcode": "4066339784161"},
             {"id": "1731390035", "title": "Korallenriffe", "release_date": "2013-03-22", "barcode": "4099995255188"},
             {"id": "1768782748", "title": "Vulkane", "release_date": "2013-03-22", "barcode": "4099995787863"},
             {"id": "1687679530", "title": "Abenteuer Tauchen", "release_date": "2014-03-21", "barcode": "4066339028692"},
@@ -3947,17 +3948,6 @@
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T07:51:18.103290+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T07:51:18.103290+00:00", "number": 40, "range_end": null, "reason": "Original double-feature 'Folge 40: Das alte Ägypten/ Pyramiden' was removed from streaming platforms per Wikipedia evidence about catalog restructuring. Standalone 'Pyramiden' re-releases are available but are separate productions, not the original numbered episode."},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:42:55.774201+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-05-31T16:42:55.774201+00:00", "number": 56, "range_end": null, "reason": "Not available in Spotify or Apple Music catalogs"},
           {"curated_by": "minimax-m2.7", "curated_at": "2026-05-31T16:42:55.774201+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-05-31T16:42:55.774201+00:00", "number": 58, "range_end": null, "reason": "Not available in Spotify or Apple Music catalogs"}
-        ],
-        "sub_series": [
-          {
-            "curated_by": "minimax-m2.7",
-            "curated_at": "2026-10-02T21:57:39.386691+00:00",
-            "audited_by": "gemma4:31b",
-            "audited_at": "2026-10-14T06:41:30.480515+00:00",
-            "label": "was_ist_was_junior",
-            "album_ids": ["1825810857", "1825811391", "1834089739", "1874583036", "1z1oko2zKQgFVnsWU191ai", "2t3BxR0nXaCpmofip8nkjd", "3zRg4X2cAFCfsdBOnMlGjI", "4hNm3ttNwgbFJrrpgCzbLm", "5uTp0gYvT3JmYVRnlAmHMn", "6768690987", "6791481468", "7GcEkwSOcuNxFDaN7fFqXX"],
-            "reason": "Short-format preschool product line (11-18 min), 1.5-3 min uniform tracks, different artist credit 'WAS IST WAS Meine Welt & Was ist Was', distinct from main series Hörspiele."
-          }
         ]
       }
     },
@@ -5122,8 +5112,7 @@
             {"id": "1873258029", "episode": 255, "title": "Folge 255: Die Zukunft der Seefahrt", "release_date": "2026-03-06", "barcode": "4069829516679"},
             {"id": "1873258060", "episode": 256, "title": "Folge 256: Das Pontypandy-Genuss-Festival", "release_date": "2026-03-13", "barcode": "4069829516686"},
             {"id": "1873257652", "episode": 257, "title": "Folge 257: Die Magische Mandini und der Große Normanski", "release_date": "2026-03-20", "barcode": "4069829516709"},
-            {"id": "1873258100", "episode": 258, "title": "Folge 258: Die große Show", "release_date": "2026-03-27", "barcode": "4069829516730"},
-            {"id": "6772149541", "title": "Folge 135: Norman sieht Gespenster", "release_date": "2026-05-29", "barcode": "4066339692879"}
+            {"id": "1873258100", "episode": 258, "title": "Folge 258: Die große Show", "release_date": "2026-03-27", "barcode": "4069829516730"}
           ]
         }
       },
@@ -11204,6 +11193,7 @@
           "artist_ids": ["1634428590"],
           "albums": [
             {"id": "1485714002", "episode": 3, "title": "Wir Kinder aus Bullerbü 3: Immer lustig in Bullerbü", "release_date": "1988-02-01", "barcode": "4064066013516"},
+            {"id": "1489982401", "title": "Wir Kinder aus Bullerbü", "release_date": "1988-02-01", "barcode": "4064066253400"},
             {"id": "1485705465", "title": "Wir Kinder aus Bullerbü - Das Hörspiel", "release_date": "1988-02-01", "barcode": "4064066013547"}
           ]
         }
@@ -11473,7 +11463,8 @@
             {"id": "4jUPMhSzcyxhWPGS1Z3SKL", "episode": 172, "title": "Folge 172: als Kapitän", "release_date": "2026-09-18", "barcode": "4033694055724"},
             {"id": "6JQDzjlpPPi7wvJbKmMBg1", "episode": 173, "title": "Folge 173: als Weihnachtselefant", "release_date": "2026-11-13", "barcode": "4033694055731"},
             {"id": "1rB56nfS0qKb2uanVdLOTw", "title": "als Apotheker (Sonderedition)", "release_date": "2005", "barcode": "190295919665"},
-            {"id": "4q0aiPJ28KdtBUacIzzuoM", "title": "Benjamin Blümchen: Das Original-Hörspiel zum Kinofilm", "release_date": "2019-08-02", "barcode": "4033694010389"}
+            {"id": "4q0aiPJ28KdtBUacIzzuoM", "title": "Benjamin Blümchen: Das Original-Hörspiel zum Kinofilm", "release_date": "2019-08-02", "barcode": "4033694010389"},
+            {"id": "6omdBXnJMvLS2c9rAIHLfN", "title": "Adventskalender: Das große Weihnachtssingen", "release_date": "2022-12-24", "barcode": "5054197427060"}
           ]
         },
         "apple_music": {
@@ -11653,7 +11644,8 @@
             {"id": "6794742450", "episode": 172, "title": "Folge 172: als Kapitän", "release_date": "2026-09-18", "barcode": "4033694555729"},
             {"id": "6813187494", "episode": 173, "title": "Folge 173: als Weihnachtselefant", "release_date": "2026-11-13", "barcode": "4033694555736"},
             {"id": "6828959643", "episode": 174, "title": "Folge 174: auf dem Flohmarkt", "release_date": "2027-01-15", "barcode": "4033694555743"},
-            {"id": "1069138151", "title": "Benjamin Blümchen als Apotheker (Sonderedition)", "release_date": "2005", "barcode": "825646201877"}
+            {"id": "1069138151", "title": "Benjamin Blümchen als Apotheker (Sonderedition)", "release_date": "2005", "barcode": "825646201877"},
+            {"id": "1652301632", "title": "Adventskalender: Das große Weihnachtssingen", "release_date": "2022-11-11", "barcode": "5054197427046"}
           ]
         }
       },
@@ -13346,7 +13338,6 @@
             {"id": "1811631775", "title": "Mit Kindern singen - Rolfs Gitarrenschule", "release_date": "2010-01-01", "barcode": "4069828391055"},
             {"id": "1442368890", "title": "3 Klassiker für Kinder", "release_date": "2015-02-02", "barcode": "00602547129512"},
             {"id": "1442645075", "title": "Rolfs neue Vogelhochzeit", "release_date": "2017-04-07", "barcode": "00602557395174"},
-            {"id": "1444622792", "title": "Versuch's noch mal mit Weihnachten - Single", "release_date": "2017-12-01", "barcode": "00602567159209"},
             {"id": "1555436995", "title": "Mein Jahr des Kindes - Single", "release_date": "2021-03-05", "barcode": "00602435857961"},
             {"id": "1560352261", "title": "Hey du da im Radio (feat. Deine Freunde) - Single", "release_date": "2021-04-02", "barcode": "00602435981437"},
             {"id": "1620464052", "title": "Meine Hits und Herzenslieder", "release_date": "2022-05-06", "barcode": "00600753963098"},
@@ -13591,6 +13582,7 @@
             {"id": "6hMFI9kv0QDZ0HVH7SppQ0", "title": "Drück auf Pause", "release_date": "2025-01-17", "barcode": "04019589061162"},
             {"id": "6BEJJiXUWn3PoWJObBAIwo", "title": "Ich muss aber nicht", "release_date": "2025-05-09", "barcode": "00602478111273"},
             {"id": "7oQ6iaqSU7BupbjbPf1A1V", "title": "Backe, Backe Pizza!", "release_date": "2025-05-30", "barcode": "00602478349478"},
+            {"id": "6w8mh54b84Gm4Z0oqScUhg", "title": "Disney Jr.: Marvels Iron Man und seine fantastischen Freunde", "release_date": "2025-09-26", "barcode": "00050087587444"},
             {"id": "7craYUbuGbKlBN4vmMxWbV", "title": "Bestimmer", "release_date": "2026-03-13", "barcode": "00199957589277"},
             {"id": "2yAfyPySzpqmornsC4bHqy", "title": "Schluckauf", "release_date": "2026-04-10", "barcode": "00199957739511"},
             {"id": "7rhXqnfugjWLVzbigSoDWG", "title": "Die Kinder spielen verrückt", "release_date": "2026-05-07", "barcode": "04019589061230"},
@@ -14495,6 +14487,7 @@
             {"id": "746p3zUw2cGWsJ41L29KEt", "title": "Zuhause so viel Spaß", "release_date": "2020-04-08", "barcode": "886448388494"},
             {"id": "09v44X9Jfqgqe9UgWVXCVn", "title": "Dinofreunde", "release_date": "2021-06-18", "barcode": "886449362882"},
             {"id": "4tfpNVyHa51Mdhn9GkSZ8n", "title": "Der Freundschafts-Song", "release_date": "2023-11-17", "barcode": "196871556453"},
+            {"id": "4yP7jzVMUKYVO0FqZcGdck", "title": "Pommesgabel", "release_date": "2024-02-02", "barcode": "196871407755"},
             {"id": "0h5fmJ4j0vpBIdV3GSk70H", "title": "Heavy Halloween", "release_date": "2024-09-06", "barcode": "196872355765"},
             {"id": "0c9kyV9SXhc8Ndi6kksl6e", "title": "Pommesgabel - Reload", "release_date": "2024-11-29", "barcode": "196872537987"},
             {"id": "5x9hTBStYE8KWcSICsuQeU", "title": "Trotzdem beste Freunde", "release_date": "2025-07-18", "barcode": "00602478703164"},
@@ -14651,7 +14644,6 @@
             {"id": "1442489633", "title": "Heut' Ist Partytime", "release_date": "2002-01-01", "barcode": "00044006601823"},
             {"id": "1442495441", "title": "Roby Und Die Piraten", "release_date": "2002-01-01", "barcode": "00044006603520"},
             {"id": "1442416630", "title": "Sicher ist sicher", "release_date": "2002-01-01", "barcode": "00044006604527"},
-            {"id": "1767815829", "title": "Beatles für Kinder (Remastered 2024)", "release_date": "2003", "barcode": "00602475234487"},
             {"id": "1442243760", "title": "24 Türchen", "release_date": "2003-01-01", "barcode": "00602498094150"},
             {"id": "1832718259", "title": "Ferien mit Pongo - Single", "release_date": "2003-01-01", "barcode": "199506305006"},
             {"id": "1442765937", "title": "Hejo Weihnachtsmann", "release_date": "2003-01-01", "barcode": "00602498085646"},
@@ -14693,7 +14685,6 @@
             {"id": "1686502484", "title": "Tanz mit der Gans - Single", "release_date": "2023-05-19", "barcode": "00602455688668"},
             {"id": "1688642947", "title": "Das Disco Krokodil - Die Sommer-Edition", "release_date": "2023-06-02", "barcode": "00602455863362"},
             {"id": "1703828565", "title": "Herbst Kinderdisco mit Volker Rosin", "release_date": "2023-09-08", "barcode": "00602458471113"},
-            {"id": "1830059749", "title": "Sonnentherme Megamix - Single", "release_date": "2024-03-27", "barcode": "199509549384"},
             {"id": "1739630419", "title": "Tierische Kinderdisco", "release_date": "2024-05-03", "barcode": "00602465096439"},
             {"id": "1760393756", "title": "Kindergeburtstag mit Volker Rosin", "release_date": "2024-08-16", "barcode": "00602475069126"},
             {"id": "1797827534", "title": "Kinderdisco beim Autofahren mit Volker Rosin", "release_date": "2025-02-23", "barcode": "00602478020841"},
@@ -14898,6 +14889,7 @@
             {"id": "3ztExg6OkrHguA0FcvvhM9", "title": "Elsa, der rosa Elefant", "release_date": "2022-02-11", "barcode": "4056813337525"},
             {"id": "09EOpdRy4SjfwrmEG6nycW", "title": "Doppelt so hoch (Das Umarmungslied)", "release_date": "2022-02-18", "barcode": "4056813342826"},
             {"id": "7kVj5bFEPhaocFKyRj4LK6", "title": "Das vier Fälle Lied - Teil 1", "release_date": "2022-03-18", "barcode": "4056813352719"},
+            {"id": "1YelNpTECLKqjSy8LLv2f9", "title": "Das vier Fälle Lied - Teil 2", "release_date": "2022-04-01", "barcode": "4056813361223"},
             {"id": "5rm4HpXFmWi6lgMg6EcFpB", "title": "Das Lied vom Fehler", "release_date": "2022-04-15", "barcode": "4056813365245"},
             {"id": "3vtanYgPbgGQvD1SaPw3Pz", "title": "Das Lied der Klangbuchstaben", "release_date": "2022-04-22", "barcode": "4056813366808"},
             {"id": "7HFVqjUlQmIJ9C5zipdf2X", "title": "Papa Müsli, Vol. 1", "release_date": "2022-05-06", "barcode": "4250548415170"},
@@ -15026,6 +15018,7 @@
             {"id": "1689806845", "title": "Elsa, der rosa Elefant - Single", "release_date": "2022-02-11", "barcode": "4056813337525"},
             {"id": "1689808336", "title": "Doppelt so hoch (Das Umarmungslied) - Single", "release_date": "2022-02-18", "barcode": "4056813342826"},
             {"id": "1689808434", "title": "Das vier Fälle Lied - Teil 1 - Single", "release_date": "2022-03-18", "barcode": "4056813352719"},
+            {"id": "1689807589", "title": "Das vier Fälle Lied - Teil 2 - Single", "release_date": "2022-04-01", "barcode": "4056813361223"},
             {"id": "1689807535", "title": "Das Lied vom Fehler - Single", "release_date": "2022-04-15", "barcode": "4056813365245"},
             {"id": "1689807765", "title": "Das Lied der Klangbuchstaben - Single", "release_date": "2022-04-22", "barcode": "4056813366808"},
             {"id": "1689808684", "title": "Papa Müsli, Vol. 1", "release_date": "2022-05-06", "barcode": "4250548415170"},
@@ -17237,6 +17230,7 @@
             {"id": "2ZkhxzNY4NfZo43nJzYkBn", "title": "Was wir zum Leben brauchen – Neue christliche Kinderlieder", "release_date": "2021-02-22", "barcode": "4064832415254"},
             {"id": "5ix5rdEa1eVbj0tgKdGN8J", "title": "Earth • Choir • Kids – Unsere Stimmen für das Klima", "release_date": "2022-02-18", "barcode": "4064832859980"},
             {"id": "3ulnVtU8rZetw5dRIbc6Ht", "title": "Gott, wir müssen reden!", "release_date": "2022-05-27", "barcode": "4064832989335"},
+            {"id": "3TWa7hoGru2P8rFYKaB2rU", "title": "Unterwegs zu den Kindern dieser Welt", "release_date": "2022-09-23", "barcode": "4099885394096"},
             {"id": "5G8SLTdk6fgu5D8GnQdXWV", "title": "Weihnachten unterm Sternenzelt – Die Lieder zum Konzert", "release_date": "2024-10-01", "barcode": "4068992537979"},
             {"id": "0r856aeFy3HguUOguPfYQO", "title": "Meine Lieder – Mein Leben – Die Songs zum Buch", "release_date": "2025-04-07", "barcode": "4068992369044"},
             {"id": "0jgc4hHkBdS4GWtc4nIjcT", "title": "Meine Lieder – Mein Leben – Farewell-Gala-Konzert (Live)", "release_date": "2025-05-24", "barcode": "4068992713984"},
@@ -18412,9 +18406,11 @@
             {"id": "5AIne2dginz0Y4YvflooBr", "title": "Eule findet den Beat - Auf Europatour - Die Songs", "release_date": "2016-03-11", "barcode": "00602547765550"},
             {"id": "3sYgFUztZnNDjfPepBdeft", "title": "Eule findet den Beat - mit Gefühl - Die Songs", "release_date": "2020-03-27", "barcode": "00602508494352"},
             {"id": "4BFa9zVIU3vrF5neD4hKy6", "title": "Eule findet den Beat - mit Instrumenten - Die Songs", "release_date": "2022-11-11", "barcode": "00602445861552"},
+            {"id": "4F7d3oLx9FF59hjrzYVGmr", "title": "Eule findet den Beat – Die Party-Songs", "release_date": "2022-12-02", "barcode": "00602455017055"},
             {"id": "2cPvP7LxfBZ99YE4ieQVeq", "title": "Ich mach mein Leben Gold", "release_date": "2024-05-17", "barcode": "00602465794687"},
             {"id": "1bYD4jUtb3YPDKG8U3fEVk", "title": "Musikunterricht mit Eule findet den Beat", "release_date": "2025-08-15", "barcode": "00602478911361"},
-            {"id": "4e6wJ6A5hWoTeDm5ZUmtdA", "title": "Sommerlieder mit Eule", "release_date": "2025-08-15", "barcode": "00602478911392"}
+            {"id": "4e6wJ6A5hWoTeDm5ZUmtdA", "title": "Sommerlieder mit Eule", "release_date": "2025-08-15", "barcode": "00602478911392"},
+            {"id": "78TUqLetpSUDyNEe5h0zL0", "title": "Gute Laune Hits von Eule", "release_date": "2026-05-01", "barcode": "00199957853422"}
           ]
         },
         "apple_music": {
@@ -18424,9 +18420,11 @@
             {"id": "1442270668", "title": "Eule findet den Beat - Auf Europatour - Die Songs", "release_date": "2016-03-11", "barcode": "00602547765550"},
             {"id": "1494721786", "title": "Eule findet den Beat - mit Gefühl - Die Songs", "release_date": "2020-03-27", "barcode": "00602508494352"},
             {"id": "1646624029", "title": "Eule findet den Beat 4 - Die Songs", "release_date": "2022-11-11", "barcode": "00602445861552"},
+            {"id": "1656101966", "title": "Eule findet den Beat – Die Party-Songs", "release_date": "2022-12-02", "barcode": "00602455017055"},
             {"id": "1745297671", "title": "Ich mach mein Leben Gold - Single", "release_date": "2024-05-17", "barcode": "00602465794809"},
             {"id": "1833020770", "title": "Musikunterricht mit Eule findet den Beat", "release_date": "2025-08-15", "barcode": "00602478911361"},
-            {"id": "1833052843", "title": "Sommerlieder mit Eule", "release_date": "2025-08-15", "barcode": "00602478911392"}
+            {"id": "1833052843", "title": "Sommerlieder mit Eule", "release_date": "2025-08-15", "barcode": "00602478911392"},
+            {"id": "1893743478", "title": "Gute Laune Hits von Eule", "release_date": "2026-05-01", "barcode": "00199957853422"}
           ]
         }
       }
@@ -19602,8 +19600,7 @@
           "artist_ids": ["7sRF5KPi10c3pueaKGmArz"],
           "albums": [
             {"id": "2Xhhdx6lKpwEPa07oXPOZa", "episode": 2, "title": "Karlsson vom Dach 2. Karlsson fliegt wieder. Hörspielklassiker", "release_date": "1962", "barcode": "4064067428869"},
-            {"id": "7g9oI6MyAwMOheznKQc7GX", "episode": 3, "title": "Karlsson vom Dach 3. Der beste Karlsson der Welt. Hörspielklassiker", "release_date": "1995-02-01", "barcode": "4064067428562"},
-            {"id": "0aoF0ZLxsdO3PGoTqAtldz", "title": "Karlsson geht zur Geburtstagsfeier", "release_date": "1955", "barcode": "4066338971722"}
+            {"id": "7g9oI6MyAwMOheznKQc7GX", "episode": 3, "title": "Karlsson vom Dach 3. Der beste Karlsson der Welt. Hörspielklassiker", "release_date": "1995-02-01", "barcode": "4064067428562"}
           ]
         },
         "apple_music": {
@@ -20321,6 +20318,8 @@
           "albums": [
             {"id": "3bbFly6zBqFp6Sp5jk2n1V", "title": "Jim Knopf und Lukas der Lokomotivführer", "release_date": "1973-01-01", "barcode": "4064067303722"},
             {"id": "3MpO7ItzjK8ADRMq3q9nmt", "title": "Jim Knopf und die Wilde 13", "release_date": "1973-01-01", "barcode": "4064067303739"},
+            {"id": "4iyysgUrEoLyQytonklJXk", "title": "Jim Knopf - Hörspiele: Jim Knopf und Lukas der Lokomotivführer - Das Hörspiel", "release_date": "2009", "barcode": "4057664537218"},
+            {"id": "5MjawExCW8GQ3V1b2mQzch", "title": "Jim Knopf - Hörspiele: Jim Knopf und die Wilde 13 - Das Hörspiel", "release_date": "2009", "barcode": "4057664537201"},
             {"id": "4D3freTvvr9R3IY9ffoPJE", "title": "Jim Knopf - Hörspiele: Jim Knopf und Lukas der Lokomotivführer - Das Hörspiel", "release_date": "2023-03-24", "barcode": "4066339614062"},
             {"id": "1zrUuet13zT0U6zVE4DGeh", "title": "Jim Knopf - Hörspiele: Jim Knopf und die Wilde 13 - Das Hörspiel", "release_date": "2023-03-24", "barcode": "4066339614079"}
           ]
@@ -20332,6 +20331,7 @@
             {"id": "1686043874", "title": "Jim Knopf und die Wilde 13", "release_date": "1973-01-01", "barcode": "4057664684158"},
             {"id": "1587881546", "title": "Jim Knopf - Hörspiele: Jim Knopf und Lukas der Lokomotivführer - Das Hörspiel", "release_date": "1999-06-30", "barcode": "4057664537218"},
             {"id": "1672070050", "title": "Jim Knopf und Lukas der Lokomotivführer - Das Hörspiel", "release_date": "1999-06-30", "barcode": "4066339479821"},
+            {"id": "1587875100", "title": "Jim Knopf - Hörspiele: Jim Knopf und die Wilde 13 - Das Hörspiel", "release_date": "2000-06-21", "barcode": "4057664537201"},
             {"id": "1672014052", "title": "Jim Knopf - Hörspiele: Jim Knopf und die Wilde 13 - Das Hörspiel", "release_date": "2000-06-21", "barcode": "4066339479838"}
           ]
         }
@@ -20546,8 +20546,7 @@
             {"id": "1692770508", "episode": 34, "title": "Gute-Nacht-Geschichten - Folge 34: Hilfe, ich kann nicht schlafen!", "release_date": "2023-07-07", "barcode": "5054197719844"},
             {"id": "1772761022", "episode": 35, "title": "Gute-Nacht-Geschichten - Folge 35:  Der mutige Löwe", "release_date": "2024-11-08", "barcode": "4033694550458"},
             {"id": "1843651398", "episode": 36, "title": "Gute-Nacht-Geschichten - Folge 36: Die Zoomärchenstunde", "release_date": "2025-10-31", "barcode": "4033694550465"},
-            {"id": "6770476376", "episode": 37, "title": "Gute-Nacht-Geschichten - Folge 37: Der Funkenregenbogen", "release_date": "2026-06-19", "barcode": "4033694550472"},
-            {"id": "1287204519", "title": "Gute Nacht Geschichten - Folge 13: Die Traumfee-Königin Karolila", "release_date": "2010-01-01", "barcode": "190295731236"}
+            {"id": "6770476376", "episode": 37, "title": "Gute-Nacht-Geschichten - Folge 37: Der Funkenregenbogen", "release_date": "2026-06-19", "barcode": "4033694550472"}
           ]
         }
       },
@@ -20576,7 +20575,6 @@
         "spotify": {
           "artist_ids": ["1l6d0RIxTL3JytlLGvWzYe"],
           "albums": [
-            {"id": "6omdBXnJMvLS2c9rAIHLfN", "title": "Adventskalender: Das große Weihnachtssingen", "release_date": "2022-12-24", "barcode": "5054197427060"},
             {"id": "5s07qikQaxOyV0CenyJ23J", "title": "Frühling mit Benjamin (Hörspiele zur TV-Serie)", "release_date": "2026-04-24", "barcode": "4033694747162"},
             {"id": "06WqykBOQJpIF1VqwavWWh", "title": "Benjamin und die Tiere (Hörspiele zur TV-Serie)", "release_date": "2026-05-08", "barcode": "4033694747179"},
             {"id": "0NPwHLmOebRIlC9JoqDiDc", "title": "Sommer mit Benjamin (Hörspiele zur TV-Serie)", "release_date": "2026-07-24", "barcode": "4033694747186"},
@@ -23197,6 +23195,7 @@
           "artist_ids": ["7sRF5KPi10c3pueaKGmArz"],
           "albums": [
             {"id": "6R85JdyKuN1SwPDMnfRM8Q", "title": "Astrid Lindgren erzählt: Karlsson vom Dach", "release_date": "1955", "barcode": "4064067429590"},
+            {"id": "0aoF0ZLxsdO3PGoTqAtldz", "title": "Karlsson geht zur Geburtstagsfeier", "release_date": "1955", "barcode": "4066338971722"},
             {"id": "0Zlzie7V9eAE3veEIqjUUf", "title": "Karlsson vom Dach 1", "release_date": "1955", "barcode": "4064067428555"},
             {"id": "5ICxIDwtoMPdhZUYCRE2Cw", "title": "Nils Karlsson-Däumling und andere Geschichten (Ungekürzte Lesung)", "release_date": "1957-02-01", "barcode": "4064067428524"},
             {"id": "3yjzFjTIJQDVjk8YdZGDs2", "title": "Tomte Tummetott und andere Geschichten (Ungekürzte Lesung)", "release_date": "1960-08-01", "barcode": "4064067429316"},
