@@ -23769,6 +23769,28 @@
         },
         "spotify": {"no_artist_page": "Spotify has none of these readings, neither by barcode nor by title (checked 2026-12)."}
       }
+    },
+    {
+      "id": "kira_kolumna_real_talk",
+      "title": "Kira Kolumna: Kiras Real Talk",
+      "aliases": ["Kiras Real Talk"],
+      "episode_pattern": null,
+      "content_type": "hoerspiel",
+      "split_from": "kira_kolumna",
+      "providers": {
+        "spotify": {
+          "artist_ids": ["4ZRVadQQ7rbyhiGZurqb72"],
+          "albums": [
+            {"id": "6dwmH1CopKrEZhblvepBS8", "title": "Kiras Real Talk: Erster Crush / Erdbeerwoche", "release_date": "2026-10-16", "barcode": "4033694025413"}
+          ]
+        },
+        "apple_music": {
+          "artist_ids": ["1580082096"],
+          "albums": [
+            {"id": "6817054948", "title": "Kiras Real Talk: Erster Crush / Erdbeerwoche", "release_date": "2026-10-16", "barcode": "4033694525418"}
+          ]
+        }
+      }
     }
   ]
 }
