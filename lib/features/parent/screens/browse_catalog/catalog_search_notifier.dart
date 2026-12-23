@@ -106,8 +106,12 @@ class CatalogSearch extends _$CatalogSearch {
     return const CatalogSearchState();
   }
 
-  /// Run a search: album search + catalog matching + hero series, and
-  /// (in music mode on Spotify) playlist results.
+  /// Run a search: hero series from the catalog, then album search + catalog
+  /// matching, and (in music mode on Spotify) playlist results.
+  ///
+  /// The hero series need no network, so they show right away and stay when
+  /// the store request fails. Results of the search before are cleared at the
+  /// same time, so they never show below series they don't belong to.
   ///
   /// Album and playlist fetches share one generation, so overlapping
   /// searches discard each other's results cleanly instead of one leaking
@@ -119,13 +123,26 @@ class CatalogSearch extends _$CatalogSearch {
     SpotifySession? playlistSession,
   }) async {
     final gen = ++_generation;
-    state = state.copyWith(isSearching: true);
+    final catalog = ref.read(catalogServiceProvider).value;
+    final isMusicMode = state.isMusicMode;
+    final allCatalogHits =
+        catalog
+            ?.search(query)
+            .where((s) => s.hasCuratedAlbumsFor(source.provider))
+            .where((s) => isMusicMode ? s.isMusic : !s.isMusic)
+            .toList() ??
+        [];
+    state = CatalogSearchState(
+      searchMode: state.searchMode,
+      heroSeries: allCatalogHits.take(maxCatalogResults).toList(),
+      totalCatalogHits: allCatalogHits.length,
+      isSearching: true,
+    );
 
     try {
       final albums = await source.searchAlbums(query);
       if (gen != _generation) return;
 
-      final catalog = ref.read(catalogServiceProvider).value;
       final matches =
           catalog != null
               ? albums
@@ -150,25 +167,13 @@ class CatalogSearch extends _$CatalogSearch {
         },
       );
 
-      final isMusicMode = state.isMusicMode;
-      final allCatalogHits =
-          catalog
-              ?.search(query)
-              .where((s) => s.hasCuratedAlbumsFor(source.provider))
-              .where((s) => isMusicMode ? s.isMusic : !s.isMusic)
-              .toList() ??
-          [];
-
       final indices = sortByCatalogMatch(matches, albums.length);
       final sortedAlbums = [for (final i in indices) albums[i]];
       final sortedMatches = [for (final i in indices) matches[i]];
 
       state = state.copyWith(
         albums: sortedAlbums,
-        playlists: const [],
         catalogMatches: sortedMatches,
-        heroSeries: allCatalogHits.take(maxCatalogResults).toList(),
-        totalCatalogHits: allCatalogHits.length,
         hasSearched: true,
       );
 

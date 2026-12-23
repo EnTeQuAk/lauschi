@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +38,14 @@ class _FakeSource implements CatalogSource {
 
   @override
   void cancelCover(String albumId) {}
+}
+
+/// Answers when the test completes [answer], like a slow store.
+class _WaitingSource extends _FakeSource {
+  final answer = Completer<List<CatalogAlbumResult>>();
+
+  @override
+  Future<List<CatalogAlbumResult>> searchAlbums(String query) => answer.future;
 }
 
 class _FailingSource extends _FakeSource {
@@ -268,6 +278,107 @@ void main() {
         isFalse,
         reason: 'finally resets the spinner for an Error too',
       );
+    });
+  });
+
+  group('series cards while the store is searching', () {
+    late CatalogService catalog;
+    late ProviderContainer container;
+
+    setUpAll(() async => catalog = await CatalogService.load());
+
+    setUp(() {
+      container =
+          setup(
+            overrides: [
+              catalogServiceProvider.overrideWithValue(AsyncData(catalog)),
+            ],
+          ).container;
+    });
+    tearDown(() => container.dispose());
+
+    CatalogSearch notifier() =>
+        container.read(catalogSearchProvider(ProviderType.spotify).notifier);
+    CatalogSearchState state() =>
+        container.read(catalogSearchProvider(ProviderType.spotify));
+
+    test('show before the store answers', () async {
+      final source = _WaitingSource();
+      final search = notifier().search('yakari', source);
+
+      expect(state().heroSeries.first.id, 'yakari');
+      expect(state().totalCatalogHits, greaterThan(0));
+      expect(state().isSearching, isTrue);
+
+      source.answer.complete([_album('a1')]);
+      await search;
+
+      expect(state().heroSeries.first.id, 'yakari');
+      expect(state().albums, hasLength(1));
+      expect(state().isSearching, isFalse);
+    });
+
+    test('stay when the store fails', () async {
+      await expectLater(
+        notifier().search('yakari', _FailingSource()),
+        throwsA(isA<Exception>()),
+      );
+
+      expect(state().heroSeries.first.id, 'yakari');
+      expect(state().isSearching, isFalse);
+    });
+
+    test('never show next to the albums of the search before', () async {
+      await notifier().search('conni', _FakeSource(albums: [_album('a1')]));
+
+      final source = _WaitingSource();
+      final search = notifier().search('yakari', source);
+
+      expect(state().heroSeries.first.id, 'yakari');
+      expect(state().albums, isEmpty);
+      expect(state().catalogMatches, isEmpty);
+
+      source.answer.complete([]);
+      await search;
+    });
+
+    test('a failed search does not claim there were no results', () async {
+      await notifier().search('conni', _FakeSource(albums: [_album('a1')]));
+
+      await expectLater(
+        notifier().search('xyznonexistent123', _FailingSource()),
+        throwsA(isA<Exception>()),
+      );
+
+      expect(state().albums, isEmpty);
+      expect(state().hasSearched, isFalse);
+    });
+
+    test('belong to the latest search', () async {
+      final slow = _WaitingSource();
+      final first = notifier().search('conni', slow);
+      await notifier().search('yakari', _FakeSource(albums: [_album('new')]));
+
+      slow.answer.complete([_album('old')]);
+      await first;
+
+      expect(state().heroSeries.first.id, 'yakari');
+      expect(state().albums.single.id, 'new');
+    });
+
+    test('keep Hörspiele and music apart', () async {
+      final source = _WaitingSource();
+      final search = (notifier()..setMode(CatalogSearchMode.playlist)).search(
+        'senta',
+        source,
+      );
+
+      expect(state().searchMode, CatalogSearchMode.playlist);
+      expect(state().heroSeries, isNotEmpty);
+      expect(state().heroSeries.every((s) => s.isMusic), isTrue);
+
+      source.answer.complete([]);
+      await search;
     });
   });
 
