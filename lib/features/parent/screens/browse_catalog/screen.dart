@@ -119,8 +119,7 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
   void _onSearchChanged(String query) {
     _debounce?.cancel();
     if (query.trim().isEmpty) {
-      _searchNotifier.reset();
-      _isMatchingExpanded = false;
+      _resetSearch();
       return;
     }
     _debounce = Timer(const Duration(milliseconds: 400), () async {
@@ -167,8 +166,14 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
   void _clearSearch() {
     _searchController.clear();
     _searchFocusNode.unfocus();
+    _resetSearch();
+  }
+
+  /// Back to the catalog grid. After a failed search the state is empty
+  /// already, so the reset alone wouldn't rebuild the screen.
+  void _resetSearch() {
     _searchNotifier.reset();
-    _isMatchingExpanded = false;
+    setState(() => _isMatchingExpanded = false);
   }
 
   // ---------------------------------------------------------------------------
