@@ -40,6 +40,11 @@ class _FakeSource implements CatalogSource {
   void cancelCover(String albumId) {}
 }
 
+class _AppleMusicSource extends _FakeSource {
+  @override
+  ProviderType get provider => ProviderType.appleMusic;
+}
+
 /// Answers when the test completes [answer], like a slow store.
 class _WaitingSource extends _FakeSource {
   final answer = Completer<List<CatalogAlbumResult>>();
@@ -366,19 +371,50 @@ void main() {
       expect(state().albums.single.id, 'new');
     });
 
-    test('keep Hörspiele and music apart', () async {
+    test('forgive a typo that matches a series the store lacks', () async {
+      // "lili" is the start of Liliane Susewind, which is only on Spotify.
+      final apple = catalogSearchProvider(ProviderType.appleMusic);
+      container.listen(apple, (_, _) {});
+      await container.read(apple.notifier).search('lili', _AppleMusicSource());
+
+      expect(container.read(apple).heroSeries.first.id, 'hexe_lilli');
+    });
+
+    test('show up when the catalog loads after the search started', () async {
+      final loading = Completer<CatalogService>();
+      final late =
+          setup(
+            overrides: [
+              catalogServiceProvider.overrideWith((ref) => loading.future),
+            ],
+          ).container;
+      addTearDown(late.dispose);
+      late.listen(catalogServiceProvider, (_, _) {});
+      final yakari = catalog.all.firstWhere((s) => s.id == 'yakari');
       final source = _WaitingSource();
-      final search = (notifier()..setMode(CatalogSearchMode.playlist)).search(
-        'senta',
-        source,
-      );
+      final search = late
+          .read(catalogSearchProvider(ProviderType.spotify).notifier)
+          .search('yakari', source);
+
+      loading.complete(catalog);
+      await late.read(catalogServiceProvider.future);
+      source.answer.complete([
+        _album(yakari.albumsForProvider(ProviderType.spotify).first.id),
+      ]);
+      await search;
+
+      final result = late.read(catalogSearchProvider(ProviderType.spotify));
+      expect(result.heroSeries.first.id, 'yakari');
+      expect(result.catalogMatches.single?.series.id, 'yakari');
+    });
+
+    test('keep Hörspiele and music apart', () async {
+      final search = notifier()..setMode(CatalogSearchMode.playlist);
+      await search.search('senta', _FakeSource());
 
       expect(state().searchMode, CatalogSearchMode.playlist);
       expect(state().heroSeries, isNotEmpty);
       expect(state().heroSeries.every((s) => s.isMusic), isTrue);
-
-      source.answer.complete([]);
-      await search;
     });
   });
 

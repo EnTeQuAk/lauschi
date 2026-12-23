@@ -26,20 +26,31 @@ class SeriesSearch {
 
   /// The series that match [query], best match first. Equal matches keep the
   /// order of the catalog.
-  List<CatalogSeries> search(String query) {
+  ///
+  /// [where] limits the search to the series you can show. Filtering the result
+  /// instead would leave out typo matches, because a series that is then
+  /// dropped may be the only one that matches as typed.
+  List<CatalogSeries> search(
+    String query, {
+    bool Function(CatalogSeries series)? where,
+  }) {
     final text = _plain(query, _umlautsAsTwoLetters);
     if (text.isEmpty) return [];
     final words = text.split(' ');
 
-    final matches = _ranked((name) => _rank(name, text, words));
+    final matches = _ranked((name) => _rank(name, text, words), where);
     if (matches.isNotEmpty) return matches;
-    return _ranked((name) => _rankWithTypos(name, words));
+    return _ranked((name) => _rankWithTypos(name, words), where);
   }
 
   /// The series with a name that [rank] gives a number, lowest first.
-  List<CatalogSeries> _ranked(int? Function(_Name name) rank) {
+  List<CatalogSeries> _ranked(
+    int? Function(_Name name) rank,
+    bool Function(CatalogSeries series)? where,
+  ) {
     final byRank = <int, List<CatalogSeries>>{};
     for (final entry in _entries) {
+      if (where != null && !where(entry.series)) continue;
       final ranks = entry.names.map(rank).nonNulls;
       if (ranks.isEmpty) continue;
       (byRank[ranks.reduce(min)] ??= []).add(entry.series);
@@ -58,17 +69,6 @@ const _umlautsAsTwoLetters = {'ä': 'ae', 'ö': 'oe', 'ü': 'ue'};
 /// What's left when you just leave out the dots.
 const _umlautsAsOneLetter = {'ä': 'a', 'ö': 'o', 'ü': 'u'};
 
-const _otherLetters = {
-  'ß': 'ss',
-  'à': 'a',
-  'á': 'a',
-  'ç': 'c',
-  'è': 'e',
-  'é': 'e',
-  'ê': 'e',
-  'ñ': 'n',
-};
-
 /// Punctuation that people say out loud, so they also type it as a word.
 const _spokenPunctuation = {
   '???': ' fragezeichen ',
@@ -83,10 +83,11 @@ final _otherPunctuation = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
 /// [text] in lower case, as plain words with one space between them.
 String _plain(String text, Map<String, String> umlauts) {
   var plain = text.toLowerCase();
-  for (final replacements in [_spokenPunctuation, umlauts, _otherLetters]) {
+  for (final replacements in [_spokenPunctuation, umlauts]) {
     replacements.forEach((from, to) => plain = plain.replaceAll(from, to));
   }
   return plain
+      .replaceAll('ß', 'ss')
       .replaceAll(_apostrophes, '')
       .replaceAll(_otherPunctuation, ' ')
       .trim();
@@ -112,21 +113,20 @@ List<_Name> _names(String name, {required bool isAlias}) => [
 
 /// How well [name] matches a query without typos, lower is better. Null when
 /// it doesn't.
+///
+/// Titles come before aliases, because a spin-off often has an alias that
+/// starts with a word from the middle of the main series' title, like "Rabe
+/// Socke Hörbuch". Only an alias typed in full counts nearly as much as a title.
 int? _rank(_Name name, String query, List<String> queryWords) {
-  final int rank;
-  if (name.text == query) {
-    rank = 0;
-  } else if (name.text.startsWith(query)) {
-    rank = 2;
-  } else if (queryWords.every(name.words.contains)) {
-    rank = 4;
-  } else if (queryWords.every(name.text.contains) ||
+  final isAlias = name.isAlias;
+  if (name.text == query) return isAlias ? 1 : 0;
+  if (name.text.startsWith(query)) return isAlias ? 4 : 2;
+  if (queryWords.every(name.words.contains)) return isAlias ? 5 : 3;
+  if (queryWords.every(name.text.contains) ||
       name.withoutSpaces.contains(query.replaceAll(' ', ''))) {
-    rank = 6;
-  } else {
-    return null;
+    return isAlias ? 7 : 6;
   }
-  return name.isAlias ? rank + 1 : rank;
+  return null;
 }
 
 /// Like [_rank], for a query that may have typos. Every word of it has to be a
@@ -143,9 +143,10 @@ int? _rankWithTypos(_Name name, List<String> queryWords) {
 
 /// Whether [typed] is [word], give or take a typo or two.
 ///
-/// Short words get no typos, since "Sam" and "Tom" are nearly the same word.
+/// Short words get no typos, since "Sam" and "Tom" are nearly the same word,
+/// and so are "Maus" and "aus".
 bool _isTypoOf(String typed, String word) {
-  final allowed = switch (typed.length) {
+  final allowed = switch (min(typed.length, word.length)) {
     < 4 => 0,
     < 8 => 1,
     _ => 2,

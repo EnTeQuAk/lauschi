@@ -64,8 +64,6 @@ void main() {
       ('drei fragezeichen', 'Die drei ??? Kids'),
       ('!!!', 'Die drei !!!'),
       ('drei ausrufezeichen', 'Die drei !!!'),
-      ('cafe', 'Café Krümel'),
-      ('café', 'Cafe Krümel'),
       ('weiss', 'Schneeweißchen'),
       ('tina bibi', 'Bibi & Tina'),
       ('  yakari ', 'Yakari'),
@@ -93,6 +91,7 @@ void main() {
     for (final (query, title) in [
       ('sum', 'Sam'),
       ('mxrxo', 'Marko'),
+      ('maus', 'Lotta aus der Krachmacherstraße'),
       ('bibi yakari', 'Bibi Blocksberg'),
       ('', 'Yakari'),
       (' - ', 'Yakari'),
@@ -111,15 +110,48 @@ void main() {
       expect(_find('hexe blocksberg', [series]), isEmpty);
     });
 
-    test('an exact title comes first, then the start, then anywhere', () {
+    test('titles come before aliases, and their start before the rest', () {
       expect(
-        _find('conni', [
-          _series('Neues von Conni'),
-          _series('Conni & Co'),
-          _series('Conni'),
+        _find('stern', [
+          _series('Peterchen', aliases: ['Der kleine Stern']),
+          _series('Ponyhof', aliases: ['Sternenpferde']),
+          _series('Lauras Stern'),
+          _series('Sternenschweif'),
+          _series('Himmelslicht', aliases: ['Stern']),
+          _series('Stern'),
         ]),
-        ['Conni', 'Conni & Co', 'Neues von Conni'],
+        [
+          'Stern',
+          'Himmelslicht',
+          'Sternenschweif',
+          'Lauras Stern',
+          'Ponyhof',
+          'Peterchen',
+        ],
       );
+    });
+
+    test('a typo counts when no series on the tab matches as typed', () {
+      final search = SeriesSearch([
+        _series('Liliane Susewind'),
+        _series('Hexe Lilli'),
+      ]);
+
+      expect(search.search('lili').single.title, 'Liliane Susewind');
+      expect(
+        search
+            .search('lili', where: (s) => s.title != 'Liliane Susewind')
+            .single
+            .title,
+        'Hexe Lilli',
+      );
+    });
+
+    test('the start of a title comes before the middle of a word', () {
+      expect(_find('pa', [_series('Peppa Pig'), _series('PAW Patrol')]), [
+        'PAW Patrol',
+        'Peppa Pig',
+      ]);
     });
 
     test('whole words come before parts of words', () {
@@ -174,12 +206,19 @@ void main() {
       search = SeriesSearch(all);
     });
 
+    /// The cards the browse screen shows for [query]. It has a tab for music
+    /// and one for everything else.
+    Iterable<CatalogSeries> cards(String query, {required bool isMusic}) =>
+        search
+            .search(query, where: (s) => s.isMusic == isMusic)
+            .take(maxCatalogResults);
+
     /// The queries [typed] makes of the titles that don't bring their series
-    /// into the cards the browse screen shows.
+    /// into the cards.
     List<String> missed(String? Function(String title) typed) => [
       for (final s in all)
         if (typed(s.title) case final query?)
-          if (!search.search(query).take(maxCatalogResults).contains(s))
+          if (!cards(query, isMusic: s.isMusic).contains(s))
             '$query (${s.title})',
     ];
 
@@ -216,22 +255,121 @@ void main() {
     });
 
     for (final (query, id) in [
+      // Only a part of the title.
+      ('???', 'die_drei_fragezeichen_kids'),
+      ('!!!', 'die_drei_ausrufezeichen'),
+      ('bibi', 'bibi_blocksberg'),
+      ('blocksberg', 'bibi_blocksberg'),
+      ('fünf', 'fuenf_freunde'),
+      ('findus', 'pettersson_und_findus'),
+      ('kleine hexe', 'die_kleine_hexe'),
+      ('krachmacherstraße', 'die_kinder_aus_der_krachmacherstrasse'),
+      ('lausemaus', 'leo_lausemaus'),
+      ('lilli', 'hexe_lilli'),
+      ('lillifee', 'prinzessin_lillifee'),
+      ('monika häuschen', 'die_kleine_schnecke_monika_haeuschen'),
+      ('rabe socke', 'der_kleine_rabe_socke'),
+      ('sam', 'feuerwehrmann_sam'),
+      ('sandmann', 'unser_sandmaennchen'),
+      ('schule der magischen tiere', 'die_schule_der_magischen_tiere'),
+      ('siebenschläfer', 'bobo_siebenschlaefer'),
+      ('tkkg', 'tkkg_junior'),
+      ('wieso', 'wieso_weshalb_warum'),
+      ('zuckowski', 'rolf_zuckowski'),
+      // The start of a title, also a word further back in another one.
+      ('laura', 'lauras_stern'),
+      ('simsa', 'simsalagrimm'),
+      ('stern', 'sternenschweif'),
+      // Umlauts and ß on a keyboard without them.
       ('Benjamin Blumchen', 'benjamin_bluemchen'),
       ('Fuenf Freunde', 'fuenf_freunde'),
-      ('5 freunde', 'fuenf_freunde'),
-      ('Bibi Tina', 'bibi_und_tina'),
+      ('eiskoenigin', 'die_eiskoenigin'),
+      ('bullerbu', 'bullerbue'),
+      ('lowenzahn', 'loewenzahn'),
+      ('otfried preussler', 'otfried_preussler'),
+      ('rauber hotzenplotz', 'raeuber_hotzenplotz'),
+      ('schlumpfe', 'die_schluempfe'),
+      // Punctuation, spaces and small words.
+      ('paw patrol', 'paw_patrol'),
       ('pawpatrol', 'paw_patrol'),
-      ('wasistwas', 'was_ist_was'),
-      ('pipi langstrumpf', 'pippi_langstrumpf'),
-      ('Käpt’n Sharky', 'kaept_n_sharky'),
-      ('drei fragezeichen', 'die_drei_fragezeichen_kids'),
+      ('Bibi Tina', 'bibi_und_tina'),
+      ('bibi & tina', 'bibi_und_tina'),
       ('die drei !!!', 'die_drei_ausrufezeichen'),
+      ('drei fragezeichen', 'die_drei_fragezeichen_kids'),
+      ('hanni nanni', 'hanni_und_nanni'),
+      ('huibuh', 'hui_buh_neue_welt'),
+      ('jan und henry', 'jan_und_henry'),
+      ('Käpt’n Sharky', 'kaept_n_sharky'),
+      ('mein lotta leben', 'mein_lotta_leben'),
+      ('sponge bob', 'spongebob_schwammkopf'),
+      ('wasistwas', 'was_ist_was'),
+      ('wieso weshalb warum', 'wieso_weshalb_warum'),
+      // Other names.
+      ('5 freunde', 'fuenf_freunde'),
+      ('fünf geschwister', '5_geschwister'),
+      ('frozen', 'die_eiskoenigin'),
+      ('peppa wutz', 'peppa_pig_hoerspiele'),
+      ('tintenherz', 'tintenwelt'),
+      // Typos.
+      ('katpn', 'kaept_n_sharky'),
       ('bibi blocksbreg', 'bibi_blocksberg'),
+      ('bobo siebenschlefer', 'bobo_siebenschlaefer'),
+      ('coni', 'conni'),
+      ('connie', 'conni'),
+      ('feuerwehrman sam', 'feuerwehrmann_sam'),
+      ('gregs tagebcuh', 'gregs_tagebuch'),
       ('hexe lili', 'hexe_lilli'),
+      ('hotzenplots', 'raeuber_hotzenplotz'),
+      ('jakari', 'yakari'),
+      ('mirakulous', 'miraculous'),
+      ('ninjargo', 'lego_ninjago'),
+      ('petterson und findus', 'pettersson_und_findus'),
+      ('pipi langstrumpf', 'pippi_langstrumpf'),
       ('pumuckel', 'pumuckl'),
+      ('teufelskiker', 'teufelskicker'),
+      ('wicki', 'wickie'),
     ]) {
       test('"$query" shows $id first', () {
         expect(search.search(query).first.id, id);
+      });
+    }
+
+    for (final (query, ids) in [
+      ('bibi', ['bibi_blocksberg', 'bibi_und_tina']),
+      ('conni', ['conni', 'meine_freundin_conni']),
+      ('die drei', ['die_drei_fragezeichen_kids', 'die_drei_ausrufezeichen']),
+      ('hexe', ['hexe_lilli', 'die_kleine_hexe']),
+      ('lego', ['lego_ninjago', 'lego_city']),
+      ('lotta', ['mein_lotta_leben', 'lotta_aus_der_krachmacherstrasse']),
+      ('mira', ['miraculous', 'mira_und_das_fliegende_haus']),
+      ('räuber', ['raeuber_hotzenplotz', 'ronja_raeubertochter']),
+      ('stern', ['sternenschweif', 'sternenfohlen']),
+    ]) {
+      test('"$query" shows ${ids.join(' and ')}', () {
+        final shown = cards(query, isMusic: false).map((s) => s.id);
+        expect(shown, containsAll(ids));
+      });
+    }
+
+    for (final (title, id) in [
+      ('benjamin blümchen', 'benjamin_bluemchen'),
+      ('bibi blocksberg', 'bibi_blocksberg'),
+      ('conni', 'conni'),
+      ('feuerwehrmann sam', 'feuerwehrmann_sam'),
+      ('fünf freunde', 'fuenf_freunde'),
+      ('lego ninjago', 'lego_ninjago'),
+      ('paw patrol', 'paw_patrol'),
+      ('peppa pig', 'peppa_pig_hoerspiele'),
+      ('pumuckl', 'pumuckl'),
+      ('yakari', 'yakari'),
+    ]) {
+      test('$id stays first while you type "$title"', () {
+        final firsts = {
+          for (var end = 3; end <= title.length; end++)
+            title.substring(0, end):
+                search.search(title.substring(0, end)).firstOrNull?.id,
+        };
+        expect(firsts, {for (final typed in firsts.keys) typed: id});
       });
     }
 

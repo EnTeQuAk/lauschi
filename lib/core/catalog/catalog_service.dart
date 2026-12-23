@@ -425,9 +425,12 @@ class CatalogService {
   late final SeriesSearch _seriesSearch = SeriesSearch(_series);
 
   /// Search series by title or alias (local, instant), best match first.
-  /// See [SeriesSearch] for what counts as a match.
-  List<CatalogSeries> search(String query) {
-    final results = _seriesSearch.search(query);
+  /// See [SeriesSearch] for what counts as a match and what [where] is for.
+  List<CatalogSeries> search(
+    String query, {
+    bool Function(CatalogSeries series)? where,
+  }) {
+    final results = _seriesSearch.search(query, where: where);
     Log.debug(
       _tag,
       'Search',

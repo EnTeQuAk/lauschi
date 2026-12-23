@@ -123,26 +123,36 @@ class CatalogSearch extends _$CatalogSearch {
     SpotifySession? playlistSession,
   }) async {
     final gen = ++_generation;
-    final catalog = ref.read(catalogServiceProvider).value;
     final isMusicMode = state.isMusicMode;
-    final allCatalogHits =
-        catalog
-            ?.search(query)
-            .where((s) => s.hasCuratedAlbumsFor(source.provider))
-            .where((s) => isMusicMode ? s.isMusic : !s.isMusic)
-            .toList() ??
-        [];
-    state = CatalogSearchState(
-      searchMode: state.searchMode,
-      heroSeries: allCatalogHits.take(maxCatalogResults).toList(),
-      totalCatalogHits: allCatalogHits.length,
-      isSearching: true,
+    CatalogSearchState withSeries(CatalogSearchState state) {
+      final series =
+          ref
+              .read(catalogServiceProvider)
+              .value
+              ?.search(
+                query,
+                where:
+                    (s) =>
+                        s.isMusic == isMusicMode &&
+                        s.hasCuratedAlbumsFor(source.provider),
+              ) ??
+          [];
+      return state.copyWith(
+        heroSeries: series.take(maxCatalogResults).toList(),
+        totalCatalogHits: series.length,
+      );
+    }
+
+    state = withSeries(
+      CatalogSearchState(searchMode: state.searchMode, isSearching: true),
     );
 
     try {
       final albums = await source.searchAlbums(query);
       if (gen != _generation) return;
 
+      // Read again, since the catalog may have finished loading meanwhile.
+      final catalog = ref.read(catalogServiceProvider).value;
       final matches =
           catalog != null
               ? albums
@@ -171,7 +181,7 @@ class CatalogSearch extends _$CatalogSearch {
       final sortedAlbums = [for (final i in indices) albums[i]];
       final sortedMatches = [for (final i in indices) matches[i]];
 
-      state = state.copyWith(
+      state = withSeries(state).copyWith(
         albums: sortedAlbums,
         catalogMatches: sortedMatches,
         hasSearched: true,
