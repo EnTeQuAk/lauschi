@@ -414,7 +414,9 @@ the curated episode number. A collaboration album ships under every credited
 music artist, so its id has several series, and the first in `series.json`
 names it in search results. Any other album belongs to one series. Episode
 numbers ship in the catalog; nothing is re-derived at runtime. Series discovery (e.g. when a parent searches for a
-series to add) uses local title/alias search (`CatalogService.search`).
+series to add) uses local title/alias search (`CatalogService.search`), which
+ignores punctuation, umlauts and spaces, and allows typos when nothing matches
+as typed (`SeriesSearch`).
 
 **PIN-Gated Parent Mode**: Parent routes (`/parent/*`) are protected by PIN. The router's `_globalRedirect` checks `parentAuthProvider` state.
 

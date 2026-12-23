@@ -3,6 +3,7 @@ import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lauschi/core/catalog/series_search.dart';
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
 
@@ -420,23 +421,13 @@ class CatalogService {
   /// All series sorted alphabetically — for UI display.
   List<CatalogSeries> get all => List.unmodifiable(_series);
 
-  /// Search series by title or alias (local, instant). Returns matches
-  /// sorted by relevance: exact title prefix first, then contains-matches
-  /// against title or aliases.
+  /// Built on the first search, since the kid's side never needs it.
+  late final SeriesSearch _seriesSearch = SeriesSearch(_series);
+
+  /// Search series by title or alias (local, instant), best match first.
+  /// See [SeriesSearch] for what counts as a match.
   List<CatalogSeries> search(String query) {
-    if (query.isEmpty) return [];
-    final q = query.toLowerCase();
-    final titlePrefixMatches = <CatalogSeries>[];
-    final substringMatches = <CatalogSeries>[];
-    for (final s in _series) {
-      if (s.title.toLowerCase().startsWith(q)) {
-        titlePrefixMatches.add(s);
-      } else if (s.title.toLowerCase().contains(q) ||
-          s.aliases.any((a) => a.toLowerCase().contains(q))) {
-        substringMatches.add(s);
-      }
-    }
-    final results = [...titlePrefixMatches, ...substringMatches];
+    final results = _seriesSearch.search(query);
     Log.debug(
       _tag,
       'Search',
