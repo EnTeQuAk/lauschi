@@ -24,16 +24,13 @@ class AppleMusicDrmBackend extends AppleMusicBackend {
     required super.api,
     required super.musicKit,
     required String developerToken,
-    required String musicUserToken,
     super.onAuthExpired,
   }) : _streamResolver = streamResolver,
        _developerToken = developerToken,
-       _musicUserToken = musicUserToken,
        super(logTag: _tag);
 
   final AppleMusicStreamResolver _streamResolver;
   final String _developerToken;
-  final String _musicUserToken;
 
   @override
   Future<void> startPlayback({
@@ -121,7 +118,7 @@ class AppleMusicDrmBackend extends AppleMusicBackend {
         hlsUrl: resolution.hlsUrl,
         licenseUrl: resolution.licenseUrl,
         developerToken: _developerToken,
-        musicUserToken: _musicUserToken,
+        musicUserToken: resolution.musicUserToken,
         songId: track.id,
         startPositionMs: startPositionMs,
       );

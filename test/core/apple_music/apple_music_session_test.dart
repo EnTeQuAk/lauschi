@@ -41,7 +41,7 @@ _FakeDeveloperToken _devtoken() {
   required _FakeMusicKit musicKit,
   required _FakeWebAuth webAuth,
   required _FakeApi api,
-  required _FakeResolver resolver,
+  required AppleMusicStreamResolver resolver,
   required bool isIOS,
   _FakeDeveloperToken? developerToken,
 }) {
@@ -177,6 +177,56 @@ void main() {
       );
       verifyNever(() => webAuth.logout());
     });
+  });
+
+  test('a renewed token is stored and used from then on', () async {
+    final musicKit = _FakeMusicKit();
+    final webAuth = _FakeWebAuth();
+    when(() => webAuth.loadStored()).thenAnswer(
+      (_) async =>
+          const AppleMusicTokens(musicUserToken: 'old', storefront: 'de'),
+    );
+    when(() => musicKit.setMusicUserToken('old')).thenAnswer((_) async {});
+    when(() => webAuth.storeRenewedToken('new')).thenAnswer((_) async {});
+    final resolver = AppleMusicStreamResolver();
+    final built = _build(
+      musicKit: musicKit,
+      webAuth: webAuth,
+      api: _FakeApi(),
+      resolver: resolver,
+      isIOS: false,
+    );
+    await _settle(built.container);
+
+    resolver.onTokenRenewed!('new');
+
+    final state = built.container.read(appleMusicSessionProvider);
+    expect((state as AppleMusicAuthenticated).musicUserToken, 'new');
+    expect(state.storefront, 'de');
+    verify(() => webAuth.storeRenewedToken('new')).called(1);
+  });
+
+  test('a token renewed after disconnecting is not stored', () async {
+    final musicKit = _FakeMusicKit();
+    final webAuth = _FakeWebAuth();
+    when(() => webAuth.loadStored()).thenAnswer((_) async => null);
+    final resolver = AppleMusicStreamResolver();
+    final built = _build(
+      musicKit: musicKit,
+      webAuth: webAuth,
+      api: _FakeApi(),
+      resolver: resolver,
+      isIOS: false,
+    );
+    await _settle(built.container);
+
+    resolver.onTokenRenewed!('new');
+
+    expect(
+      built.container.read(appleMusicSessionProvider),
+      isA<AppleMusicUnauthenticated>(),
+    );
+    verifyNever(() => webAuth.storeRenewedToken(any()));
   });
 
   group('AppleMusicSession.connect', () {
@@ -433,7 +483,7 @@ void main() {
     Future<({ProviderContainer container, AppleMusicSession session})>
     restored({
       required _FakeApi api,
-      required _FakeResolver resolver,
+      required AppleMusicStreamResolver resolver,
       required Future<String> Function() next,
     }) async {
       final musicKit = _FakeMusicKit();

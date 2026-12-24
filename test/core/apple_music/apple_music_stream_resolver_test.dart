@@ -12,7 +12,8 @@ class _SeqAdapter implements HttpClientAdapter {
 
   final List<({int status, Map<String, dynamic> body})> steps;
   final String contentType;
-  int calls = 0;
+  final requests = <RequestOptions>[];
+  int get calls => requests.length;
 
   @override
   Future<ResponseBody> fetch(
@@ -21,7 +22,7 @@ class _SeqAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     final step = steps[calls < steps.length ? calls : steps.length - 1];
-    calls++;
+    requests.add(options);
     return ResponseBody.fromString(
       jsonEncode(step.body),
       step.status,
@@ -49,6 +50,14 @@ final _validStream = {
     },
   ],
 };
+
+({int status, Map<String, dynamic> body}) _failure(String code) => (
+  status: 200,
+  body: {
+    'failureType': code,
+    'customerMessage': 'MZCommerce.ExpiredPasswordTokenNoDialog_message',
+  },
+);
 
 void main() {
   group('AppleMusicStreamResolver.resolveStream', () {
@@ -95,28 +104,69 @@ void main() {
       expect(adapter.calls, 2, reason: 'a 5xx is transient and retries once');
     });
 
-    for (final (code, meaning) in [
-      ('2002', 'not authorized'),
-      ('2034', 'token expired'),
-    ]) {
-      test('failureType $code ($meaning) asks for a new login', () {
-        final adapter = _SeqAdapter([
-          (
-            status: 200,
-            body: {
-              'failureType': code,
-              'customerMessage':
-                  'MZCommerce.ExpiredPasswordTokenNoDialog_message',
-            },
-          ),
-        ]);
+    test('an account that is not authorized needs a new login', () async {
+      final adapter = _SeqAdapter([_failure('2002')]);
 
-        expect(
-          () => _resolverWith(adapter).resolveStream('song-1'),
+      await expectLater(
+        _resolverWith(adapter).resolveStream('song-1'),
+        throwsA(isA<AppleMusicAuthExpiredException>()),
+      );
+      expect(adapter.calls, 1);
+    });
+
+    test('an expired token is renewed and the song plays', () async {
+      final adapter = _SeqAdapter([
+        _failure('2034'),
+        (status: 200, body: {'music-token': 'renewed'}),
+        (status: 200, body: _validStream),
+      ]);
+      final renewed = <String>[];
+      final resolver = _resolverWith(adapter)..onTokenRenewed = renewed.add;
+
+      final result = await resolver.resolveStream('song-1');
+
+      expect(result!.hlsUrl, 'https://hls');
+      expect(result.musicUserToken, 'renewed');
+      expect(renewed, ['renewed']);
+      final [_, renewal, retry] = adapter.requests;
+      expect(renewal.uri.path, endsWith('/renewMusicToken'));
+      expect(renewal.headers['X-Apple-Music-User-Token'], 'user');
+      expect(retry.headers['Media-User-Token'], 'renewed');
+    });
+
+    for (final (reason, answers) in [
+      ('Apple refuses to renew it', [(status: 401, body: <String, dynamic>{})]),
+      ('Apple sends no token', [(status: 200, body: <String, dynamic>{})]),
+      (
+        'the renewed token is expired too',
+        [
+          (status: 200, body: <String, dynamic>{'music-token': 'renewed'}),
+          _failure('2034'),
+        ],
+      ),
+    ]) {
+      test('an expired token needs a new login when $reason', () async {
+        final adapter = _SeqAdapter([_failure('2034'), ...answers]);
+
+        await expectLater(
+          _resolverWith(adapter).resolveStream('song-1'),
           throwsA(isA<AppleMusicAuthExpiredException>()),
         );
+        expect(adapter.calls, 1 + answers.length);
       });
     }
+
+    test('a renewal that fails for the moment keeps the login', () async {
+      final adapter = _SeqAdapter([
+        _failure('2034'),
+        (status: 503, body: <String, dynamic>{}),
+      ]);
+
+      // Both tries end in a 5xx, which says nothing about the login.
+      final result = await _resolverWith(adapter).resolveStream('song-1');
+
+      expect(result, isNull);
+    });
 
     test(
       'a non-auth failureType is not misread as expiry from its text',

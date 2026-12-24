@@ -764,7 +764,6 @@ class PlayerNotifier extends _$PlayerNotifier {
         api: amSession.api,
         musicKit: amSession.musicKit,
         developerToken: auth.developerToken,
-        musicUserToken: auth.musicUserToken,
         onAuthExpired: onAuthExpired,
       );
     }

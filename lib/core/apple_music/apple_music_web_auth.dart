@@ -31,7 +31,7 @@ class AppleMusicTokens {
   });
 
   /// The Music User Token from MusicKit JS authorize().
-  /// Valid for ~180 days. No refresh token available.
+  /// Valid for ~180 days, after that `AppleMusicStreamResolver` renews it.
   final String musicUserToken;
 
   /// The user's storefront (e.g. 'de', 'at', 'us').
@@ -199,6 +199,10 @@ class AppleMusicWebAuth {
 
     return AppleMusicTokens(musicUserToken: token, storefront: storefront);
   }
+
+  /// Store the token that replaces an expired one of the same account.
+  Future<void> storeRenewedToken(String token) =>
+      _storage.write(key: _tokenKey, value: token);
 
   /// Clear stored tokens.
   Future<void> logout() async {

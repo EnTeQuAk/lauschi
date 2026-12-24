@@ -101,6 +101,7 @@ class AppleMusicSession extends _$AppleMusicSession {
 
   @override
   AppleMusicState build() {
+    _streamResolver.onTokenRenewed = _useRenewedToken;
     unawaited(_init());
     return AppleMusicLoading();
   }
@@ -283,6 +284,17 @@ class AppleMusicSession extends _$AppleMusicSession {
       developerToken: devToken,
       musicUserToken: musicUserToken,
     );
+  }
+
+  void _useRenewedToken(String token) {
+    final auth = state;
+    if (auth is! AppleMusicAuthenticated) return;
+    state = AppleMusicAuthenticated(
+      developerToken: auth.developerToken,
+      musicUserToken: token,
+      storefront: auth.storefront,
+    );
+    unawaited(_webAuth.storeRenewedToken(token));
   }
 
   /// Re-warm TLS connections to Apple's servers. Called on app resume

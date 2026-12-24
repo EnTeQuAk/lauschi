@@ -9,9 +9,16 @@ const _tag = 'AppleMusicStream';
 
 /// Result of resolving a song's stream from Apple's webPlayback API.
 class StreamResolution {
-  const StreamResolution({required this.hlsUrl, required this.licenseUrl});
+  const StreamResolution({
+    required this.hlsUrl,
+    required this.licenseUrl,
+    required this.musicUserToken,
+  });
   final String hlsUrl;
   final String licenseUrl;
+
+  /// The token Apple accepted for this stream, for the license request.
+  final String musicUserToken;
 }
 
 /// Thrown when the webPlayback API rejects the request due to auth issues.
@@ -21,6 +28,11 @@ class AppleMusicAuthExpiredException implements Exception {
   final String message;
   @override
   String toString() => 'AppleMusicAuthExpiredException: $message';
+}
+
+/// Apple's answer that the token is expired, which a renewal can fix.
+class _TokenExpiredException implements Exception {
+  const _TokenExpiredException();
 }
 
 /// Resolves Apple Music song IDs to playable HLS stream URLs.
@@ -52,6 +64,9 @@ class AppleMusicStreamResolver {
   String? _developerToken;
   String? _musicUserToken;
 
+  /// Gets the new token after Apple renewed an expired one.
+  void Function(String token)? onTokenRenewed;
+
   /// Configure with auth tokens. Must be called before resolving streams.
   ///
   /// TLS pre-warming is handled on the Kotlin side (OkHttp) via
@@ -77,8 +92,9 @@ class AppleMusicStreamResolver {
   /// Resolve a song ID to a playable stream.
   ///
   /// Returns the HLS playlist URL and license server URL, or null
-  /// if the song can't be resolved. Retries once on transient errors.
-  /// Throws [AppleMusicAuthExpiredException] if the token is invalid.
+  /// if the song can't be resolved. Retries once on transient errors and
+  /// renews an expired token. Throws [AppleMusicAuthExpiredException] if you
+  /// have to log in again.
   Future<StreamResolution?> resolveStream(String songId) async {
     if (_developerToken == null || _musicUserToken == null) {
       Log.warn(_tag, 'Not configured');
@@ -87,7 +103,7 @@ class AppleMusicStreamResolver {
 
     for (var attempt = 0; attempt < 2; attempt++) {
       try {
-        return await _resolveStreamOnce(songId);
+        return await _resolveWithRenewal(songId);
       } on DioException catch (e) {
         final status = e.response?.statusCode;
         // HTTP 401/403 = token expired or revoked. Not transient; the
@@ -122,8 +138,9 @@ class AppleMusicStreamResolver {
   /// Failure types about the login: 2002 is not authorized, 2034 is token
   /// expired. Apple doesn't document them, the names are from its own player,
   /// see https://js-cdn.music.apple.com/musickit/v3/musickit.js. For 2034 that
-  /// player first tries to renew the token, while we ask for a new login.
-  static const _loginFailures = {'2002', '2034'};
+  /// player renews the token and tries the song again, and so do we.
+  static const _notAuthorized = '2002';
+  static const _tokenExpired = '2034';
 
   static const _transientTypes = {
     DioExceptionType.connectionError,
@@ -138,10 +155,45 @@ class AppleMusicStreamResolver {
     return status != null && status >= 500;
   }
 
+  Future<StreamResolution?> _resolveWithRenewal(String songId) async {
+    try {
+      return await _resolveStreamOnce(songId);
+    } on _TokenExpiredException {
+      await _renewToken();
+    }
+    try {
+      return await _resolveStreamOnce(songId);
+    } on _TokenExpiredException {
+      throw const AppleMusicAuthExpiredException('Renewed token is expired');
+    }
+  }
+
+  /// Trades the expired token for a new one, without a login. A 401 means
+  /// that Apple won't renew it.
+  Future<void> _renewToken() async {
+    final response = await _dio.post<String>(
+      'https://play.itunes.apple.com/WebObjects/MZPlay.woa/wa/renewMusicToken',
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $_developerToken',
+          'Accept': 'application/json',
+          'X-Apple-Music-User-Token': _musicUserToken,
+        },
+        contentType: 'application/json',
+        responseType: ResponseType.plain,
+      ),
+    );
+
+    final token = _decodeObject(response)?['music-token'];
+    if (token is! String || token.isEmpty) {
+      throw const AppleMusicAuthExpiredException('No token in the renewal');
+    }
+    _musicUserToken = token;
+    onTokenRenewed?.call(token);
+    Log.info(_tag, 'Token renewed');
+  }
+
   Future<StreamResolution?> _resolveStreamOnce(String songId) async {
-    // Apple sends this JSON as application/octet-stream, and Dio only
-    // decodes JSON content types, so the body is read as text and decoded
-    // here.
     final response = await _dio.post<String>(
       'https://play.music.apple.com/WebObjects/MZPlay.woa/wa/webPlayback',
       data: {'salableAdamId': songId},
@@ -152,27 +204,8 @@ class AppleMusicStreamResolver {
       ),
     );
 
-    final body = response.data;
-    if (body == null || body.isEmpty) {
-      Log.warn(_tag, 'Empty response');
-      return null;
-    }
-    final Object? decoded;
-    try {
-      decoded = jsonDecode(body);
-    } on FormatException {
-      Log.warn(
-        _tag,
-        'Response is not JSON',
-        data: {'contentType': '${response.headers.value('content-type')}'},
-      );
-      return null;
-    }
-    if (decoded is! Map<String, dynamic>) {
-      Log.warn(_tag, 'Response is not a JSON object');
-      return null;
-    }
-    final data = decoded;
+    final data = _decodeObject(response);
+    if (data == null) return null;
 
     final failureType = data['failureType'] as String?;
     if (failureType != null) {
@@ -182,7 +215,8 @@ class AppleMusicStreamResolver {
         'webPlayback failed',
         data: {'type': failureType, 'message': msg},
       );
-      if (_loginFailures.contains(failureType)) {
+      if (failureType == _tokenExpired) throw const _TokenExpiredException();
+      if (failureType == _notAuthorized) {
         throw AppleMusicAuthExpiredException(msg);
       }
       return null;
@@ -223,7 +257,37 @@ class AppleMusicStreamResolver {
     }
 
     Log.info(_tag, 'Resolved stream', data: {'songId': songId});
-    return StreamResolution(hlsUrl: streamUrl, licenseUrl: licenseUrl);
+    return StreamResolution(
+      hlsUrl: streamUrl,
+      licenseUrl: licenseUrl,
+      musicUserToken: _musicUserToken!,
+    );
+  }
+
+  /// Apple sends JSON as application/octet-stream, and Dio only decodes JSON
+  /// content types, so we read the body as text and decode it here.
+  static Map<String, dynamic>? _decodeObject(Response<String> response) {
+    final body = response.data;
+    if (body == null || body.isEmpty) {
+      Log.warn(_tag, 'Empty response');
+      return null;
+    }
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(body);
+    } on FormatException {
+      Log.warn(
+        _tag,
+        'Response is not JSON',
+        data: {'contentType': '${response.headers.value('content-type')}'},
+      );
+      return null;
+    }
+    if (decoded is! Map<String, dynamic>) {
+      Log.warn(_tag, 'Response is not a JSON object');
+      return null;
+    }
+    return decoded;
   }
 
   Map<String, String> _buildHeaders() {

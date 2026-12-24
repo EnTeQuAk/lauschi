@@ -57,7 +57,6 @@ void main() {
         api: mockApi,
         musicKit: mockMusicKit,
         developerToken: 'test-dev-token',
-        musicUserToken: 'test-user-token',
       );
     });
 
@@ -153,7 +152,6 @@ void main() {
           api: mockApi,
           musicKit: mockMusicKit,
           developerToken: 'test-dev-token',
-          musicUserToken: 'test-user-token',
           onAuthExpired: () => authExpiredCalls++,
         );
         addTearDown(backend.dispose);
@@ -183,6 +181,7 @@ void main() {
         (_) async => const StreamResolution(
           hlsUrl: 'https://example.com/hls',
           licenseUrl: 'https://example.com/lic',
+          musicUserToken: 'test-user-token',
         ),
       );
 
@@ -236,6 +235,7 @@ void main() {
         (_) async => const StreamResolution(
           hlsUrl: 'https://example.com/hls',
           licenseUrl: 'https://example.com/lic',
+          musicUserToken: 'test-user-token',
         ),
       );
 
@@ -267,6 +267,7 @@ void main() {
         (_) async => const StreamResolution(
           hlsUrl: 'https://example.com/hls',
           licenseUrl: 'https://example.com/lic',
+          musicUserToken: 'test-user-token',
         ),
       );
 
@@ -312,6 +313,7 @@ void main() {
         (_) async => const StreamResolution(
           hlsUrl: 'https://example.com/hls',
           licenseUrl: 'https://example.com/lic',
+          musicUserToken: 'test-user-token',
         ),
       );
 
@@ -347,6 +349,7 @@ void main() {
         (_) async => const StreamResolution(
           hlsUrl: 'https://example.com/hls',
           licenseUrl: 'https://example.com/lic',
+          musicUserToken: 'test-user-token',
         ),
       );
       await player.play(
