@@ -99,6 +99,8 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen>
     final featuredAsync = ref.watch(featuredItemsProvider);
 
     final content = showsAsync.when(
+      // Riverpod tries again on its own. Show the error meanwhile.
+      skipLoadingOnReload: true,
       loading: () => const Center(child: CircularProgressIndicator()),
       error:
           (e, _) => Center(
@@ -272,6 +274,8 @@ class _SearchResults extends ConsumerWidget {
           _ShowGrid(shows: matchingShows, autoAssignTileId: autoAssignTileId),
         ],
         ...episodesAsync.when(
+          // Riverpod tries again on its own. Show the error meanwhile.
+          skipLoadingOnReload: true,
           loading:
               () => const [
                 SliverToBoxAdapter(

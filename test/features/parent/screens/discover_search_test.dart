@@ -35,11 +35,18 @@ final _dragon = ArdItem(
 );
 
 class _FakeArdApi extends ArdApi {
-  bool isOffline = false;
+  _FakeArdApi({this.isOffline = false});
+
+  bool isOffline;
   final List<String> queries = [];
 
   @override
-  Future<List<ArdProgramSet>> getKidsShows() async => [_ohrenbaer, _pumuckl];
+  Future<List<ArdProgramSet>> getKidsShows() async {
+    if (isOffline) {
+      throw const ArdApiException('offline', isNetworkError: true);
+    }
+    return [_ohrenbaer, _pumuckl];
+  }
 
   @override
   Future<List<ArdItem>> searchEpisodes(
@@ -60,8 +67,12 @@ void main() {
   late ProviderContainer container;
 
   /// Shows the screen, opened from a tile named [tileToFill] if there's one.
-  Future<void> pumpScreen(WidgetTester tester, {String? tileToFill}) async {
-    api = _FakeArdApi();
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    String? tileToFill,
+    bool isOffline = false,
+  }) async {
+    api = _FakeArdApi(isOffline: isOffline);
     db = AppDatabase.forTesting(NativeDatabase.memory());
     container = ProviderContainer(
       overrides: [
@@ -193,6 +204,20 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(find.text('Folgen konnten nicht geladen werden'), findsNothing);
+    await tearDownScreen(tester);
+  });
+
+  testWidgets('opened offline, it says so at once and recovers by itself', (
+    tester,
+  ) async {
+    await pumpScreen(tester, isOffline: true);
+    expect(find.text('ARD Sounds nicht erreichbar'), findsOneWidget);
+
+    api.isOffline = false;
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+    expect(find.text('ARD Sounds nicht erreichbar'), findsNothing);
+    expect(find.text(_ohrenbaer.title), findsOneWidget);
     await tearDownScreen(tester);
   });
 

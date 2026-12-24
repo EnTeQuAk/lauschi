@@ -20,11 +20,8 @@ final ardShowEpisodesProvider = FutureProvider.autoDispose
     );
 
 /// Episodes of the kids shows that match a query, best match first.
-///
-/// Riverpod would retry a failed search for a while and show it as loading,
-/// but the screen has a button for that.
 final ardEpisodeSearchProvider = FutureProvider.autoDispose
-    .family<List<ArdItem>, String>(retry: (_, _) => null, (ref, query) async {
+    .family<List<ArdItem>, String>((ref, query) async {
       final api = ref.watch(ardApiProvider);
       final shows = await ref.watch(ardKidsShowsProvider.future);
       final showIds = [for (final show in shows) show.id];

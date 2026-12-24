@@ -134,6 +134,8 @@ class _ArdShowDetailScreenState extends ConsumerState<ArdShowDetailScreen> {
     return Scaffold(
       backgroundColor: AppColors.parentBackground,
       body: showAsync.when(
+        // Riverpod tries again on its own. Show the error meanwhile.
+        skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error:
             (_, _) => Column(
@@ -162,6 +164,7 @@ class _ArdShowDetailScreenState extends ConsumerState<ArdShowDetailScreen> {
           }
 
           return episodesAsync.when(
+            skipLoadingOnReload: true,
             loading: () => const Center(child: CircularProgressIndicator()),
             error:
                 (_, _) => const Center(
