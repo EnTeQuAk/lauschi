@@ -805,7 +805,7 @@
         }
       },
       "episode_pattern": ["^(\\d{3})/", "^Folge (\\d+):"],
-      "aliases": ["Die drei Fragezeichen Kids"]
+      "aliases": ["Die drei Fragezeichen Kids", "Die 3 ??? Kids"]
     },
     {
       "id": "bibi_blocksberg",
@@ -1398,7 +1398,7 @@
         }
       },
       "episode_pattern": ["^(\\d{3})/", "^Folge (\\d+):"],
-      "aliases": ["Die drei Ausrufezeichen"]
+      "aliases": ["Die drei Ausrufezeichen", "Die 3 !!!"]
     },
     {
       "id": "paw_patrol",
@@ -5463,7 +5463,8 @@
             "reason": "Three Hörspiele zum Kinofilm (Asterix und das Königreich Nubien, Asterix und das Geheimnis des Zaubertranks, Asterix im Land der Götter): film adaptations with explicit 'Hörspiel zum Kinofilm' branding, feature length and unnumbered, which would break the numbered episode browsing of the main series. Qualifies as a kinofilm line (3 releases, explicit sub-branding)."
           }
         ]
-      }
+      },
+      "aliases": ["Asterix und Obelix"]
     },
     {
       "id": "was_ist_was_junior",
@@ -6448,7 +6449,7 @@
         }
       },
       "episode_pattern": ["^Folge (\\d+):", "^(\\d{3})/"],
-      "aliases": ["Peppa Wutz Hörspiele"]
+      "aliases": ["Peppa Wutz Hörspiele", "Pepper Pig"]
     },
     {
       "id": "wickie",
@@ -6498,7 +6499,7 @@
         }
       },
       "episode_pattern": ["^(\\d+)/", "^Folge (\\d+):", "^Klassiker, Folge (\\d+):"],
-      "aliases": ["Wickie und die starken Männer"],
+      "aliases": ["Wickie und die starken Männer", "Wicky"],
       "series_facts": {
         "era_boundaries": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:13:15.548457+00:00", "audited_by": "gemma4:31b", "audited_at": "2026-11-29T22:59:28.669413+00:00", "label": "klassik", "release_date_range": "1974-1979"}
@@ -6533,7 +6534,7 @@
         }
       },
       "content_type": "hoerspiel",
-      "aliases": ["Frozen"]
+      "aliases": ["Frozen", "Anna und Elsa"]
     },
     {
       "id": "die_originale",
@@ -6785,7 +6786,7 @@
         }
       },
       "content_type": "hoerspiel",
-      "aliases": ["Dragons"],
+      "aliases": ["Dragons", "Hicks und Ohnezahn"],
       "series_facts": {
         "era_boundaries": [
           {"label": "kinofilm_2010", "release_date_range": "2010-2010", "curated_by": "minimax-m2.7", "curated_at": "2026-10-02T22:36:00.291901+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-10-02T22:36:00.291901+00:00"},
@@ -7369,7 +7370,7 @@
           ]
         }
       },
-      "aliases": ["Tiger und Bär", "Janosch – Tiger und Bär"],
+      "aliases": ["Tiger und Bär", "Janosch – Tiger und Bär", "Tigerente"],
       "series_facts": {
         "known_gaps": [
           {"curated_by": "minimax-m2.7", "curated_at": "2026-07-02T08:22:01.971961+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-07-02T08:22:01.971961+00:00", "number": 1, "range_end": null, "reason": "Episode 1 \"Post für den Tiger\" appears to be mislabeled as \"Folge 2\" on both Spotify and Apple Music. The fan database hoerspielland.de lists it as \"Folge 1\". If this is correct, there's no actual Episode 2 in the streaming catalog - the series skips from Episode 1 directly to Episodes 3 and 4."}
@@ -8688,7 +8689,7 @@
         }
       },
       "content_type": "hoerspiel",
-      "aliases": ["Käptn Sharky"],
+      "aliases": ["Käptn Sharky", "Kapitän Sharky"],
       "series_facts": {
         "sub_series": [
           {
@@ -10352,7 +10353,7 @@
         }
       },
       "episode_pattern": ["^(\\d+): "],
-      "aliases": ["Disney Pixar Cars"]
+      "aliases": ["Disney Pixar Cars", "Lightning McQueen"]
     },
     {
       "id": "die_wilden_kerle",
@@ -10601,7 +10602,8 @@
           ]
         }
       },
-      "episode_pattern": "^Folge (\\d+):"
+      "episode_pattern": "^Folge (\\d+):",
+      "aliases": ["Die Kuh Lieselotte"]
     },
     {
       "id": "der_kleine_siebenschlaefer",
@@ -11283,7 +11285,8 @@
           {"curated_by": "minimax-m2.7", "curated_at": "2026-06-10T18:58:13.736090+00:00", "audited_by": "minimax-m2.7", "audited_at": "2026-06-10T18:58:13.736090+00:00", "number": 35, "range_end": null, "reason": "Das Kostümgeheimnis exists in series but not found on Spotify; may not have been released as German audiobook yet"}
         ]
       },
-      "content_type": "audiobook"
+      "content_type": "audiobook",
+      "aliases": ["Lasse und Maja"]
     },
     {
       "id": "benjamin_bluemchen",
@@ -11675,7 +11678,7 @@
           }
         ]
       },
-      "aliases": ["Benjamin Blümchen Hörspiel"]
+      "aliases": ["Benjamin Blümchen Hörspiel", "Benjamin Blümchen Törööö"]
     },
     {
       "id": "die_wilden_huehner",
