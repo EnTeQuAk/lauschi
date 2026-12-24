@@ -119,9 +119,10 @@ class AppleMusicStreamResolver {
     return null;
   }
 
-  /// Failure types that mean you have to log in again: not authorized and
-  /// token expired. Apple doesn't document them, but its own player does the
-  /// same, see https://js-cdn.music.apple.com/musickit/v3/musickit.js.
+  /// Failure types about the login: 2002 is not authorized, 2034 is token
+  /// expired. Apple doesn't document them, the names are from its own player,
+  /// see https://js-cdn.music.apple.com/musickit/v3/musickit.js. For 2034 that
+  /// player first tries to renew the token, while we ask for a new login.
   static const _loginFailures = {'2002', '2034'};
 
   static const _transientTypes = {
