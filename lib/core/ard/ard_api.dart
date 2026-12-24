@@ -18,6 +18,10 @@ const publishDatesBatchSize = 100;
 /// up to 300, but then it sometimes needs several seconds.
 const _searchPageSize = 100;
 
+/// How many episodes [ArdApi.getEpisodeUris] reads at once. ARD has no next
+/// page after one with 300, its maximum.
+const _idPageSize = 200;
+
 /// Standard fields included in all Item queries.
 const _itemFields = '''
   id title titleClean duration publishDate endDate
@@ -276,6 +280,51 @@ class ArdApi {
               ArdProgramSet.infiniteSeries,
         ),
     };
+  }
+
+  /// The provider URIs of all episodes of a show that have audio.
+  ///
+  /// Asks for nothing but ids and audio, so even a show with 1,000 episodes
+  /// takes about two seconds.
+  Future<Set<String>> getEpisodeUris(String showId) async {
+    final uris = <String>{};
+    String? cursor;
+    do {
+      final data = await _graphql(
+        r'''
+        query EpisodeIds($showId: Int!, $first: Int!, $after: Cursor) {
+          items(
+            first: $first,
+            after: $after,
+            filter: {
+              programSetId: { equalTo: $showId },
+              isPublished: { equalTo: true }
+            },
+            orderBy: PUBLISH_DATE_DESC
+          ) {
+            nodes { id audios { url mimeType } }
+            pageInfo { hasNextPage endCursor }
+          }
+        }
+      ''',
+        variables: {
+          'showId': int.parse(showId),
+          'first': _idPageSize,
+          if (cursor != null) 'after': cursor,
+        },
+      );
+      for (final node in _extractNodes(data, 'items')) {
+        final item = ArdItem.fromJson(node);
+        if (item.bestAudioUrl != null) uris.add(item.providerUri);
+      }
+      final items = data?['items'] as Map<String, dynamic>? ?? {};
+      final pageInfo = items['pageInfo'] as Map<String, dynamic>? ?? {};
+      cursor =
+          pageInfo['hasNextPage'] == true
+              ? pageInfo['endCursor'] as String?
+              : null;
+    } while (cursor != null);
+    return uris;
   }
 
   /// Search the episodes of the shows with [showIds].

@@ -19,6 +19,12 @@ final ardShowEpisodesProvider = FutureProvider.autoDispose
       (ref, showId) => ref.watch(ardApiProvider).getItems(programSetId: showId),
     );
 
+/// Provider URIs of all episodes of a show, also those past the first page.
+final ardShowEpisodeUrisProvider = FutureProvider.autoDispose
+    .family<Set<String>, String>(
+      (ref, showId) => ref.watch(ardApiProvider).getEpisodeUris(showId),
+    );
+
 /// Episodes of the kids shows that match a query, best match first.
 final ardEpisodeSearchProvider = FutureProvider.autoDispose
     .family<List<ArdItem>, String>((ref, query) async {

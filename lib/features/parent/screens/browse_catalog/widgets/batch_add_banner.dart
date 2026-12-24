@@ -59,7 +59,7 @@ class BatchAddBanner extends StatelessWidget {
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          child: Text(count == 1 ? 'Hinzufügen' : 'Alle hinzufügen'),
+          child: Text(count == 1 ? 'Hinzufügen' : '$count hinzufügen'),
         ),
       ),
     );

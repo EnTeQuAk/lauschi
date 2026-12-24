@@ -274,6 +274,31 @@ void main() {
     expect(await items.getAll(), hasLength(1));
   });
 
+  test('an item moved from another tile counts as added', () async {
+    final importer = container.read(contentImporterProvider.notifier);
+    // The importer knows the collection from the screen that shows it.
+    container.listen(existingItemUrisProvider, (_, _) {});
+    const card = PendingCard(
+      title: 'A',
+      providerUri: 'spotify:album:moved',
+      cardType: 'album',
+    );
+    await importer.importToGroup(groupTitle: 'Alt', cards: const [card]);
+    await pumpEventQueue();
+
+    final moved = await importer.importToGroup(
+      groupTitle: 'Neu',
+      cards: const [card],
+    );
+    final again = await importer.importToGroup(
+      groupTitle: 'Neu',
+      cards: const [card],
+    );
+
+    expect(moved.added, 1);
+    expect(again.added, 0, reason: 'it is in this tile already');
+  });
+
   test('duplicate URIs in one batch are counted once', () async {
     final importer = container.read(contentImporterProvider.notifier);
     final items = container.read(tileItemRepositoryProvider);

@@ -79,6 +79,35 @@ void main() {
     });
   });
 
+  test(
+    'getEpisodeUris reads all pages and skips episodes without audio',
+    () async {
+      Map<String, dynamic> page(List<Object> nodes, {String? next}) => {
+        'data': {
+          'items': {
+            'nodes': nodes,
+            'pageInfo': {'hasNextPage': next != null, 'endCursor': next},
+          },
+        },
+      };
+      final adapter = FakeHttpAdapter((options) {
+        final body = options.data as Map<String, dynamic>;
+        final variables = body['variables'] as Map<String, dynamic>;
+        return variables['after'] == null
+            ? page([
+              _episode('1', 'Eins'),
+              {'id': '2', 'title': 'Ohne Ton', 'audios': <Object>[]},
+            ], next: 'b')
+            : page([_episode('3', 'Drei')]);
+      });
+
+      final uris = await _apiWith(adapter).getEpisodeUris('7');
+
+      expect(uris, {'ard:item:1', 'ard:item:3'});
+      expect(adapter.requests, hasLength(2));
+    },
+  );
+
   group('searchEpisodes', () {
     Map<String, dynamic> answer({
       List<Object> found = const [],

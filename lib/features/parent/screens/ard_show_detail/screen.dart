@@ -94,7 +94,12 @@ class _ArdShowDetailScreenState extends ConsumerState<ArdShowDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final existingUris = ref.watch(existingItemUrisProvider);
+    final tileId = widget.autoAssignTileId;
+    final addedUris = ref.watch(
+      tileId == null
+          ? existingItemUrisProvider
+          : itemUrisInTileProvider(tileId),
+    );
     final isImporting = ref.watch(
       contentImporterProvider.select((s) => s.isImporting),
     );
@@ -244,18 +249,19 @@ class _ArdShowDetailScreenState extends ConsumerState<ArdShowDetailScreen> {
       ),
       bottomNavigationBar: episodesAsync.when(
         data: (page) {
-          final playable = page.items.where((i) => i.bestAudioUrl != null);
-          final remaining =
-              playable
-                  .where((e) => !existingUris.contains(e.providerUri))
-                  .length;
-
-          if (remaining == 0 && !page.hasNextPage) return null;
+          final loadedUris = {
+            for (final item in page.items)
+              if (item.bestAudioUrl != null) item.providerUri,
+          };
+          final allUris =
+              page.hasNextPage
+                  ? ref.watch(ardShowEpisodeUrisProvider(widget.showId)).value
+                  : loadedUris;
+          final missing = allUris?.difference(addedUris).length;
+          if (missing == 0) return null;
 
           return _AddAllBar(
-            remaining: remaining,
-            total: page.totalCount,
-            hasMorePages: page.hasNextPage,
+            missing: missing,
             isImporting: isImporting,
             onAddAll: () {
               // The bar renders from episodesAsync, which can resolve before
@@ -350,7 +356,7 @@ class _TruncationNotice extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Text(
         '$shown von $total Folgen angezeigt. '
-        'Über „Alle hinzufügen" werden alle Folgen geladen.',
+        'Der Knopf unten fügt auch die übrigen hinzu.',
         style: const TextStyle(
           fontFamily: 'Nunito',
           fontSize: 12,
@@ -364,22 +370,23 @@ class _TruncationNotice extends StatelessWidget {
 
 class _AddAllBar extends StatelessWidget {
   const _AddAllBar({
-    required this.remaining,
-    required this.total,
-    required this.hasMorePages,
+    required this.missing,
     required this.isImporting,
     required this.onAddAll,
   });
 
-  final int remaining;
-  final int total;
-  final bool hasMorePages;
+  /// How many episodes a tap adds, null as long as that's unknown.
+  final int? missing;
   final bool isImporting;
   final VoidCallback onAddAll;
 
   @override
   Widget build(BuildContext context) {
-    final label = hasMorePages ? 'Alle $total' : '$remaining';
+    final label = switch (missing) {
+      null => 'Alle Folgen hinzufügen',
+      1 => '1 Folge hinzufügen',
+      final count => '$count Folgen hinzufügen',
+    };
 
     return SafeArea(
       child: Padding(
@@ -395,10 +402,7 @@ class _AddAllBar extends StatelessWidget {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                   : const Icon(Icons.add_rounded),
-          label: Text(
-            '$label Folgen hinzufügen',
-            style: const TextStyle(fontFamily: 'Nunito'),
-          ),
+          label: Text(label, style: const TextStyle(fontFamily: 'Nunito')),
         ),
       ),
     );

@@ -279,11 +279,12 @@ class ContentImporter extends _$ContentImporter {
     for (var i = 0; i < cards.length; i++) {
       final card = cards[i];
       if (seen.contains(card.providerUri)) {
-        await _assignExistingToGroup(
+        final moved = await _assignExistingToGroup(
           card.providerUri,
           groupId,
           card.episodeNumber,
         );
+        if (moved) added++;
       } else {
         await _insertCard(card, groupId: groupId);
         seen.add(card.providerUri);
@@ -409,18 +410,20 @@ class ContentImporter extends _$ContentImporter {
     }
   }
 
-  Future<void> _assignExistingToGroup(
+  /// Moves a stored item to the group. False when it's in there already.
+  Future<bool> _assignExistingToGroup(
     String providerUri,
     String groupId,
     int? episodeNumber,
   ) async {
     final card = await _cardRepo.getByProviderUri(providerUri);
-    if (card != null && card.groupId != groupId) {
-      await _cardRepo.assignToTile(
-        itemId: card.id,
-        tileId: groupId,
-        episodeNumber: episodeNumber,
-      );
-    }
+    if (card == null || card.groupId == groupId) return false;
+
+    await _cardRepo.assignToTile(
+      itemId: card.id,
+      tileId: groupId,
+      episodeNumber: episodeNumber,
+    );
+    return true;
   }
 }
