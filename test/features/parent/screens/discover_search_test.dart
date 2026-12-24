@@ -9,6 +9,7 @@ import 'package:lauschi/core/database/app_database.dart';
 import 'package:lauschi/core/database/tile_item_repository.dart';
 import 'package:lauschi/core/database/tile_repository.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
+import 'package:lauschi/core/ui/undo_snackbar.dart';
 import 'package:lauschi/features/parent/screens/discover_screen.dart';
 
 const _pumuckl = ArdProgramSet(
@@ -91,6 +92,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
+          scaffoldMessengerKey: rootScaffoldMessengerKey,
           theme: buildAppTheme(),
           // As a tab of "Inhalte entdecken" shows it.
           home: Scaffold(
@@ -106,6 +108,7 @@ void main() {
   /// Drift and Riverpod clean up with timers, which have to run before the
   /// test ends.
   Future<void> tearDownScreen(WidgetTester tester) async {
+    rootScaffoldMessengerKey.currentState?.clearSnackBars();
     await tester.pumpWidget(const SizedBox());
     container.dispose();
     await tester.pump(const Duration(seconds: 10));

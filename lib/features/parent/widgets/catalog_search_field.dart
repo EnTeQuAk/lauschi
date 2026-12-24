@@ -1,23 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 
+/// How long the search waits for you to stop typing.
+const searchDebounce = Duration(milliseconds: 400);
+
 /// The search field on top of the tabs in "Inhalte entdecken". The X that
 /// clears it shows as soon as there's text.
 class CatalogSearchField extends StatelessWidget {
   const CatalogSearchField({
     required this.controller,
-    required this.focusNode,
     required this.hintText,
     required this.onChanged,
-    required this.onClear,
     super.key,
   });
 
   final TextEditingController controller;
-  final FocusNode focusNode;
   final String hintText;
   final ValueChanged<String> onChanged;
-  final VoidCallback onClear;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +30,6 @@ class CatalogSearchField extends StatelessWidget {
         builder:
             (context, _) => TextField(
               controller: controller,
-              focusNode: focusNode,
               onChanged: onChanged,
               decoration: InputDecoration(
                 hintText: hintText,
@@ -39,7 +37,11 @@ class CatalogSearchField extends StatelessWidget {
                 suffixIcon:
                     controller.text.trim().isNotEmpty
                         ? IconButton(
-                          onPressed: onClear,
+                          onPressed: () {
+                            controller.clear();
+                            FocusScope.of(context).unfocus();
+                            onChanged('');
+                          },
                           icon: const Icon(Icons.close_rounded),
                         )
                         : null,

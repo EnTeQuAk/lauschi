@@ -20,7 +20,7 @@ const _searchPageSize = 100;
 
 /// Standard fields included in all Item queries.
 const _itemFields = '''
-  id title titleClean synopsis duration publishDate endDate
+  id title titleClean duration publishDate endDate
   episodeNumber isPublished groupId
   image { url url1X1 }
   programSet { id title }
@@ -164,9 +164,7 @@ class ArdApi {
     );
 
     final items = data?['items'] as Map<String, dynamic>? ?? {};
-    final nodes =
-        (items['nodes'] as List<dynamic>? ?? [])
-            .whereType<Map<String, dynamic>>();
+    final nodes = _nodes(items);
     final pageInfo = items['pageInfo'] as Map<String, dynamic>? ?? {};
 
     final result = ArdItemPage(

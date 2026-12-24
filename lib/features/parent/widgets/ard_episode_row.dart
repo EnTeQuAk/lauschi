@@ -6,7 +6,8 @@ import 'package:lauschi/core/ard/ard_models.dart';
 import 'package:lauschi/core/database/content_importer.dart';
 import 'package:lauschi/core/database/tile_item_repository.dart';
 import 'package:lauschi/core/log.dart';
-import 'package:lauschi/features/parent/screens/ard_show_detail/widgets/ard_episode_tile.dart';
+import 'package:lauschi/core/ui/undo_snackbar.dart';
+import 'package:lauschi/features/parent/widgets/ard_episode_tile.dart';
 
 const _tag = 'ArdEpisodeRow';
 
@@ -40,12 +41,11 @@ class ArdEpisodeRow extends ConsumerStatefulWidget {
 }
 
 class _ArdEpisodeRowState extends ConsumerState<ArdEpisodeRow> {
-  bool _isAdding = false;
-  bool _isRemoving = false;
+  bool _isBusy = false;
 
   Future<void> _add() async {
     final ArdEpisodeRow(:item, :show) = widget;
-    if (_isAdding || item.bestAudioUrl == null) return;
+    if (_isBusy || item.bestAudioUrl == null) return;
 
     Log.info(
       _tag,
@@ -56,7 +56,7 @@ class _ArdEpisodeRowState extends ConsumerState<ArdEpisodeRow> {
         'title': item.displayTitle,
       },
     );
-    setState(() => _isAdding = true);
+    setState(() => _isBusy = true);
 
     try {
       await ref
@@ -76,29 +76,29 @@ class _ArdEpisodeRowState extends ConsumerState<ArdEpisodeRow> {
         exception: e,
         data: {'episodeUri': item.providerUri},
       );
-      _showMessage('Konnte nicht hinzugefügt werden');
+      showAppSnackBar('Konnte nicht hinzugefügt werden');
     } finally {
-      if (mounted) setState(() => _isAdding = false);
+      if (mounted) setState(() => _isBusy = false);
     }
   }
 
   Future<void> _remove() async {
     final item = widget.item;
-    if (_isRemoving) return;
+    if (_isBusy) return;
 
     Log.info(
       _tag,
       'Removing episode',
       data: {'episodeUri': item.providerUri, 'title': item.displayTitle},
     );
-    setState(() => _isRemoving = true);
+    setState(() => _isBusy = true);
 
     try {
       final repo = ref.read(tileItemRepositoryProvider);
       final existing = await repo.getByProviderUri(item.providerUri);
       if (existing != null) {
         await repo.delete(existing.id);
-        _showMessage('${item.displayTitle} entfernt');
+        showAppSnackBar('${item.displayTitle} entfernt');
       }
     } on Exception catch (e) {
       Log.error(
@@ -107,17 +107,10 @@ class _ArdEpisodeRowState extends ConsumerState<ArdEpisodeRow> {
         exception: e,
         data: {'episodeUri': item.providerUri},
       );
-      _showMessage('Konnte nicht entfernt werden');
+      showAppSnackBar('Konnte nicht entfernt werden');
     } finally {
-      if (mounted) setState(() => _isRemoving = false);
+      if (mounted) setState(() => _isBusy = false);
     }
-  }
-
-  void _showMessage(String message) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -137,8 +130,7 @@ class _ArdEpisodeRowState extends ConsumerState<ArdEpisodeRow> {
     return ArdEpisodeTile(
       item: widget.item,
       alreadyAdded: alreadyAdded,
-      isAdding: _isAdding,
-      isRemoving: _isRemoving,
+      isBusy: _isBusy,
       enabled: cardsLoaded && !isImporting,
       onAdd: _add,
       onRemove: _remove,

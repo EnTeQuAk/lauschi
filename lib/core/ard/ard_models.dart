@@ -101,7 +101,6 @@ class ArdItem {
     required this.title,
     required this.publishDate,
     this.titleClean,
-    this.synopsis,
     this.duration = 0,
     this.partNumber,
     this.isPublished = true,
@@ -130,7 +129,6 @@ class ArdItem {
       id: '${json['id']}',
       title: json['title'] as String? ?? '',
       titleClean: json['titleClean'] as String?,
-      synopsis: json['synopsis'] as String?,
       duration: json['duration'] as int? ?? 0,
       publishDate: parseArdDateTime(json['publishDate']) ?? DateTime.now(),
       // ARD calls it episodeNumber, but it counts the parts of a
@@ -153,7 +151,6 @@ class ArdItem {
   /// Title with suffixes stripped (age/broadcaster/genre info removed).
   /// Falls back to [title] when null.
   final String? titleClean;
-  final String? synopsis;
 
   /// Duration in seconds.
   final int duration;

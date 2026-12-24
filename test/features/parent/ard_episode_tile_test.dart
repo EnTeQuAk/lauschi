@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lauschi/core/ard/ard_models.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
-import 'package:lauschi/features/parent/screens/ard_show_detail/widgets/ard_episode_tile.dart';
+import 'package:lauschi/features/parent/widgets/ard_episode_tile.dart';
 
 /// Tests for [ArdEpisodeTile]'s trailing action button.
 ///
@@ -20,7 +20,7 @@ void main() {
         body: ArdEpisodeTile(
           item: episode(),
           alreadyAdded: true,
-          isAdding: false,
+          isBusy: false,
           enabled: enabled,
           onAdd: () {},
           onRemove: onRemove,

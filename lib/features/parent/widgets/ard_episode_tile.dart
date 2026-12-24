@@ -10,12 +10,11 @@ class ArdEpisodeTile extends StatelessWidget {
   const ArdEpisodeTile({
     required this.item,
     required this.alreadyAdded,
-    required this.isAdding,
+    required this.isBusy,
     required this.enabled,
     required this.onAdd,
     super.key,
     this.onRemove,
-    this.isRemoving = false,
     this.showImageUrl,
     this.showTitle,
     this.isFeatured = false,
@@ -23,8 +22,9 @@ class ArdEpisodeTile extends StatelessWidget {
 
   final ArdItem item;
   final bool alreadyAdded;
-  final bool isAdding;
-  final bool isRemoving;
+
+  /// Whether the episode is being added or removed right now.
+  final bool isBusy;
   final bool enabled;
   final VoidCallback onAdd;
 
@@ -91,7 +91,7 @@ class ArdEpisodeTile extends StatelessWidget {
           height: 48,
           child: Center(
             child:
-                isRemoving
+                isBusy
                     ? const SizedBox(
                       width: 20,
                       height: 20,
@@ -106,12 +106,6 @@ class ArdEpisodeTile extends StatelessWidget {
                       onPressed: enabled ? onRemove : null,
                       tooltip: 'Entfernen',
                       padding: EdgeInsets.zero,
-                    )
-                    : isAdding
-                    ? const SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(strokeWidth: 2),
                     )
                     : IconButton(
                       icon: const Icon(Icons.add_circle_outline_rounded),
@@ -143,8 +137,8 @@ class ArdEpisodeTile extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        enabled: enabled && !isAdding && !isRemoving,
-        onTap: alreadyAdded ? onRemove : (enabled && !isAdding ? onAdd : null),
+        enabled: enabled && !isBusy,
+        onTap: alreadyAdded ? onRemove : onAdd,
       ),
     );
   }

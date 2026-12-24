@@ -69,7 +69,6 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
   bool get wantKeepAlive => widget.embedded;
 
   final _searchController = TextEditingController();
-  final _searchFocusNode = FocusNode();
   Timer? _debounce;
 
   // UI-only state
@@ -100,7 +99,6 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
   @override
   void dispose() {
     _searchController.dispose();
-    _searchFocusNode.dispose();
     _debounce?.cancel();
     _addQueue.dispose();
     super.dispose();
@@ -123,7 +121,7 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
       _resetSearch();
       return;
     }
-    _debounce = Timer(const Duration(milliseconds: 400), () async {
+    _debounce = Timer(searchDebounce, () async {
       await _search(query.trim());
     });
   }
@@ -162,12 +160,6 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
       _debounce?.cancel();
       unawaited(_search(query));
     }
-  }
-
-  void _clearSearch() {
-    _searchController.clear();
-    _searchFocusNode.unfocus();
-    _resetSearch();
   }
 
   /// Back to the catalog grid. After a failed search the state is empty
@@ -485,13 +477,11 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
 
         CatalogSearchField(
           controller: _searchController,
-          focusNode: _searchFocusNode,
           hintText:
               searchState.isMusicMode
                   ? 'Kinderlieder suchen…'
                   : 'Hörspiel suchen…',
           onChanged: _onSearchChanged,
-          onClear: _clearSearch,
         ),
 
         // Content area: curated grid (default) or two-tier search results.

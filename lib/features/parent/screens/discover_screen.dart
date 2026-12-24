@@ -13,6 +13,7 @@ import 'package:lauschi/core/catalog/title_search.dart';
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
+import 'package:lauschi/core/ui/undo_snackbar.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/catalog_helpers.dart';
 import 'package:lauschi/features/parent/widgets/ard_episode_row.dart';
 import 'package:lauschi/features/parent/widgets/catalog_search_field.dart';
@@ -49,7 +50,6 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen>
   bool get wantKeepAlive => widget.embedded;
 
   final _searchController = TextEditingController();
-  final _searchFocusNode = FocusNode();
   Timer? _debounce;
 
   /// What the results are for, empty when all shows are listed. It follows
@@ -60,7 +60,6 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen>
   void dispose() {
     _debounce?.cancel();
     _searchController.dispose();
-    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -71,16 +70,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen>
       setState(() => _query = '');
       return;
     }
-    _debounce = Timer(
-      const Duration(milliseconds: 400),
-      () => setState(() => _query = query),
-    );
-  }
-
-  void _clearSearch() {
-    _searchController.clear();
-    _searchFocusNode.unfocus();
-    _onSearchChanged('');
+    _debounce = Timer(searchDebounce, () => setState(() => _query = query));
   }
 
   @override
@@ -216,10 +206,8 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen>
         children: [
           CatalogSearchField(
             controller: _searchController,
-            focusNode: _searchFocusNode,
             hintText: 'Sendung oder Folge suchen…',
             onChanged: _onSearchChanged,
-            onClear: _clearSearch,
           ),
           Expanded(child: content),
         ],
@@ -312,16 +300,9 @@ class _SearchResults extends ConsumerWidget {
                         showsShowTitle: true,
                         autoAssignTileId: autoAssignTileId,
                         onAdded:
-                            () =>
-                                ScaffoldMessenger.of(context)
-                                  ..clearSnackBars()
-                                  ..showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        '${item.displayTitle} hinzugefügt',
-                                      ),
-                                    ),
-                                  ),
+                            () => showAppSnackBar(
+                              '${item.displayTitle} hinzugefügt',
+                            ),
                       );
                     },
                   ),
