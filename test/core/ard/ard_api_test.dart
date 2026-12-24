@@ -132,6 +132,24 @@ void main() {
       expect(episodes.map((e) => e.id), ['3', '1', '2']);
     });
 
+    test('looks for each word of the query in the titles', () async {
+      final adapter = FakeHttpAdapter((_) => answer());
+
+      await _apiWith(
+        adapter,
+      ).searchEpisodes('liesel  nachtwächterin', showIds: ['1']);
+
+      final body = adapter.requests.single.data as Map<String, dynamic>;
+      expect((body['variables'] as Map<String, dynamic>)['words'], [
+        {
+          'title': {'includesInsensitive': 'liesel'},
+        },
+        {
+          'title': {'includesInsensitive': 'nachtwächterin'},
+        },
+      ]);
+    });
+
     test('leaves out episodes of other shows', () async {
       final api = _apiWith(
         _JsonAdapter(

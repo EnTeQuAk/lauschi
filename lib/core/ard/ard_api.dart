@@ -283,7 +283,7 @@ class ArdApi {
   /// This asks ARD twice in one request, because neither answer is enough.
   /// Its search copes with typos and reads descriptions, but it covers all of
   /// ARD, so other shows crowd out many of ours. The title filter finds every
-  /// title of our shows, but only as typed. Episodes with a matching title
+  /// title of our shows that has all the words, but only as typed. Episodes with a matching title
   /// come first, the best match on top.
   Future<List<ArdItem>> searchEpisodes(
     String query, {
@@ -291,14 +291,14 @@ class ArdApi {
   }) async {
     final data = await _graphql(
       '''
-      query SearchEpisodes(\$query: String!, \$showIds: [Int!]!, \$first: Int!) {
+      query SearchEpisodes(\$query: String!, \$words: [ItemFilter!]!, \$showIds: [Int!]!, \$first: Int!) {
         search(query: \$query, limit: \$first, type: Items) {
           items { nodes { ... on Item { $_itemFields } } }
         }
         items(
           first: \$first,
           filter: {
-            title: { includesInsensitive: \$query },
+            and: \$words,
             programSetId: { in: \$showIds },
             isPublished: { equalTo: true }
           },
@@ -310,6 +310,12 @@ class ArdApi {
     ''',
       variables: {
         'query': query,
+        'words': [
+          for (final word in query.split(RegExp(r'\s+')))
+            {
+              'title': {'includesInsensitive': word},
+            },
+        ],
         'showIds': showIds.map(int.parse).toList(),
         'first': _searchPageSize,
       },
