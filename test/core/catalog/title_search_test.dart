@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lauschi/core/catalog/catalog_service.dart';
-import 'package:lauschi/core/catalog/series_search.dart';
+import 'package:lauschi/core/catalog/title_search.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/catalog_search_notifier.dart';
 
 CatalogSeries _series(String title, {List<String> aliases = const []}) =>
@@ -13,8 +13,11 @@ CatalogSeries _series(String title, {List<String> aliases = const []}) =>
       spotifyArtistIds: const [],
     );
 
+TitleSearch<CatalogSeries> _searchIn(List<CatalogSeries> series) =>
+    TitleSearch(series, title: (s) => s.title, aliases: (s) => s.aliases);
+
 List<String> _find(String query, List<CatalogSeries> series) => [
-  for (final s in SeriesSearch(series).search(query)) s.title,
+  for (final s in _searchIn(series).search(query)) s.title,
 ];
 
 /// [title] in lower case, with everything but letters and digits as spaces.
@@ -48,7 +51,7 @@ String? _withTypo(String title, Random random) {
 }
 
 void main() {
-  group('SeriesSearch', () {
+  group('TitleSearch', () {
     for (final (query, title) in [
       ('BENJAMIN BLÜMCHEN', 'Benjamin Blümchen'),
       ('Benjamin Bluemchen', 'Benjamin Blümchen'),
@@ -132,7 +135,7 @@ void main() {
     });
 
     test('a typo counts when no series on the tab matches as typed', () {
-      final search = SeriesSearch([
+      final search = _searchIn([
         _series('Liliane Susewind'),
         _series('Hexe Lilli'),
       ]);
@@ -196,14 +199,14 @@ void main() {
     });
   });
 
-  group('SeriesSearch on the shipped catalog', () {
+  group('TitleSearch on the shipped catalog', () {
     late List<CatalogSeries> all;
-    late SeriesSearch search;
+    late TitleSearch<CatalogSeries> search;
 
     setUpAll(() async {
       TestWidgetsFlutterBinding.ensureInitialized();
       all = (await CatalogService.load()).all;
-      search = SeriesSearch(all);
+      search = _searchIn(all);
     });
 
     /// The cards the browse screen shows for [query]. It has a tab for music

@@ -1,39 +1,38 @@
 import 'dart:math';
 
-import 'package:lauschi/core/catalog/catalog_service.dart';
-
-/// Finds catalog series by title or alias, the way parents type them.
+/// Finds series and shows by title or alias, the way parents type them.
 ///
 /// Nobody types "Käpt'n Sharky" or "Die drei ???" exactly as the catalog
 /// writes them, so titles and queries are compared in a plain form without
 /// punctuation, case or umlauts. Typos only count when nothing matches the
 /// query as typed, which keeps a similar title from showing up next to the
 /// one you meant.
-class SeriesSearch {
-  SeriesSearch(List<CatalogSeries> series)
-    : _entries = [
-        for (final s in series)
-          (
-            series: s,
-            names: [
-              ..._names(s.title, isAlias: false),
-              for (final alias in s.aliases) ..._names(alias, isAlias: true),
-            ],
-          ),
-      ];
+class TitleSearch<T> {
+  TitleSearch(
+    Iterable<T> items, {
+    required String Function(T item) title,
+    List<String> Function(T item)? aliases,
+  }) : _entries = [
+         for (final item in items)
+           (
+             item: item,
+             names: [
+               ..._names(title(item), isAlias: false),
+               for (final alias in aliases?.call(item) ?? const <String>[])
+                 ..._names(alias, isAlias: true),
+             ],
+           ),
+       ];
 
-  final List<({CatalogSeries series, List<_Name> names})> _entries;
+  final List<({T item, List<_Name> names})> _entries;
 
-  /// The series that match [query], best match first. Equal matches keep the
-  /// order of the catalog.
+  /// The items that match [query], best match first. Equal matches keep the
+  /// order they came in.
   ///
-  /// [where] limits the search to the series you can show. Filtering the result
-  /// instead would leave out typo matches, because a series that is then
+  /// [where] limits the search to the items you can show. Filtering the result
+  /// instead would leave out typo matches, because an item that is then
   /// dropped may be the only one that matches as typed.
-  List<CatalogSeries> search(
-    String query, {
-    bool Function(CatalogSeries series)? where,
-  }) {
+  List<T> search(String query, {bool Function(T item)? where}) {
     final text = _plain(query, _umlautsAsTwoLetters);
     if (text.isEmpty) return [];
     final words = text.split(' ');
@@ -43,17 +42,17 @@ class SeriesSearch {
     return _ranked((name) => _rankWithTypos(name, words), where);
   }
 
-  /// The series with a name that [rank] gives a number, lowest first.
-  List<CatalogSeries> _ranked(
+  /// The items with a name that [rank] gives a number, lowest first.
+  List<T> _ranked(
     int? Function(_Name name) rank,
-    bool Function(CatalogSeries series)? where,
+    bool Function(T item)? where,
   ) {
-    final byRank = <int, List<CatalogSeries>>{};
+    final byRank = <int, List<T>>{};
     for (final entry in _entries) {
-      if (where != null && !where(entry.series)) continue;
+      if (where != null && !where(entry.item)) continue;
       final ranks = entry.names.map(rank).nonNulls;
       if (ranks.isEmpty) continue;
-      (byRank[ranks.reduce(min)] ??= []).add(entry.series);
+      (byRank[ranks.reduce(min)] ??= []).add(entry.item);
     }
     return [for (final rank in byRank.keys.toList()..sort()) ...byRank[rank]!];
   }

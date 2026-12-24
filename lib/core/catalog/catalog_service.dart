@@ -3,7 +3,7 @@ import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lauschi/core/catalog/series_search.dart';
+import 'package:lauschi/core/catalog/title_search.dart';
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
 
@@ -422,10 +422,14 @@ class CatalogService {
   List<CatalogSeries> get all => List.unmodifiable(_series);
 
   /// Built on the first search, since the kid's side never needs it.
-  late final SeriesSearch _seriesSearch = SeriesSearch(_series);
+  late final TitleSearch<CatalogSeries> _seriesSearch = TitleSearch(
+    _series,
+    title: (s) => s.title,
+    aliases: (s) => s.aliases,
+  );
 
   /// Search series by title or alias (local, instant), best match first.
-  /// See [SeriesSearch] for what counts as a match and what [where] is for.
+  /// See [TitleSearch] for what counts as a match and what [where] is for.
   List<CatalogSeries> search(
     String query, {
     bool Function(CatalogSeries series)? where,
