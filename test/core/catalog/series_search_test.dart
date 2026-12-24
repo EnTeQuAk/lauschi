@@ -226,6 +226,15 @@ void main() {
       expect(missed((title) => title), isEmpty);
     });
 
+    test('every alias finds its series', () {
+      expect([
+        for (final s in all)
+          for (final alias in s.aliases)
+            if (!cards(alias, isMusic: s.isMusic).contains(s))
+              '$alias (${s.title})',
+      ], isEmpty);
+    });
+
     test('every title finds its series without punctuation', () {
       expect(missed(_withoutPunctuation), isEmpty);
     });
@@ -307,6 +316,20 @@ void main() {
       // Other names.
       ('5 freunde', 'fuenf_freunde'),
       ('fünf geschwister', '5_geschwister'),
+      ('3 ???', 'die_drei_fragezeichen_kids'),
+      ('die 3 fragezeichen', 'die_drei_fragezeichen_kids'),
+      ('die 3 !!!', 'die_drei_ausrufezeichen'),
+      ('asterix und obelix', 'asterix'),
+      ('elsa', 'die_eiskoenigin'),
+      ('kapitän sharky', 'kaept_n_sharky'),
+      ('kuh lieselotte', 'lieselotte_filmhoerspiele'),
+      ('lasse und maja', 'detektivbuero_lassemaja'),
+      ('lightning mcqueen', 'cars'),
+      ('ohnezahn', 'drachenzaehmen_leicht_gemacht'),
+      ('pepper pig', 'peppa_pig_hoerspiele'),
+      ('tigerente', 'janosch'),
+      ('törö', 'benjamin_bluemchen'),
+      ('wicky', 'wickie'),
       ('frozen', 'die_eiskoenigin'),
       ('peppa wutz', 'peppa_pig_hoerspiele'),
       ('tintenherz', 'tintenwelt'),
