@@ -72,6 +72,7 @@ void main() {
     WidgetTester tester, {
     String? tileToFill,
     bool isOffline = false,
+    bool featuredFails = false,
   }) async {
     api = _FakeArdApi(isOffline: isOffline);
     db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -79,7 +80,12 @@ void main() {
       overrides: [
         ardApiProvider.overrideWithValue(api),
         appDatabaseProvider.overrideWithValue(db),
-        featuredItemsProvider.overrideWith((ref) => Future.value([])),
+        featuredItemsProvider.overrideWith(
+          (ref) =>
+              featuredFails
+                  ? Future.error(const ArdApiException('offline'))
+                  : Future.value([]),
+        ),
       ],
     );
     final tileId =
@@ -221,6 +227,16 @@ void main() {
     await tester.pump();
     expect(find.text('ARD Sounds nicht erreichbar'), findsNothing);
     expect(find.text(_ohrenbaer.title), findsOneWidget);
+    await tearDownScreen(tester);
+  });
+
+  testWidgets('without featured stories you still see all shows', (
+    tester,
+  ) async {
+    await pumpScreen(tester, featuredFails: true);
+
+    expect(find.text(_ohrenbaer.title), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
     await tearDownScreen(tester);
   });
 

@@ -77,10 +77,10 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen>
   Widget build(BuildContext context) {
     super.build(context); // Required for AutomaticKeepAliveClientMixin
 
-    // Log a failed featured load once per transition, not on every rebuild
-    // (the error builder below runs on every frame it's shown).
+    // Log a failed featured load once, not for every retry. While Riverpod
+    // tries again, the state is loading and still has the error.
     ref.listen(featuredItemsProvider, (prev, next) {
-      if (next is AsyncError && prev is! AsyncError) {
+      if (next.hasError && !(prev?.hasError ?? false)) {
         Log.error('Discover', 'Featured items failed', exception: next.error);
       }
     });
@@ -148,6 +148,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen>
             // Featured section (loads independently)
             SliverToBoxAdapter(
               child: featuredAsync.when(
+                skipLoadingOnReload: true,
                 loading:
                     () => const Padding(
                       padding: EdgeInsets.all(AppSpacing.lg),

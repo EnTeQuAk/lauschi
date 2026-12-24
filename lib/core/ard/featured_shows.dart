@@ -163,6 +163,8 @@ Future<List<FeaturedItem>> _fetchFeaturedItems(ArdApi api) async {
   );
   final cutoff = DateTime.now().subtract(_maxAge);
 
+  var failures = 0;
+
   // Fetch all shows in parallel — they're independent.
   // Returns (showId, items) pairs so we can group per-show.
   final results = await Future.wait(
@@ -186,10 +188,17 @@ Future<List<FeaturedItem>> _fetchFeaturedItems(ArdApi api) async {
       } on Exception catch (e) {
         // Skip shows that fail — don't let one bad show break all.
         Log.error(_tag, 'Failed to fetch show ${show.id}', exception: e);
+        failures++;
         return (showId: show.id, items: <ArdItem>[]);
       }
     }),
   );
+
+  // Without a single show ARD can't be reached. An empty list would count as
+  // loaded, and Riverpod only tries again after an error.
+  if (failures > 0 && failures == config.shows.length) {
+    throw const ArdApiException('No featured show could be loaded');
+  }
 
   // Group per-show (each FeaturedItem carries its source show ID), then
   // keep stories whose newest part is recent enough, newest first.

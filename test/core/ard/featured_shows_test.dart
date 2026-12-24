@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lauschi/core/ard/ard_api.dart';
 import 'package:lauschi/core/ard/ard_models.dart';
 import 'package:lauschi/core/ard/featured_shows.dart';
 
@@ -16,7 +19,77 @@ ArdItem _item({
   programSetTitle: programSetTitle,
 );
 
+class _FakeArdApi extends ArdApi {
+  _FakeArdApi({required this.failsFor});
+
+  final bool Function(String showId) failsFor;
+
+  @override
+  Future<ArdItemPage> getItems({
+    required String programSetId,
+    int first = 50,
+    String? after,
+    bool publishedOnly = true,
+  }) async {
+    if (failsFor(programSetId)) {
+      throw const ArdApiException('offline', isNetworkError: true);
+    }
+    return ArdItemPage(
+      items: [
+        ArdItem(
+          id: programSetId,
+          title: 'Folge aus $programSetId',
+          publishDate: DateTime.now(),
+          audios: const [
+            ArdAudio(url: 'https://example.com/1.mp3', mimeType: 'audio/mp3'),
+          ],
+        ),
+      ],
+      totalCount: 1,
+    );
+  }
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('featuredItemsProvider', () {
+    // A widget test that ends while the list still loads leaves a future in
+    // the cache that never completes. All test files share that cache.
+    setUp(rootBundle.clear);
+
+    final shows =
+        FeaturedShowsConfig.fromJson(
+          File('assets/catalog/ard_featured_shows.json').readAsStringSync(),
+        ).shows;
+
+    Future<List<FeaturedItem>> load({
+      required bool Function(String showId) failsFor,
+    }) {
+      final container = ProviderContainer(
+        retry: (_, _) => null,
+        overrides: [
+          ardApiProvider.overrideWithValue(_FakeArdApi(failsFor: failsFor)),
+        ],
+      );
+      addTearDown(container.dispose);
+      final subscription = container.listen(
+        featuredItemsProvider.future,
+        (_, _) {},
+      );
+      return subscription.read();
+    }
+
+    test('one broken show leaves the others', () async {
+      final items = await load(failsFor: (id) => id == shows.first.id);
+      expect(items, hasLength(shows.length - 1));
+    });
+
+    test('fails when no show loads, so Riverpod tries again', () {
+      expect(load(failsFor: (_) => true), throwsA(isA<ArdApiException>()));
+    });
+  });
+
   group('FeaturedShowsConfig.fromJson', () {
     test('reads the show ids in order and ignores the names', () {
       const json = '''
