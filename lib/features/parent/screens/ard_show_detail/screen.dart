@@ -2,17 +2,15 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lauschi/core/ard/ard_helpers.dart';
-import 'package:lauschi/core/ard/ard_image.dart';
 import 'package:lauschi/core/ard/ard_models.dart';
 import 'package:lauschi/core/ard/ard_providers.dart';
 import 'package:lauschi/core/database/content_importer.dart';
 import 'package:lauschi/core/database/tile_item_repository.dart';
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
-import 'package:lauschi/features/parent/screens/ard_show_detail/widgets/ard_episode_tile.dart';
 import 'package:lauschi/features/parent/screens/ard_show_detail/widgets/ard_show_header.dart';
 import 'package:lauschi/features/parent/screens/ard_show_detail/widgets/ard_show_meta.dart';
+import 'package:lauschi/features/parent/widgets/ard_episode_row.dart';
 
 const _tag = 'ArdShowDetailScreen';
 
@@ -56,99 +54,6 @@ class ArdShowDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _ArdShowDetailScreenState extends ConsumerState<ArdShowDetailScreen> {
-  /// Per-item UI loading state. Tracks which episodes have an in-flight import.
-  /// This is UI state (which button shows a spinner), not domain state.
-  final _addingUris = <String>{};
-
-  /// Tracks which episodes are being removed for UI state.
-  final _removingUris = <String>{};
-
-  /// Add a single episode, auto-grouping under the show title.
-  Future<void> _addEpisode(ArdItem item, ArdProgramSet show) async {
-    if (item.bestAudioUrl == null) return;
-    if (_addingUris.contains(item.providerUri)) return;
-
-    Log.info(
-      _tag,
-      'Adding episode',
-      data: {
-        'showId': show.id,
-        'episodeUri': item.providerUri,
-        'title': item.displayTitle,
-      },
-    );
-    setState(() => _addingUris.add(item.providerUri));
-
-    try {
-      await ref
-          .read(contentImporterProvider.notifier)
-          .importToGroup(
-            groupTitle: show.title,
-            groupCoverUrl: ardImageUrl(show.imageUrl),
-            cards: [ardPendingCard(item)],
-            tileId: widget.autoAssignTileId,
-            latestFirst: show.playsLatestFirst,
-          );
-    } on Exception catch (e) {
-      Log.error(
-        _tag,
-        'Add episode failed',
-        exception: e,
-        data: {'episodeUri': item.providerUri},
-      );
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Konnte nicht hinzugefügt werden')),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _addingUris.remove(item.providerUri));
-      }
-    }
-  }
-
-  /// Remove an episode from the collection.
-  Future<void> _removeEpisode(ArdItem item) async {
-    if (_removingUris.contains(item.providerUri)) return;
-
-    Log.info(
-      _tag,
-      'Removing episode',
-      data: {'episodeUri': item.providerUri, 'title': item.displayTitle},
-    );
-    setState(() => _removingUris.add(item.providerUri));
-
-    try {
-      final repo = ref.read(tileItemRepositoryProvider);
-      final existing = await repo.getByProviderUri(item.providerUri);
-      if (existing != null) {
-        await repo.delete(existing.id);
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('${item.displayTitle} entfernt')),
-          );
-        }
-      }
-    } on Exception catch (e) {
-      Log.error(
-        _tag,
-        'Remove episode failed',
-        exception: e,
-        data: {'episodeUri': item.providerUri},
-      );
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Konnte nicht entfernt werden')),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _removingUris.remove(item.providerUri));
-      }
-    }
-  }
-
   /// Add all episodes from the show via the provider-based importer.
   void _addAll(ArdProgramSet show, List<ArdItem> items) {
     if (ref.read(contentImporterProvider).isImporting) {
@@ -190,7 +95,6 @@ class _ArdShowDetailScreenState extends ConsumerState<ArdShowDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final existingUris = ref.watch(existingItemUrisProvider);
-    final cardsLoaded = ref.watch(allTileItemsProvider).hasValue;
     final isImporting = ref.watch(
       contentImporterProvider.select((s) => s.isImporting),
     );
@@ -295,23 +199,11 @@ class _ArdShowDetailScreenState extends ConsumerState<ArdShowDetailScreen> {
                     SliverList(
                       delegate: SliverChildBuilderDelegate((context, index) {
                         final item = highlighted[index];
-                        final alreadyAdded = existingUris.contains(
-                          item.providerUri,
-                        );
-                        final isAdding = _addingUris.contains(item.providerUri);
-                        final isRemoving = _removingUris.contains(
-                          item.providerUri,
-                        );
-
-                        return ArdEpisodeTile(
+                        return ArdEpisodeRow(
+                          key: ValueKey(item.id),
                           item: item,
-                          alreadyAdded: alreadyAdded,
-                          isAdding: isAdding,
-                          isRemoving: isRemoving,
-                          enabled: cardsLoaded && !isImporting,
-                          onAdd: () => _addEpisode(item, show),
-                          onRemove: () => _removeEpisode(item),
-                          showImageUrl: show.imageUrl,
+                          show: show,
+                          autoAssignTileId: widget.autoAssignTileId,
                           isFeatured: true,
                         );
                       }, childCount: highlighted.length),
@@ -331,25 +223,11 @@ class _ArdShowDetailScreenState extends ConsumerState<ArdShowDetailScreen> {
                           }
 
                           final item = others[index];
-                          final alreadyAdded = existingUris.contains(
-                            item.providerUri,
-                          );
-                          final isAdding = _addingUris.contains(
-                            item.providerUri,
-                          );
-                          final isRemoving = _removingUris.contains(
-                            item.providerUri,
-                          );
-
-                          return ArdEpisodeTile(
+                          return ArdEpisodeRow(
+                            key: ValueKey(item.id),
                             item: item,
-                            alreadyAdded: alreadyAdded,
-                            isAdding: isAdding,
-                            isRemoving: isRemoving,
-                            enabled: cardsLoaded && !isImporting,
-                            onAdd: () => _addEpisode(item, show),
-                            onRemove: () => _removeEpisode(item),
-                            showImageUrl: show.imageUrl,
+                            show: show,
+                            autoAssignTileId: widget.autoAssignTileId,
                           );
                         },
                         childCount: others.length + (page.hasNextPage ? 1 : 0),

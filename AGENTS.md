@@ -416,7 +416,14 @@ names it in search results. Any other album belongs to one series. Episode
 numbers ship in the catalog; nothing is re-derived at runtime. Series discovery (e.g. when a parent searches for a
 series to add) uses local title/alias search (`CatalogService.search`), which
 ignores punctuation, umlauts and spaces, and allows typos when nothing matches
-as typed (`SeriesSearch`).
+as typed (`TitleSearch`).
+
+**ARD Search**: ARD's shows for kids are the ones on its "Für Kinder" page
+(`ArdApi.getKidsShows`), and the app matches their titles with `TitleSearch`.
+Episodes come from ARD (`ArdApi.searchEpisodes`), limited to those shows, since
+its search covers everything from Netflix podcasts to the news. The API is
+documented at https://api.ardaudiothek.de/docs/, and you can read its GraphQL
+schema at https://api.ardaudiothek.de/graphiql.
 
 **PIN-Gated Parent Mode**: Parent routes (`/parent/*`) are protected by PIN. The router's `_globalRedirect` checks `parentAuthProvider` state.
 

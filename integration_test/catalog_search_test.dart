@@ -13,6 +13,7 @@ import 'package:lauschi/core/database/tile_item_repository.dart';
 import 'package:lauschi/core/database/tile_repository.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/catalog_search_notifier.dart';
+import 'package:lauschi/features/parent/screens/browse_catalog/screen.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/catalog_hero_card.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/search_result_tile.dart';
 import 'package:patrol/patrol.dart';
@@ -36,6 +37,12 @@ const _queries = {
   'hexe lili': 'hexe_lilli',
   'pipi langstrumpf': 'pippi_langstrumpf',
 };
+
+/// The one on this tab. While the tabs slide, the ARD tab's is there as well.
+final _searchField = find.descendant(
+  of: find.byType(BrowseCatalogScreen),
+  matching: find.byType(TextField),
+);
 
 /// Open "Inhalte entdecken" from the empty home screen, on the Apple Music tab.
 Future<void> _openAppleMusicSearch(PatrolIntegrationTester $) async {
@@ -61,7 +68,7 @@ Future<void> _openAppleMusicSearch(PatrolIntegrationTester $) async {
   await $.tester.tap(find.text('Apple Music'));
   await waitForCondition(
     $,
-    () async => find.byType(TextField).evaluate().isNotEmpty,
+    () async => _searchField.evaluate().isNotEmpty,
     description: 'search field',
   );
 }
@@ -74,11 +81,11 @@ Future<void> _search(PatrolIntegrationTester $, String query) async {
 
   // An empty field resets the search, so the wait can't end on the results
   // of the query before.
-  await $.tester.enterText(find.byType(TextField), '');
+  await $.tester.enterText(_searchField, '');
   await $.pump();
   expect(state().hasSearched, isFalse);
 
-  await $.tester.enterText(find.byType(TextField), query);
+  await $.tester.enterText(_searchField, query);
   await waitForCondition(
     $,
     () async => state().hasSearched && !state().isSearching,

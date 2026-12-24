@@ -51,6 +51,15 @@ Map<String, dynamic> _kidsPage(List<Object> shows) => {
   },
 };
 
+Map<String, dynamic> _episode(String id, String title, {String show = '1'}) => {
+  'id': id,
+  'title': title,
+  'programSet': {'id': show, 'title': 'Sendung $show'},
+  'audios': [
+    {'url': 'https://example.com/$id.mp3', 'mimeType': 'audio/mp3'},
+  ],
+};
+
 void main() {
   group('getKidsShows', () {
     test('lists the shows of the kids page, most episodes first', () async {
@@ -67,6 +76,107 @@ void main() {
       final shows = await api.getKidsShows();
 
       expect(shows.map((s) => s.title), ['Betthupferl', 'Die Mumins']);
+    });
+  });
+
+  group('searchEpisodes', () {
+    Map<String, dynamic> answer({
+      List<Object> found = const [],
+      List<Object> withTitle = const [],
+    }) => {
+      'data': {
+        'search': {
+          'items': {'nodes': found},
+        },
+        'items': {'nodes': withTitle},
+      },
+    };
+
+    test('puts matching titles first, then what else ARD finds', () async {
+      final api = _apiWith(
+        _JsonAdapter(
+          answer(
+            found: [
+              _episode('1', 'Die Gänsemagd'),
+              _episode('2', 'Die Räuber von Kardemomme'),
+            ],
+            withTitle: [
+              _episode('3', 'Im Räuberwald'),
+              _episode('2', 'Die Räuber von Kardemomme'),
+            ],
+          ),
+        ),
+      );
+
+      final episodes = await api.searchEpisodes('räuber', showIds: ['1']);
+
+      expect(episodes.map((e) => e.id), ['2', '3', '1']);
+    });
+
+    test('knows the title you mean when ARD puts others first', () async {
+      // What ARD answers for "raeuber". Its title filter finds nothing.
+      final api = _apiWith(
+        _JsonAdapter(
+          answer(
+            found: [
+              _episode('1', 'Zauber'),
+              _episode('2', 'Wieder sauber'),
+              _episode('3', 'Die Räuber von Kardemomme'),
+            ],
+          ),
+        ),
+      );
+
+      final episodes = await api.searchEpisodes('raeuber', showIds: ['1']);
+
+      expect(episodes.map((e) => e.id), ['3', '1', '2']);
+    });
+
+    test('leaves out episodes of other shows', () async {
+      final api = _apiWith(
+        _JsonAdapter(
+          answer(
+            found: [
+              _episode('1', 'Sandman bei Netflix', show: '7'),
+              {'id': '2', 'title': 'Ohne Sendung'},
+              _episode('3', 'Der Sandmann kommt'),
+            ],
+          ),
+        ),
+      );
+
+      final episodes = await api.searchEpisodes('sandman', showIds: ['1']);
+
+      expect(episodes.map((e) => e.id), ['3']);
+    });
+
+    test('leaves out episodes without audio', () async {
+      final api = _apiWith(
+        _JsonAdapter(
+          answer(
+            withTitle: [
+              {..._episode('1', 'Stumm'), 'audios': <dynamic>[]},
+              _episode('2', 'Mit Ton'),
+            ],
+          ),
+        ),
+      );
+
+      final episodes = await api.searchEpisodes('t', showIds: ['1']);
+
+      expect(episodes.map((e) => e.id), ['2']);
+    });
+
+    test('sends the query and the shows as variables', () async {
+      final adapter = FakeHttpAdapter((_) => answer());
+
+      await _apiWith(adapter).searchEpisodes('a"b', showIds: ['1', '2']);
+
+      final body = adapter.requests.single.data as Map<String, dynamic>;
+      final variables = body['variables'] as Map<String, dynamic>;
+      expect(variables['query'], 'a"b');
+      // ARD's show filter takes integers.
+      expect(variables['showIds'], [1, 2]);
     });
   });
 

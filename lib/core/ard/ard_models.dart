@@ -107,6 +107,7 @@ class ArdItem {
     this.isPublished = true,
     this.endDate,
     this.imageUrl,
+    this.programSetId,
     this.programSetTitle,
     this.audios = const [],
     this.groupId,
@@ -138,6 +139,7 @@ class ArdItem {
       isPublished: json['isPublished'] as bool? ?? true,
       endDate: parseArdDateTime(json['endDate']),
       imageUrl: (image?['url1X1'] ?? image?['url']) as String?,
+      programSetId: programSet?['id'] as String?,
       programSetTitle: programSet?['title'] as String?,
       audios: audios,
       groupId: json['groupId'] as String?,
@@ -165,6 +167,9 @@ class ArdItem {
   /// When this content expires. Null means permanent or unspecified.
   final DateTime? endDate;
   final String? imageUrl;
+
+  /// The show this episode belongs to.
+  final String? programSetId;
   final String? programSetTitle;
   final List<ArdAudio> audios;
 

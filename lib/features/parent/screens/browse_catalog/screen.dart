@@ -26,6 +26,7 @@ import 'package:lauschi/features/parent/screens/browse_catalog/widgets/curated_s
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/playlist_detail_sheet.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/playlist_result_tile.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/search_result_tile.dart';
+import 'package:lauschi/features/parent/widgets/catalog_search_field.dart';
 
 const _tag = 'BrowseCatalog';
 
@@ -482,31 +483,15 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
             ),
           ),
 
-        // Search field
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.screenH,
-            vertical: AppSpacing.sm,
-          ),
-          child: TextField(
-            controller: _searchController,
-            focusNode: _searchFocusNode,
-            onChanged: _onSearchChanged,
-            decoration: InputDecoration(
-              hintText:
-                  searchState.isMusicMode
-                      ? 'Kinderlieder suchen…'
-                      : 'Hörspiel suchen…',
-              prefixIcon: const Icon(Icons.search_rounded),
-              suffixIcon:
-                  _isSearchActive
-                      ? IconButton(
-                        onPressed: _clearSearch,
-                        icon: const Icon(Icons.close_rounded),
-                      )
-                      : null,
-            ),
-          ),
+        CatalogSearchField(
+          controller: _searchController,
+          focusNode: _searchFocusNode,
+          hintText:
+              searchState.isMusicMode
+                  ? 'Kinderlieder suchen…'
+                  : 'Hörspiel suchen…',
+          onChanged: _onSearchChanged,
+          onClear: _clearSearch,
         ),
 
         // Content area: curated grid (default) or two-tier search results.

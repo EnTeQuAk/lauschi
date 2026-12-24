@@ -5,7 +5,7 @@ import 'package:lauschi/core/ard/ard_image.dart';
 import 'package:lauschi/core/ard/ard_models.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 
-/// Single episode row in the ARD show detail screen.
+/// Single episode row in a list of ARD episodes.
 class ArdEpisodeTile extends StatelessWidget {
   const ArdEpisodeTile({
     required this.item,
@@ -17,6 +17,7 @@ class ArdEpisodeTile extends StatelessWidget {
     this.onRemove,
     this.isRemoving = false,
     this.showImageUrl,
+    this.showTitle,
     this.isFeatured = false,
   });
 
@@ -32,6 +33,9 @@ class ArdEpisodeTile extends StatelessWidget {
 
   /// Fallback image when the episode has no unique artwork.
   final String? showImageUrl;
+
+  /// Shown behind the duration when set.
+  final String? showTitle;
 
   /// Whether this episode is featured (shown at top from navigation).
   final bool isFeatured;
@@ -150,6 +154,7 @@ class ArdEpisodeTile extends StatelessWidget {
     if (item.group != null) {
       parts.add('Teil ${item.partNumber ?? "?"}/${item.group!.count ?? "?"}');
     }
+    if (showTitle != null) parts.add(showTitle!);
     return parts.join(' · ');
   }
 }

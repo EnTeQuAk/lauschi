@@ -1,3 +1,5 @@
+import 'dart:async' show Timer;
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -7,19 +9,23 @@ import 'package:lauschi/core/ard/ard_image.dart';
 import 'package:lauschi/core/ard/ard_models.dart';
 import 'package:lauschi/core/ard/ard_providers.dart';
 import 'package:lauschi/core/ard/featured_shows.dart';
+import 'package:lauschi/core/catalog/title_search.dart';
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/catalog_helpers.dart';
+import 'package:lauschi/features/parent/widgets/ard_episode_row.dart';
+import 'package:lauschi/features/parent/widgets/catalog_search_field.dart';
 import 'package:lauschi/features/parent/widgets/featured_section.dart';
 import 'package:lauschi/features/tiles/widgets/tile_card.dart';
 
 /// Browse ARD Sounds kids content. Featured items on top, then the
-/// full kids show grid below.
+/// full kids show grid below. A search replaces both with the shows and
+/// episodes it finds.
 ///
 /// When [embedded] is true, returns just the body content without
 /// Scaffold/AppBar (for use inside tabbed containers).
-class DiscoverScreen extends ConsumerWidget {
+class DiscoverScreen extends ConsumerStatefulWidget {
   const DiscoverScreen({
     super.key,
     this.embedded = false,
@@ -33,7 +39,54 @@ class DiscoverScreen extends ConsumerWidget {
   final String? autoAssignTileId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DiscoverScreen> createState() => _DiscoverScreenState();
+}
+
+class _DiscoverScreenState extends ConsumerState<DiscoverScreen>
+    with AutomaticKeepAliveClientMixin {
+  /// Keeps the search when you switch to another tab and back.
+  @override
+  bool get wantKeepAlive => widget.embedded;
+
+  final _searchController = TextEditingController();
+  final _searchFocusNode = FocusNode();
+  Timer? _debounce;
+
+  /// What the results are for, empty when all shows are listed. It follows
+  /// the text field once you stop typing.
+  String _query = '';
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _searchController.dispose();
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String text) {
+    _debounce?.cancel();
+    final query = text.trim();
+    if (query.isEmpty) {
+      setState(() => _query = '');
+      return;
+    }
+    _debounce = Timer(
+      const Duration(milliseconds: 400),
+      () => setState(() => _query = query),
+    );
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+    _searchFocusNode.unfocus();
+    _onSearchChanged('');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context); // Required for AutomaticKeepAliveClientMixin
+
     // Log a failed featured load once per transition, not on every rebuild
     // (the error builder below runs on every frame it's shown).
     ref.listen(featuredItemsProvider, (prev, next) {
@@ -88,7 +141,17 @@ class DiscoverScreen extends ConsumerWidget {
           );
         }
 
+        if (_query.isNotEmpty) {
+          return _SearchResults(
+            key: ValueKey(_query),
+            query: _query,
+            shows: shows,
+            autoAssignTileId: widget.autoAssignTileId,
+          );
+        }
+
         return CustomScrollView(
+          key: const PageStorageKey('ard-shows'),
           slivers: [
             // Featured section (loads independently)
             SliverToBoxAdapter(
@@ -116,40 +179,8 @@ class DiscoverScreen extends ConsumerWidget {
               ),
             ),
 
-            // Section header
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSpacing.screenH,
-                  vertical: AppSpacing.sm,
-                ),
-                child: Text(
-                  'ALLE SENDUNGEN',
-                  style: TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.8,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ),
-            ),
-
-            // Show grid
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: _gridPadding),
-              sliver: SliverGrid(
-                gridDelegate: const _ShowGridDelegate(),
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => _ShowCard(
-                    show: shows[index],
-                    autoAssignTileId: autoAssignTileId,
-                  ),
-                  childCount: shows.length,
-                ),
-              ),
-            ),
+            const _SectionLabel('ALLE SENDUNGEN'),
+            _ShowGrid(shows: shows, autoAssignTileId: widget.autoAssignTileId),
 
             const SliverToBoxAdapter(
               child: Padding(
@@ -176,10 +207,26 @@ class DiscoverScreen extends ConsumerWidget {
     );
 
     // Held sideways, the system navigation sits at the left or right edge.
-    final body = SafeArea(top: false, bottom: false, child: content);
+    final body = SafeArea(
+      top: false,
+      bottom: false,
+      child: Column(
+        children: [
+          CatalogSearchField(
+            controller: _searchController,
+            focusNode: _searchFocusNode,
+            hintText: 'Sendung oder Folge suchen…',
+            onChanged: _onSearchChanged,
+            onClear: _clearSearch,
+          ),
+          Expanded(child: content),
+        ],
+      ),
+    );
 
-    if (embedded) {
-      return ColoredBox(color: AppColors.parentBackground, child: body);
+    if (widget.embedded) {
+      // A Material, since the episodes paint their tap effect on it.
+      return Material(color: AppColors.parentBackground, child: body);
     }
 
     return Scaffold(
@@ -189,6 +236,180 @@ class DiscoverScreen extends ConsumerWidget {
         title: const Text('Entdecken'),
       ),
       body: body,
+    );
+  }
+}
+
+/// Shows whose title matches [query], and episodes of any kids show below.
+///
+/// The shows need no network, so they show right away and stay when ARD can't
+/// be reached.
+class _SearchResults extends ConsumerWidget {
+  const _SearchResults({
+    required this.query,
+    required this.shows,
+    super.key,
+    this.autoAssignTileId,
+  });
+
+  final String query;
+  final List<ArdProgramSet> shows;
+  final String? autoAssignTileId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final matchingShows = TitleSearch(
+      shows,
+      title: (show) => show.title,
+    ).search(query);
+    final showsById = {for (final show in shows) show.id: show};
+    final episodesAsync = ref.watch(ardEpisodeSearchProvider(query));
+
+    return CustomScrollView(
+      slivers: [
+        if (matchingShows.isNotEmpty) ...[
+          const _SectionLabel('SENDUNGEN'),
+          _ShowGrid(shows: matchingShows, autoAssignTileId: autoAssignTileId),
+        ],
+        ...episodesAsync.when(
+          loading:
+              () => const [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.all(AppSpacing.xl),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                ),
+              ],
+          error:
+              (_, _) => [
+                SliverToBoxAdapter(
+                  child: _SearchMessage(
+                    'Folgen konnten nicht geladen werden',
+                    onRetry:
+                        () => ref.invalidate(ardEpisodeSearchProvider(query)),
+                  ),
+                ),
+              ],
+          data:
+              (episodes) => [
+                if (episodes.isNotEmpty) ...[
+                  const _SectionLabel('FOLGEN'),
+                  SliverList.builder(
+                    itemCount: episodes.length,
+                    itemBuilder: (context, index) {
+                      final item = episodes[index];
+                      final show = showsById[item.programSetId];
+                      if (show == null) return const SizedBox.shrink();
+                      return ArdEpisodeRow(
+                        key: ValueKey(item.id),
+                        item: item,
+                        show: show,
+                        showsShowTitle: true,
+                        autoAssignTileId: autoAssignTileId,
+                        onAdded:
+                            () =>
+                                ScaffoldMessenger.of(context)
+                                  ..clearSnackBars()
+                                  ..showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        '${item.displayTitle} hinzugefügt',
+                                      ),
+                                    ),
+                                  ),
+                      );
+                    },
+                  ),
+                ] else if (matchingShows.isEmpty)
+                  SliverToBoxAdapter(
+                    child: _SearchMessage('Nichts gefunden für »$query«.'),
+                  ),
+              ],
+        ),
+        const SliverPadding(padding: EdgeInsets.only(bottom: AppSpacing.xxl)),
+      ],
+    );
+  }
+}
+
+class _SearchMessage extends StatelessWidget {
+  const _SearchMessage(this.text, {this.onRetry});
+
+  final String text;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      child: Column(
+        children: [
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'Nunito',
+              color: AppColors.textSecondary,
+            ),
+          ),
+          if (onRetry != null)
+            TextButton(
+              onPressed: onRetry,
+              child: const Text('Erneut versuchen'),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.screenH,
+          vertical: AppSpacing.sm,
+        ),
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontFamily: 'Nunito',
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.8,
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ShowGrid extends StatelessWidget {
+  const _ShowGrid({required this.shows, this.autoAssignTileId});
+
+  final List<ArdProgramSet> shows;
+  final String? autoAssignTileId;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: _gridPadding),
+      sliver: SliverGrid(
+        gridDelegate: const _ShowGridDelegate(),
+        delegate: SliverChildBuilderDelegate(
+          (context, index) =>
+              _ShowCard(show: shows[index], autoAssignTileId: autoAssignTileId),
+          childCount: shows.length,
+        ),
+      ),
     );
   }
 }

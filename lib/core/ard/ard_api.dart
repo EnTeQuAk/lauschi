@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:lauschi/core/ard/ard_config.dart';
 import 'package:lauschi/core/ard/ard_models.dart';
+import 'package:lauschi/core/catalog/title_search.dart';
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/telemetry/telemetry.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -13,12 +14,16 @@ const _tag = 'ArdApi';
 /// How many ids one [ArdApi.getPublishDates] call takes.
 const publishDatesBatchSize = 100;
 
+/// How many episodes each half of [ArdApi.searchEpisodes] asks for. ARD takes
+/// up to 300, but then it sometimes needs several seconds.
+const _searchPageSize = 100;
+
 /// Standard fields included in all Item queries.
 const _itemFields = '''
   id title titleClean synopsis duration publishDate endDate
   episodeNumber isPublished groupId
   image { url url1X1 }
-  programSet { title }
+  programSet { id title }
   group { title type count }
   audios { url mimeType }
 ''';
@@ -275,21 +280,28 @@ class ArdApi {
     };
   }
 
-  /// Search for kids items by title.
-  Future<List<ArdItem>> searchItems(String query, {int first = 20}) async {
-    Log.debug(
-      _tag,
-      'Searching items',
-      data: {'query': query, 'first': '$first'},
-    );
+  /// Search the episodes of the shows with [showIds].
+  ///
+  /// This asks ARD twice in one request, because neither answer is enough.
+  /// Its search copes with typos and reads descriptions, but it covers all of
+  /// ARD, so other shows crowd out many of ours. The title filter finds every
+  /// title of our shows, but only as typed. Episodes with a matching title
+  /// come first, the best match on top.
+  Future<List<ArdItem>> searchEpisodes(
+    String query, {
+    required List<String> showIds,
+  }) async {
     final data = await _graphql(
       '''
-      query Search(\$query: String!, \$first: Int!) {
+      query SearchEpisodes(\$query: String!, \$showIds: [Int!]!, \$first: Int!) {
+        search(query: \$query, limit: \$first, type: Items) {
+          items { nodes { ... on Item { $_itemFields } } }
+        }
         items(
           first: \$first,
           filter: {
             title: { includesInsensitive: \$query },
-            editorialCategoryId: { equalTo: "${ArdConfig.kidsCategoryId}" },
+            programSetId: { in: \$showIds },
             isPublished: { equalTo: true }
           },
           orderBy: PUBLISH_DATE_DESC
@@ -298,17 +310,35 @@ class ArdApi {
         }
       }
     ''',
-      variables: {'query': query, 'first': first},
+      variables: {
+        'query': query,
+        'showIds': showIds.map(int.parse).toList(),
+        'first': _searchPageSize,
+      },
     );
 
-    final nodes = _extractNodes(data, 'items');
-    final results = nodes.map(ArdItem.fromJson).toList();
-    Log.debug(
+    final search = data?['search'] as Map<String, dynamic>?;
+    final byId = <String, ArdItem>{};
+    for (final node in [
+      ..._extractNodes(search, 'items'),
+      ..._extractNodes(data, 'items'),
+    ]) {
+      final item = ArdItem.fromJson(node);
+      if (!showIds.contains(item.programSetId)) continue;
+      if (item.bestAudioUrl == null) continue;
+      byId.putIfAbsent(item.id, () => item);
+    }
+    final matches = TitleSearch(
+      byId.values,
+      title: (item) => item.title,
+    ).search(query);
+    final episodes = {...matches, ...byId.values}.toList();
+    Log.info(
       _tag,
-      'Search results',
-      data: {'query': query, 'count': '${results.length}'},
+      'Episode search',
+      data: {'query': query, 'results': '${episodes.length}'},
     );
-    return results;
+    return episodes;
   }
 
   /// Execute a GraphQL query.

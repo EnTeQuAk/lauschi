@@ -470,8 +470,10 @@ class _PendingArdApi extends ArdApi {
   Future<ArdItem?> getItem(String itemId) => Completer<ArdItem?>().future;
 
   @override
-  Future<List<ArdItem>> searchItems(String query, {int first = 20}) =>
-      Completer<List<ArdItem>>().future;
+  Future<List<ArdItem>> searchEpisodes(
+    String query, {
+    required List<String> showIds,
+  }) => Completer<List<ArdItem>>().future;
 }
 
 class _FakeSession extends SpotifySession {
