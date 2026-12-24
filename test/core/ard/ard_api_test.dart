@@ -32,7 +32,44 @@ class _JsonAdapter implements HttpClientAdapter {
 
 ArdApi _apiWith(HttpClientAdapter adapter) => ArdApi(adapter: adapter);
 
+/// ARD's "Für Kinder" page with [shows] in its list of all shows. The page
+/// also has teasers, which repeat some of the shows.
+Map<String, dynamic> _kidsPage(List<Object> shows) => {
+  'data': {
+    'editorialCategory': {
+      'sections': [
+        {
+          'type': 'featured_programset',
+          'nodes': [
+            {'id': 99, 'title': 'Teaser', 'numberOfElements': 5},
+          ],
+        },
+        {'type': 'STAGE', 'nodes': null},
+        {'type': 'program_sets', 'nodes': shows},
+      ],
+    },
+  },
+};
+
 void main() {
+  group('getKidsShows', () {
+    test('lists the shows of the kids page, most episodes first', () async {
+      final api = _apiWith(
+        _JsonAdapter(
+          _kidsPage([
+            {'id': 1, 'title': 'Die Mumins', 'numberOfElements': 15},
+            {'id': 2, 'title': 'Betthupferl', 'numberOfElements': 1029},
+            {'id': 3, 'title': 'Bald', 'numberOfElements': 0},
+          ]),
+        ),
+      );
+
+      final shows = await api.getKidsShows();
+
+      expect(shows.map((s) => s.title), ['Betthupferl', 'Die Mumins']);
+    });
+  });
+
   group('ArdApi response hardening', () {
     test('getKidsShows returns empty on a non-map response body', () async {
       // A 200 carrying a JSON array (an HTML error page decoded oddly, a
@@ -46,17 +83,13 @@ void main() {
 
     test('getKidsShows skips a malformed node', () async {
       final api = _apiWith(
-        _JsonAdapter({
-          'data': {
-            'programSets': {
-              'nodes': [
-                {'id': 1, 'title': 'Maus'},
-                'not-a-map',
-                {'id': 2, 'title': 'Sandmann'},
-              ],
-            },
-          },
-        }),
+        _JsonAdapter(
+          _kidsPage([
+            {'id': 1, 'title': 'Maus', 'numberOfElements': 3},
+            'not-a-map',
+            {'id': 2, 'title': 'Sandmann', 'numberOfElements': 2},
+          ]),
+        ),
       );
 
       final shows = await api.getKidsShows();

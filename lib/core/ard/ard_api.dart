@@ -23,6 +23,17 @@ const _itemFields = '''
   audios { url mimeType }
 ''';
 
+/// Fields included in all ProgramSet queries.
+const _showFields = '''
+  id title synopsis description showType numberOfElements
+  lastItemAdded feedUrl
+  image { url url1X1 }
+  publicationService {
+    title brandingColor
+    organization { name }
+  }
+''';
+
 /// Client for the ARD Sounds GraphQL API. It still lives at
 /// api.ardaudiothek.de, after the service's name until March 2026.
 ///
@@ -45,56 +56,54 @@ class ArdApi {
 
   final Dio _dio;
 
-  /// Get all kids shows (programSets in "Für Kinder" category).
-  Future<List<ArdProgramSet>> getKidsShows({int first = 100}) async {
-    Log.debug(_tag, 'Fetching kids shows', data: {'first': '$first'});
+  /// The shows on ARD's "Für Kinder" page, most episodes first.
+  ///
+  /// The page's own list is the complete one. Filtering all shows by
+  /// `editorialCategoryId` leaves out many, since newer shows don't have it.
+  Future<List<ArdProgramSet>> getKidsShows() async {
+    Log.debug(_tag, 'Fetching kids shows');
     final data = await _graphql(
       '''
-      query KidsShows(\$first: Int!) {
-        programSets(
-          first: \$first,
-          filter: {
-            editorialCategoryId: { equalTo: "${ArdConfig.kidsCategoryId}" },
-            numberOfElements: { greaterThan: 0 }
-          },
-          orderBy: NUMBER_OF_ELEMENTS_DESC
-        ) {
-          nodes {
-            id title synopsis description showType numberOfElements
-            lastItemAdded feedUrl
-            image { url url1X1 }
-            publicationService {
-              title brandingColor
-              organization { name }
-            }
+      query KidsShows(\$id: ID!) {
+        editorialCategory(id: \$id) {
+          sections {
+            type
+            nodes { ... on ProgramSet { $_showFields } }
           }
         }
       }
     ''',
-      variables: {'first': first},
+      variables: {'id': ArdConfig.kidsCategoryId},
     );
 
-    final nodes = _extractNodes(data, 'programSets');
-    final shows = nodes.map(ArdProgramSet.fromJson).toList();
-    Log.info(_tag, 'Kids shows fetched', data: {'count': '${shows.length}'});
-    return shows;
+    final page = data?['editorialCategory'] as Map<String, dynamic>? ?? {};
+    final sections =
+        (page['sections'] as List<dynamic>? ?? [])
+            .whereType<Map<String, dynamic>>();
+    final shows = [
+      for (final section in sections)
+        if (section['type'] == 'program_sets')
+          for (final node in _nodes(section)) ArdProgramSet.fromJson(node),
+    ];
+    final withEpisodes =
+        shows.where((show) => show.numberOfElements > 0).toList()
+          ..sort((a, b) => b.numberOfElements.compareTo(a.numberOfElements));
+    Log.info(
+      _tag,
+      'Kids shows fetched',
+      data: {'count': '${withEpisodes.length}'},
+    );
+    return withEpisodes;
   }
 
   /// Get a single programSet by ID.
   Future<ArdProgramSet?> getProgramSet(String id) async {
     Log.debug(_tag, 'Fetching program set', data: {'id': id});
     final data = await _graphql(
-      // ignore: use_raw_strings, raw strings don't support \$ for GraphQL variables.
       '''
       query ProgramSet(\$id: ID!) {
         programSet(id: \$id) {
-          id title synopsis description showType numberOfElements
-          lastItemAdded feedUrl
-          image { url url1X1 }
-          publicationService {
-            title brandingColor
-            organization { name }
-          }
+          $_showFields
         }
       }
     ''',
@@ -355,12 +364,12 @@ class ArdApi {
   List<Map<String, dynamic>> _extractNodes(
     Map<String, dynamic>? data,
     String field,
-  ) {
-    final container = data?[field] as Map<String, dynamic>? ?? {};
-    return (container['nodes'] as List<dynamic>? ?? [])
-        .whereType<Map<String, dynamic>>()
-        .toList();
-  }
+  ) => _nodes(data?[field] as Map<String, dynamic>?);
+
+  List<Map<String, dynamic>> _nodes(Map<String, dynamic>? container) =>
+      (container?['nodes'] as List<dynamic>? ?? [])
+          .whereType<Map<String, dynamic>>()
+          .toList();
 }
 
 /// Exception thrown by the ARD Sounds API client.

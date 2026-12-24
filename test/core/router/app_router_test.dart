@@ -451,7 +451,7 @@ class _MockPinService extends Mock implements PinService {}
 /// network.
 class _PendingArdApi extends ArdApi {
   @override
-  Future<List<ArdProgramSet>> getKidsShows({int first = 100}) =>
+  Future<List<ArdProgramSet>> getKidsShows() =>
       Completer<List<ArdProgramSet>>().future;
 
   @override
