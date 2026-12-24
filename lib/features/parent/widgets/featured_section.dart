@@ -210,6 +210,8 @@ class FeaturedScrollSection extends ConsumerWidget {
         SizedBox(
           height: 200,
           child: ListView.separated(
+            // Its own key, or it shares the page's saved scroll position.
+            key: const PageStorageKey('ard-featured'),
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screenH),
             itemCount: items.length,

@@ -13,8 +13,8 @@ const _tag = 'ArdEpisodeRow';
 
 /// An ARD episode that a tap adds to the collection, or removes again.
 ///
-/// The episode goes to the tile with [autoAssignTileId], or without one to a
-/// tile named after its [show].
+/// The episode goes to the tile with [autoAssignTileId], also when it's in
+/// another tile already. Without one it goes to a tile named after its [show].
 class ArdEpisodeRow extends ConsumerStatefulWidget {
   const ArdEpisodeRow({
     required this.item,
@@ -115,10 +115,13 @@ class _ArdEpisodeRowState extends ConsumerState<ArdEpisodeRow> {
 
   @override
   Widget build(BuildContext context) {
+    final tileId = widget.autoAssignTileId;
+    final addedUris =
+        tileId == null
+            ? existingItemUrisProvider
+            : itemUrisInTileProvider(tileId);
     final alreadyAdded = ref.watch(
-      existingItemUrisProvider.select(
-        (uris) => uris.contains(widget.item.providerUri),
-      ),
+      addedUris.select((uris) => uris.contains(widget.item.providerUri)),
     );
     final cardsLoaded = ref.watch(
       allTileItemsProvider.select((items) => items.hasValue),

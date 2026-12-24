@@ -591,6 +591,17 @@ final existingItemUrisProvider = Provider<Set<String>>((ref) {
   return items.map((i) => i.providerUri).toSet();
 });
 
+/// Provider URIs of the items in one tile.
+final itemUrisInTileProvider = Provider.autoDispose.family<Set<String>, String>(
+  (ref, tileId) {
+    final items = ref.watch(allTileItemsProvider).value ?? [];
+    return {
+      for (final item in items)
+        if (item.groupId == tileId) item.providerUri,
+    };
+  },
+);
+
 /// Run [TileItemRepository.reconcileEpisodeNumbers] as a fire-and-forget
 /// startup pass.
 ///

@@ -39,7 +39,9 @@ class CatalogSearchField extends StatelessWidget {
                         ? IconButton(
                           onPressed: () {
                             controller.clear();
-                            FocusScope.of(context).unfocus();
+                            // Not the scope's unfocus(), which brings the
+                            // keyboard back when you return to this page.
+                            FocusManager.instance.primaryFocus?.unfocus();
                             onChanged('');
                           },
                           icon: const Icon(Icons.close_rounded),

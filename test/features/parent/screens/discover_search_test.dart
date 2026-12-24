@@ -73,6 +73,7 @@ void main() {
     String? tileToFill,
     bool isOffline = false,
     bool featuredFails = false,
+    List<FeaturedItem> featured = const [],
   }) async {
     api = _FakeArdApi(isOffline: isOffline);
     db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -84,7 +85,7 @@ void main() {
           (ref) =>
               featuredFails
                   ? Future.error(const ArdApiException('offline'))
-                  : Future.value([]),
+                  : Future.value(featured),
         ),
       ],
     );
@@ -189,6 +190,32 @@ void main() {
     await tearDownScreen(tester);
   });
 
+  testWidgets('an episode from another tile moves to the tile to fill', (
+    tester,
+  ) async {
+    await pumpScreen(tester, tileToFill: 'Gute Nacht');
+    final tiles = container.read(tileRepositoryProvider);
+    final items = container.read(tileItemRepositoryProvider);
+    final goodNight = (await tiles.getAll()).single;
+    final other = await tiles.insert(title: 'Ohrenbär');
+    await items.insertArdEpisode(
+      title: _dragon.title,
+      providerUri: _dragon.providerUri,
+      audioUrl: _dragon.bestAudioUrl!,
+      tileId: other,
+    );
+    await search(tester, 'drache');
+    expect(find.byIcon(Icons.check_circle), findsNothing);
+
+    await tester.tap(find.text(_dragon.title));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect((await items.getAll()).single.groupId, goodNight.id);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    await tearDownScreen(tester);
+  });
+
   testWidgets('says so when nothing matches', (tester) async {
     await pumpScreen(tester);
     await search(tester, 'xyz');
@@ -230,6 +257,47 @@ void main() {
     await tearDownScreen(tester);
   });
 
+  testWidgets('a search leaves the scroll position of both lists alone', (
+    tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      featured: [
+        for (var i = 0; i < 9; i++)
+          FeaturedItem(
+            title: 'Geschichte $i',
+            showTitle: 'Ohrenbär',
+            showId: '2',
+            parts: [_dragon],
+          ),
+      ],
+    );
+    double offset(Axis axis) =>
+        tester
+            .stateList<ScrollableState>(find.byType(Scrollable))
+            .firstWhere(
+              (s) =>
+                  axisDirectionToAxis(s.axisDirection) == axis &&
+                  s.position.maxScrollExtent > 0,
+            )
+            .position
+            .pixels;
+
+    await tester.drag(find.text('Geschichte 1'), const Offset(-300, 0));
+    await tester.pump(const Duration(seconds: 1));
+    final sideways = offset(Axis.horizontal);
+    expect(sideways, greaterThan(0));
+
+    await search(tester, 'pumuckl');
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pump();
+    await tester.pump();
+
+    expect(offset(Axis.horizontal), sideways);
+    expect(offset(Axis.vertical), 0);
+    await tearDownScreen(tester);
+  });
+
   testWidgets('without featured stories you still see all shows', (
     tester,
   ) async {
@@ -237,6 +305,24 @@ void main() {
 
     expect(find.text(_ohrenbaer.title), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
+    await tearDownScreen(tester);
+  });
+
+  testWidgets('after a cleared search the keyboard stays away', (tester) async {
+    await pumpScreen(tester);
+    await search(tester, 'pumuckl');
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pump();
+
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator))
+      ..push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    navigator.pop();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(tester.testTextInput.isVisible, isFalse);
     await tearDownScreen(tester);
   });
 
