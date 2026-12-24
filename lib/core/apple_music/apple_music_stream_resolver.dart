@@ -119,6 +119,11 @@ class AppleMusicStreamResolver {
     return null;
   }
 
+  /// Failure types that mean you have to log in again: not authorized and
+  /// token expired. Apple doesn't document them, but its own player does the
+  /// same, see https://js-cdn.music.apple.com/musickit/v3/musickit.js.
+  static const _loginFailures = {'2002', '2034'};
+
   static const _transientTypes = {
     DioExceptionType.connectionError,
     DioExceptionType.connectionTimeout,
@@ -171,13 +176,12 @@ class AppleMusicStreamResolver {
     final failureType = data['failureType'] as String?;
     if (failureType != null) {
       final msg = data['customerMessage'] as String? ?? failureType;
-      Log.warn(_tag, 'webPlayback failed', data: {'failure': msg});
-      // Rely on the language-independent failureType code, not the
-      // localized customerMessage: the app's DACH storefront returns
-      // German messages that English substring checks would never match.
-      if (failureType.contains('AUTH') ||
-          failureType.contains('UNAUTHORIZED') ||
-          failureType.contains('TOKEN')) {
+      Log.warn(
+        _tag,
+        'webPlayback failed',
+        data: {'type': failureType, 'message': msg},
+      );
+      if (_loginFailures.contains(failureType)) {
         throw AppleMusicAuthExpiredException(msg);
       }
       return null;

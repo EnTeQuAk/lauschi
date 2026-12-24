@@ -95,24 +95,28 @@ void main() {
       expect(adapter.calls, 2, reason: 'a 5xx is transient and retries once');
     });
 
-    test('an auth failureType throws even with a German message', () {
-      // Detection keys off the language-independent failureType code, so
-      // a DACH-storefront German customerMessage still triggers re-auth.
-      final adapter = _SeqAdapter([
-        (
-          status: 200,
-          body: {
-            'failureType': 'AUTH_TOKEN_EXPIRED',
-            'customerMessage': 'Nicht autorisiert',
-          },
-        ),
-      ]);
+    for (final (code, meaning) in [
+      ('2002', 'not authorized'),
+      ('2034', 'token expired'),
+    ]) {
+      test('failureType $code ($meaning) asks for a new login', () {
+        final adapter = _SeqAdapter([
+          (
+            status: 200,
+            body: {
+              'failureType': code,
+              'customerMessage':
+                  'MZCommerce.ExpiredPasswordTokenNoDialog_message',
+            },
+          ),
+        ]);
 
-      expect(
-        () => _resolverWith(adapter).resolveStream('song-1'),
-        throwsA(isA<AppleMusicAuthExpiredException>()),
-      );
-    });
+        expect(
+          () => _resolverWith(adapter).resolveStream('song-1'),
+          throwsA(isA<AppleMusicAuthExpiredException>()),
+        );
+      });
+    }
 
     test(
       'a non-auth failureType is not misread as expiry from its text',
@@ -124,7 +128,8 @@ void main() {
           (
             status: 200,
             body: {
-              'failureType': 'CONTENT_UNAVAILABLE',
+              // Content unavailable.
+              'failureType': '3076',
               'customerMessage': 'Please authenticate again',
             },
           ),
