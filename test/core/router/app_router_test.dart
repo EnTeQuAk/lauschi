@@ -9,10 +9,12 @@ import 'package:lauschi/core/ard/ard_models.dart';
 import 'package:lauschi/core/auth/pin_service.dart';
 import 'package:lauschi/core/database/tile_item_repository.dart';
 import 'package:lauschi/core/database/tile_repository.dart';
+import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/spotify/spotify_session.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/features/onboarding/screens/onboarding_provider.dart';
+import 'package:lauschi/features/parent/screens/add_content_screen.dart';
 import 'package:lauschi/features/parent/screens/ard_show_detail/screen.dart';
 import 'package:lauschi/features/player/player_provider.dart';
 import 'package:lauschi/features/player/player_state.dart';
@@ -213,6 +215,24 @@ void main() {
       uri.queryParameters['from'],
       '${AppRoutes.parentAddContent}?tileId=t1',
     );
+  });
+
+  testWidgets('the add screen opens the tab named in the URL', (tester) async {
+    final container = ProviderContainer(overrides: _testOverrides());
+    addTearDown(container.dispose);
+    await tester.pumpWidget(_buildApp(container));
+    await tester.pump();
+
+    container
+        .read(appRouterProvider)
+        .go(AppRoutes.parentAddFrom(ProviderType.appleMusic));
+    await tester.pump();
+    await tester.pump();
+
+    final screen = tester.widget<AddContentScreen>(
+      find.byType(AddContentScreen),
+    );
+    expect(screen.initialTab, ProviderType.appleMusic);
   });
 
   testWidgets('after the PIN the parent lands where they were going', (

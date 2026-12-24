@@ -98,6 +98,7 @@ class _PlayerErrorDialog extends ConsumerWidget {
 
   Widget _buildDialog(BuildContext context, WidgetRef ref, PlayerError error) {
     final category = error.category;
+    final expiredLogin = error.expiredLogin;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: Padding(
@@ -208,6 +209,22 @@ class _PlayerErrorDialog extends ConsumerWidget {
                 ),
               ),
             ),
+            if (expiredLogin != null)
+              TextButton(
+                onPressed: () {
+                  final router = ref.read(appRouterProvider);
+                  Navigator.of(context).pop(false);
+                  // Clearing the error also closes the player screen, so
+                  // the login opens after that.
+                  ref.read(playerProvider.notifier).clearError();
+                  WidgetsBinding.instance.addPostFrameCallback(
+                    (_) => unawaited(
+                      router.push(AppRoutes.parentAddFrom(expiredLogin)),
+                    ),
+                  );
+                },
+                child: const Text('Für Eltern: Neu verbinden'),
+              ),
           ],
         ),
       ),

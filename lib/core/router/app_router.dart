@@ -60,6 +60,8 @@ abstract final class AppRoutes {
   static const parentNfcTags = '/parent/nfc-tags';
   static const parentAddContent = '/parent/add';
   static String parentAddToTile(String tileId) => '/parent/add?tileId=$tileId';
+  static String parentAddFrom(ProviderType provider) =>
+      '/parent/add?provider=${provider.value}';
   static const parentCatalog = '/parent/catalog';
   // The tile a screen fills goes in the URL, not in go_router's extra, so
   // it survives the PIN screen sending the parent back to the location.
@@ -224,9 +226,10 @@ GoRouter createRouter(Ref ref, {String initialLocation = AppRoutes.kidHome}) {
             path: 'add',
             builder: (context, state) {
               final tileId = state.uri.queryParameters['tileId'];
-              final initialTab = state.extra as ProviderType?;
+              final provider = state.uri.queryParameters['provider'];
               return AddContentScreen(
-                initialTab: initialTab,
+                initialTab:
+                    provider == null ? null : ProviderType.fromString(provider),
                 autoAssignTileId: tileId,
               );
             },

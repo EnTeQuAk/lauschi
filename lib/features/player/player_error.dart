@@ -1,3 +1,5 @@
+import 'package:lauschi/core/providers/provider_type.dart';
+
 /// Typed error states for the player subsystem.
 ///
 /// Backend code sets these; UI code maps them to user-facing text.
@@ -67,6 +69,13 @@ enum PlayerError {
     spotifyAuthExpired ||
     spotifyAccountError ||
     appleMusicAuthExpired => false,
+  };
+
+  /// The provider a parent has to log in to again.
+  ProviderType? get expiredLogin => switch (this) {
+    spotifyAuthExpired => ProviderType.spotify,
+    appleMusicAuthExpired => ProviderType.appleMusic,
+    _ => null,
   };
 
   /// Technical error message shown in small text for parents.

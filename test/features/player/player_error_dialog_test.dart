@@ -2,7 +2,9 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/router/app_router.dart';
+import 'package:lauschi/features/parent/screens/pin_screen.dart';
 import 'package:lauschi/features/player/player_error.dart';
 import 'package:lauschi/features/player/player_state.dart';
 
@@ -147,6 +149,54 @@ void main() {
       expect(find.byType(Dialog), findsNothing);
       expect(notifier.retryCalled, isTrue);
       expect(find.byKey(const Key('player_close_button')), findsOneWidget);
+    });
+
+    for (final (error, provider) in [
+      (PlayerError.appleMusicAuthExpired, ProviderType.appleMusic),
+      (PlayerError.spotifyAuthExpired, ProviderType.spotify),
+    ]) {
+      testWidgets('${error.name}: parents get to the login behind the PIN', (
+        tester,
+      ) async {
+        final notifier = FakePlayerNotifier(playingState);
+        final container = errorHostContainer(notifier, isParentUnlocked: false);
+        addTearDown(container.dispose);
+
+        await pumpErrorHostApp(tester, container);
+        unawaited(container.read(appRouterProvider).push(AppRoutes.player));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        await raisePlayerError(tester, notifier, error);
+
+        await tester.tap(find.text('Für Eltern: Neu verbinden'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(const Duration(milliseconds: 400));
+
+        expect(find.byType(Dialog), findsNothing);
+        expect(notifier.clearErrorCalled, isTrue);
+        final pin = tester.widget<PinScreen>(find.byType(PinScreen));
+        expect(pin.returnTo, AppRoutes.parentAddFrom(provider));
+
+        // A kid who got here by accident goes back to the tiles.
+        await tester.binding.handlePopRoute();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Meine Hörspiele'), findsOneWidget);
+        expect(find.byKey(const Key('player_close_button')), findsNothing);
+      });
+    }
+
+    testWidgets('other errors have no login button', (tester) async {
+      final notifier = FakePlayerNotifier(const PlaybackState(isReady: true));
+      final container = errorHostContainer(notifier);
+      addTearDown(container.dispose);
+
+      await pumpErrorHostApp(tester, container);
+      await raisePlayerError(tester, notifier, PlayerError.spotifyAccountError);
+
+      expect(find.byType(Dialog), findsOneWidget);
+      expect(find.textContaining('Neu verbinden'), findsNothing);
     });
 
     testWidgets('a system back pop still clears the error', (tester) async {

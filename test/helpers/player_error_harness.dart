@@ -39,13 +39,18 @@ Widget buildErrorHostApp(ProviderContainer container) {
 
 /// Container with an empty catalog and all platform-channel providers
 /// faked, so the kid home renders and the player screen is reachable.
-ProviderContainer errorHostContainer(FakePlayerNotifier notifier) {
+ProviderContainer errorHostContainer(
+  FakePlayerNotifier notifier, {
+  bool isParentUnlocked = true,
+}) {
   return ProviderContainer(
     overrides: [
       playerProvider.overrideWith(() => notifier),
       spotifySessionProvider.overrideWith(FakeSpotifySession.new),
       onboardingCompleteProvider.overrideWith(FakeOnboarding.new),
-      parentAuthProvider.overrideWith(FakeParentAuth.new),
+      parentAuthProvider.overrideWith(
+        () => FakeParentAuth(isUnlocked: isParentUnlocked),
+      ),
       isOnlineProvider.overrideWith(FakeOnline.new),
       allTileItemsProvider.overrideWith((_) => Stream.value(const [])),
       ungroupedItemsProvider.overrideWith((_) => Stream.value(const [])),
@@ -97,8 +102,12 @@ class FakeOnboarding extends OnboardingComplete {
 }
 
 class FakeParentAuth extends ParentAuth {
+  FakeParentAuth({this.isUnlocked = true});
+
+  final bool isUnlocked;
+
   @override
-  bool build() => true;
+  bool build() => isUnlocked;
 
   @override
   void touch(String location) {}

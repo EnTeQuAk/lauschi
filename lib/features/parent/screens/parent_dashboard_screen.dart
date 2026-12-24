@@ -244,7 +244,7 @@ class ParentDashboardScreen extends ConsumerWidget {
     }
 
     // Navigate to the tabbed add-content screen, opening the tapped tab.
-    unawaited(context.push(AppRoutes.parentAddContent, extra: provider.type));
+    unawaited(context.push(AppRoutes.parentAddFrom(provider.type)));
   }
 }
 
