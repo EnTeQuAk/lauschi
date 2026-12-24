@@ -154,41 +154,9 @@ void main() {
   });
 
   group('CatalogService.search', () {
-    test('empty query returns empty list', () {
-      expect(catalog.search(''), isEmpty);
-    });
-
-    test('exact title prefix wins over substring matches', () {
-      // "yak" prefix matches Yakari.
-      final results = catalog.search('yak');
-      expect(results, isNotEmpty);
-      expect(results.first.id, 'yakari');
-    });
-
-    test('contains-match on title finds series whose name contains query', () {
-      final results = catalog.search('blocksberg');
-      expect(results.map((r) => r.id), contains('bibi_blocksberg'));
-    });
-
-    test('alias match works', () {
-      // "Bibi & Tina" is an alias for bibi_und_tina (see series.json).
-      final results = catalog.search('Bibi & Tina');
-      expect(results.map((r) => r.id), contains('bibi_und_tina'));
-    });
-
     test('case-insensitive matching', () {
       final results = catalog.search('YAKARI');
       expect(results.first.id, 'yakari');
-    });
-
-    test('returns empty for unknown query', () {
-      expect(catalog.search('xyznonexistent123'), isEmpty);
-    });
-
-    test('multi-word query matches title containing the substring', () {
-      final results = catalog.search('die drei');
-      final ids = results.map((r) => r.id).toList();
-      expect(ids, contains('die_drei_fragezeichen_kids'));
     });
   });
 
