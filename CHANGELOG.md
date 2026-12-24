@@ -1,5 +1,22 @@
 # Changelog
 
+## v2026.12.2 (Dezember 2026)
+
+🎯 **Finden, was ihr sucht**
+Die Suche im Katalog findet eine Serie jetzt auch mit Tippfehlern, ohne Umlaute oder wenn ihr nur den Anfang vom Namen eingebt. Die passenden Serien stehen sofort oben. Einige findet ihr auch unter einem anderen Namen, zum Beispiel Die Eiskönigin als „Frozen“ oder „Anna und Elsa“.
+
+🔍 **ARD Sounds durchsuchen**
+Bei ARD Sounds könnt ihr jetzt nach Sendungen und nach einzelnen Folgen suchen, zum Beispiel nach „Pumuckl“ oder „Weihnachten“. Gefundene Folgen fügt ihr direkt mit einem Tipp hinzu. Gesucht wird nur in den Sendungen für Kinder.
+
+✨ **27 weitere ARD-Sendungen**
+Neu dabei sind unter anderem Die Mumins, Die Pfefferkörner, Der kleine Prinz, die MausNachrichten und Hörspielklassiker für Kinder.
+
+🐛 **Behoben**
+- Auf Android erneuert lauschi eine abgelaufene Anmeldung bei Apple Music jetzt von selbst. Bisher stand da nur „Wiedergabe fehlgeschlagen“, und neu verbinden half auch nicht
+- Müsst ihr euch bei Apple Music oder Spotify doch mal neu anmelden, bringt euch lauschi nach der PIN direkt dorthin
+- Der Knopf zum Hinzufügen aller Folgen einer ARD-Sendung nennt jetzt genau die Zahl, die noch fehlt
+- Ohne Internet seht ihr bei ARD Sounds gleich eine Meldung und wartet nicht mehr über eine halbe Minute
+
 ## v2026.12.1 (Dezember 2026)
 
 🎯 **Über 200 neue Hörspiele, Hörbücher und Alben**
