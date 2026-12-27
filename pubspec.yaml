@@ -32,10 +32,15 @@ dependencies:
     path: packages/music_kit
   nfc_manager: ^4.2.1
   package_info_plus: ^10.0.0
+  path_provider: ^2.1.5
   riverpod_annotation: ^4.0.2
   sentry_dio: ^9.30.1
   sentry_flutter: ^9.30.1
   shared_preferences: ^2.5.3
+  # Reads titles aloud. Pinned below 2.0, which dropped eSpeak NG, and
+  # without it the voice can't say names and compounds like Pumuckl or
+  # Schlossgespenst. See https://github.com/k2-fsa/sherpa-onnx/issues/3731
+  sherpa_onnx: 1.13.8
   shimmer: ^4.0.0
   url_launcher: ^6.3.1
   uuid: ^4.5.1
@@ -65,6 +70,9 @@ flutter:
     - assets/catalog/ard_featured_shows.json
     - assets/images/branding/
     - assets/images/icons/
+    - assets/voice/
+    - assets/voice/espeak-ng-data/
+    - assets/voice/espeak-ng-data/lang/gmw/
   fonts:
     - family: Nunito
       fonts:

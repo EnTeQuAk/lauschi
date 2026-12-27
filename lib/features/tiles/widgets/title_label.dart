@@ -20,7 +20,13 @@ const minLabelFontSize = 11.0;
 /// episodes the same picture and never prints the title on it, so the
 /// title and colour are what tells them apart.
 class TitleLabel extends StatelessWidget {
-  const TitleLabel({required this.title, required this.color, super.key});
+  const TitleLabel({
+    required this.title,
+    required this.color,
+    super.key,
+    this.onRead,
+    this.isReading = false,
+  });
 
   static const height = 76.0;
   static const _padding = EdgeInsets.symmetric(horizontal: 12, vertical: 5);
@@ -28,16 +34,19 @@ class TitleLabel extends StatelessWidget {
   final String title;
   final Color color;
 
+  /// Reads the title aloud on a tap. Null hides the speaker, and a tap then
+  /// goes to the tile.
+  final VoidCallback? onRead;
+  final bool isReading;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      color: color,
-      padding: _padding,
-      alignment: Alignment.centerLeft,
-      child: LayoutBuilder(
-        builder:
-            (context, constraints) => Text(
+    final onRead = this.onRead;
+    final text = LayoutBuilder(
+      builder:
+          (context, constraints) => Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
               title,
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
@@ -49,6 +58,55 @@ class TitleLabel extends StatelessWidget {
                 ),
               ),
             ),
+          ),
+    );
+    if (onRead == null) {
+      return Container(
+        height: height,
+        color: color,
+        padding: _padding,
+        child: text,
+      );
+    }
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onRead,
+      child: Container(
+        height: height,
+        color: color,
+        padding: _padding.copyWith(right: 6),
+        child: Row(
+          children: [
+            Expanded(child: text),
+            const SizedBox(width: 2),
+            _Speaker(color: color, isReading: isReading),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The speaker lights up while the title is read.
+class _Speaker extends StatelessWidget {
+  const _Speaker({required this.color, required this.isReading});
+
+  final Color color;
+  final bool isReading;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 28,
+      height: 28,
+      decoration: BoxDecoration(
+        color: isReading ? AppColors.textOnPrimary : null,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(
+        Icons.volume_up_rounded,
+        size: 22,
+        color: isReading ? color : AppColors.textOnPrimary,
       ),
     );
   }

@@ -1,0 +1,241 @@
+import 'dart:async';
+import 'dart:convert' show utf8;
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:crypto/crypto.dart' show sha1;
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:just_audio/just_audio.dart' as ja;
+import 'package:lauschi/core/log.dart';
+import 'package:lauschi/core/voice/title_voice.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
+
+const _tag = 'PiperVoice';
+
+/// Slower than the voice's own pace, so kids can follow.
+const _lengthScale = 1.15;
+
+const _model = 'de_DE-thorsten-medium.onnx';
+const _tokens = 'tokens.txt';
+const _espeakData = 'espeak-ng-data';
+
+/// What `tool/fetch_voice.sh` puts into `assets/voice/`.
+const _voiceFiles = [
+  _model,
+  _tokens,
+  '$_espeakData/phontab',
+  '$_espeakData/phonindex',
+  '$_espeakData/phondata',
+  '$_espeakData/intonations',
+  '$_espeakData/de_dict',
+  '$_espeakData/en_dict',
+  '$_espeakData/lang/gmw/de',
+  '$_espeakData/lang/gmw/en',
+];
+
+/// Piper's German voice Thorsten, spoken on the device, without internet.
+class PiperVoice implements Voice {
+  PiperVoice._(this._synthesizer);
+
+  static Future<PiperVoice> load() async {
+    final cache = await getApplicationCacheDirectory();
+    final voiceDir = await _installVoice(Directory('${cache.path}/voice'));
+    return PiperVoice._(
+      await SpeechSynthesizer.start(
+        voiceDir: voiceDir,
+        outputDir: Directory('${cache.path}/spoken'),
+      ),
+    );
+  }
+
+  final SpeechSynthesizer _synthesizer;
+  final _player = ja.AudioPlayer();
+
+  /// Counts [say] and [hush] calls, so a text that took a while to
+  /// synthesize stays silent when something else came up.
+  int _request = 0;
+  Future<void> _lastSynthesis = Future.value();
+
+  @override
+  Future<void> say(String text) async {
+    final request = ++_request;
+    await _player.stop();
+
+    final file = await _synthesize(text, request);
+    if (file == null || request != _request) return;
+
+    await _player.setFilePath(file);
+    if (request != _request) return;
+    await _player.play();
+    // The player counts as playing until it is stopped, also at the end.
+    if (request == _request) await _player.stop();
+  }
+
+  @override
+  Future<void> hush() {
+    _request++;
+    return _player.stop();
+  }
+
+  @override
+  Future<void> dispose() async {
+    _request++;
+    _synthesizer.dispose();
+    await _player.dispose();
+  }
+
+  /// The spoken [text] as a file, null when [request] is outdated by the
+  /// time the synthesizer is free. A kid who taps five titles in a row
+  /// waits for the last one only.
+  Future<String?> _synthesize(String text, int request) async {
+    final previous = _lastSynthesis;
+    final done = Completer<void>();
+    _lastSynthesis = done.future;
+    try {
+      await previous;
+      if (request != _request) return null;
+      return await _synthesizer.synthesize(text);
+    } finally {
+      done.complete();
+    }
+  }
+}
+
+/// Copies the voice out of the app bundle, since the engine reads it from
+/// files. The system may clear the cache, so every start checks for all.
+Future<Directory> _installVoice(Directory dir) async {
+  for (final name in _voiceFiles) {
+    final file = File('${dir.path}/$name');
+    final asset = 'assets/voice/$name';
+    if (file.existsSync()) continue;
+    await file.parent.create(recursive: true);
+    final data = await rootBundle.load(asset);
+    final partial = File('${file.path}.part');
+    await partial.writeAsBytes(
+      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+    );
+    await partial.rename(file.path);
+  }
+  return dir;
+}
+
+/// Turns text into sound files in an isolate of its own, since it keeps the
+/// processor busy for a moment and the grid has to stay smooth.
+class SpeechSynthesizer {
+  SpeechSynthesizer._(this._requests);
+
+  /// [libraryPath] is where the engine's native library is, for tests. The
+  /// app finds its own.
+  static Future<SpeechSynthesizer> start({
+    required Directory voiceDir,
+    required Directory outputDir,
+    String? libraryPath,
+  }) async {
+    final watch = Stopwatch()..start();
+    await outputDir.create(recursive: true);
+    final ready = ReceivePort();
+    await Isolate.spawn(_run, (
+      ready: ready.sendPort,
+      voiceDir: voiceDir.path,
+      outputDir: outputDir.path,
+      libraryPath: libraryPath,
+    ), debugName: 'voice');
+    final answer = await ready.first;
+    if (answer is! SendPort) throw VoiceException('$answer');
+    Log.info(_tag, 'Voice ready', data: {'ms': '${watch.elapsedMilliseconds}'});
+    return SpeechSynthesizer._(answer);
+  }
+
+  final SendPort _requests;
+
+  /// The path of a sound file that says [text].
+  Future<String> synthesize(String text) async {
+    final watch = Stopwatch()..start();
+    final reply = ReceivePort();
+    _requests.send((text: text, reply: reply.sendPort));
+    final answer = await reply.first as ({String? path, String? error});
+    final path = answer.path;
+    if (path == null) throw VoiceException(answer.error ?? 'no sound');
+    Log.debug(
+      _tag,
+      'Title spoken',
+      data: {'ms': '${watch.elapsedMilliseconds}', 'chars': '${text.length}'},
+    );
+    return path;
+  }
+
+  /// Frees the voice's memory once the current text is done.
+  void dispose() => _requests.send(null);
+}
+
+class VoiceException implements Exception {
+  VoiceException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => 'VoiceException: $message';
+}
+
+typedef _Start =
+    ({SendPort ready, String voiceDir, String outputDir, String? libraryPath});
+typedef _Request = ({String text, SendPort reply});
+
+void _run(_Start start) {
+  final sherpa.OfflineTts tts;
+  try {
+    sherpa.initBindings(start.libraryPath);
+    tts = sherpa.OfflineTts(
+      sherpa.OfflineTtsConfig(
+        model: sherpa.OfflineTtsModelConfig(
+          vits: sherpa.OfflineTtsVitsModelConfig(
+            model: '${start.voiceDir}/$_model',
+            tokens: '${start.voiceDir}/$_tokens',
+            dataDir: '${start.voiceDir}/$_espeakData',
+            lengthScale: _lengthScale,
+          ),
+          numThreads: 2,
+          debug: false,
+        ),
+      ),
+    );
+  } on Object catch (e) {
+    start.ready.send('$e');
+    return;
+  }
+
+  final requests = ReceivePort();
+  start.ready.send(requests.sendPort);
+  requests.listen((message) {
+    if (message == null) {
+      tts.free();
+      requests.close();
+      return;
+    }
+    final request = message as _Request;
+    try {
+      final path = _write(tts, request.text, start.outputDir);
+      request.reply.send((path: path, error: null));
+    } on Object catch (e) {
+      request.reply.send((path: null, error: '$e'));
+    }
+  });
+}
+
+/// Keeps every spoken text as a file, so it is there at once next time.
+String _write(sherpa.OfflineTts tts, String text, String outputDir) {
+  final path = '$outputDir/${sha1.convert(utf8.encode(text))}.wav';
+  if (File(path).existsSync()) return path;
+
+  final audio = tts.generate(text: text);
+  if (audio.samples.isEmpty) throw VoiceException('no sound for "$text"');
+  final written = sherpa.writeWave(
+    filename: '$path.part',
+    samples: audio.samples,
+    sampleRate: audio.sampleRate,
+  );
+  if (!written) throw VoiceException('could not write $path');
+  File('$path.part').renameSync(path);
+  return path;
+}

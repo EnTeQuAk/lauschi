@@ -61,6 +61,8 @@ class _Harness extends StatelessWidget {
     required this.stored,
     this.onUnavailableTap,
     this.latestFirst = false,
+    this.onCardTap,
+    this.onReadTitle,
     this.size = _gridSize,
   });
 
@@ -73,6 +75,8 @@ class _Harness extends StatelessWidget {
   final ValueNotifier<String?> stored;
   final VoidCallback? onUnavailableTap;
   final bool latestFirst;
+  final void Function(db.TileItem)? onCardTap;
+  final void Function(String)? onReadTitle;
   final Size size;
 
   @override
@@ -94,7 +98,8 @@ class _Harness extends StatelessWidget {
                     weiterId: weiter.value,
                     player: _idle,
                     latestFirst: latestFirst,
-                    onCardTap: (_) {},
+                    onCardTap: onCardTap ?? (_) {},
+                    onReadTitle: onReadTitle,
                     onUnavailableTap: onUnavailableTap ?? () {},
                     readWeiter: () async => stored.value,
                   ),
@@ -123,6 +128,8 @@ void main() {
     WidgetTester tester, {
     VoidCallback? onTap,
     bool latestFirst = false,
+    void Function(db.TileItem)? onCardTap,
+    void Function(String)? onReadTitle,
     Size size = _gridSize,
   }) async {
     await tester.pumpWidget(
@@ -133,6 +140,8 @@ void main() {
         stored: stored,
         onUnavailableTap: onTap,
         latestFirst: latestFirst,
+        onCardTap: onCardTap,
+        onReadTitle: onReadTitle,
         size: size,
       ),
     );
@@ -351,6 +360,39 @@ void main() {
       final tile = tester.getRect(find.byType(AudioTile));
       final picture = tester.getRect(find.byType(TitleLabel)).top - tile.top;
       expect(picture, moreOrLessEquals(tile.width));
+    });
+
+    testWidgets('read the label and play the picture', (tester) async {
+      final read = <String>[];
+      final played = <String>[];
+      weiter.value = null;
+      episodes.value = [_ardEpisode('a', title: 'Der Geist')];
+      await pumpGrid(
+        tester,
+        onReadTitle: read.add,
+        onCardTap: (card) => played.add(card.id),
+      );
+
+      await tester.tap(find.byIcon(Icons.volume_up_rounded));
+      await tester.tap(find.text('Der Geist'));
+      expect(read, ['Der Geist', 'Der Geist']);
+      expect(played, isEmpty);
+
+      final tile = tester.getRect(find.byType(AudioTile));
+      await tester.tapAt(tile.topCenter + const Offset(0, 60));
+      expect(played, ['a']);
+      expect(read, hasLength(2));
+    });
+
+    testWidgets('play on the label too when there is no voice', (tester) async {
+      final played = <String>[];
+      weiter.value = null;
+      episodes.value = [_ardEpisode('a', title: 'Der Geist')];
+      await pumpGrid(tester, onCardTap: (card) => played.add(card.id));
+
+      expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
+      await tester.tap(find.text('Der Geist'));
+      expect(played, ['a']);
     });
   });
 }

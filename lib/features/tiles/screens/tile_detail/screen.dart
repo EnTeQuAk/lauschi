@@ -11,12 +11,14 @@ import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/settings/debug_settings.dart';
 import 'package:lauschi/core/settings/kid_settings.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
+import 'package:lauschi/core/voice/title_voice.dart';
 import 'package:lauschi/features/player/player_provider.dart';
 import 'package:lauschi/features/player/widgets/now_playing_bar.dart';
 import 'package:lauschi/features/tiles/screens/tile_detail/widgets/child_tile_grid.dart';
 import 'package:lauschi/features/tiles/screens/tile_detail/widgets/episode_grid.dart';
 import 'package:lauschi/features/tiles/screens/tile_detail/widgets/tile_group_header.dart';
 import 'package:lauschi/features/tiles/tile_actions.dart';
+import 'package:lauschi/features/tiles/title_reader.dart';
 import 'package:lauschi/features/tiles/widgets/unavailable_dialog.dart';
 
 const _tag = 'TileDetailScreen';
@@ -168,6 +170,7 @@ class TileDetailScreen extends ConsumerWidget {
                       if (episodes.isEmpty) {
                         return const _EmptyGroupState();
                       }
+                      final readsTitles = hasTitleLabels(episodes);
                       return EpisodeGrid(
                         episodes: episodes,
                         weiterId: weiter?.id,
@@ -175,15 +178,34 @@ class TileDetailScreen extends ConsumerWidget {
                         player: playerState,
                         showEpisodeTitles: showTitles,
                         latestFirst: groupAsync.value?.latestFirst ?? false,
+                        readingTitle:
+                            readsTitles ? ref.watch(titleReaderProvider) : null,
+                        onReadTitle:
+                            readsTitles &&
+                                    !ref.watch(titleVoiceProvider).hasError
+                                ? (title) => unawaited(
+                                  ref
+                                      .read(titleReaderProvider.notifier)
+                                      .read(title),
+                                )
+                                : null,
                         onUnavailableTap: () => showUnavailableDialog(context),
-                        onCardTap:
-                            (card) => playCardAndOpenPlayer(
-                              context,
-                              ref,
-                              card,
-                              logTag: _tag,
-                              tileId: tileId,
-                            ),
+                        onCardTap: (card) {
+                          if (readsTitles) {
+                            unawaited(
+                              ref
+                                  .read(titleReaderProvider.notifier)
+                                  .stop(resumeStory: false),
+                            );
+                          }
+                          return playCardAndOpenPlayer(
+                            context,
+                            ref,
+                            card,
+                            logTag: _tag,
+                            tileId: tileId,
+                          );
+                        },
                       );
                     },
                     loading:

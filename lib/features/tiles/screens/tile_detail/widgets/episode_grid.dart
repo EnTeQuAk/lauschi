@@ -32,6 +32,8 @@ class EpisodeGrid extends StatefulWidget {
     super.key,
     this.showEpisodeTitles = false,
     this.latestFirst = false,
+    this.onReadTitle,
+    this.readingTitle,
   });
 
   final List<db.TileItem> episodes;
@@ -48,6 +50,12 @@ class EpisodeGrid extends StatefulWidget {
 
   /// The tile's latest episodes come first (see `Groups.latestFirst`).
   final bool latestFirst;
+
+  /// Reads a labelled episode's title aloud. Null when there is no voice.
+  final void Function(String title)? onReadTitle;
+
+  /// The title being read.
+  final String? readingTitle;
 
   /// Called when an unavailable card is tapped. Shows an explanation.
   final VoidCallback onUnavailableTap;
@@ -132,11 +140,7 @@ class _EpisodeGridState extends State<EpisodeGrid>
     _pulseController.forward(from: 0);
   }
 
-  /// An ARD Sounds show has labels below its pictures. A tile that mixes
-  /// providers doesn't, since album covers already name their episode.
-  bool get _hasLabels => widget.episodes.every(
-    (e) => e.provider == ProviderType.ardAudiothek.value,
-  );
+  bool get _hasLabels => hasTitleLabels(widget.episodes);
 
   int _columns(double width) =>
       _hasLabels ? labelledGridColumns(width) : kidGridColumns(width);
@@ -236,6 +240,11 @@ class _EpisodeGridState extends State<EpisodeGrid>
                             indicator.status == CardStatus.unavailable
                                 ? AppColors.textSecondary
                                 : _labelColor(index),
+                        isReading: widget.readingTitle == title,
+                        onRead: switch (widget.onReadTitle) {
+                          final read? => () => read(title),
+                          null => null,
+                        },
                       ),
               onTap:
                   indicator.status == CardStatus.unavailable
@@ -317,6 +326,11 @@ class _EpisodeGridState extends State<EpisodeGrid>
     );
   }
 }
+
+/// An ARD Sounds show has labels below its pictures. A tile that mixes
+/// providers doesn't, since album covers already name their episode.
+bool hasTitleLabels(List<db.TileItem> episodes) =>
+    episodes.every((e) => e.provider == ProviderType.ardAudiothek.value);
 
 /// The titles for the labels of [episodes]. ARD Sounds gives the parts of
 /// a story one title, so those that repeat name their part.
