@@ -4,12 +4,14 @@ import 'dart:math' show pi, sin;
 import 'package:flutter/material.dart';
 import 'package:lauschi/core/database/app_database.dart' as db;
 import 'package:lauschi/core/log.dart';
+import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/features/player/player_provider.dart'
     show PlayerGridState;
 import 'package:lauschi/features/tiles/card_indicator.dart';
 import 'package:lauschi/features/tiles/widgets/audio_tile.dart';
+import 'package:lauschi/features/tiles/widgets/title_label.dart';
 
 const _tag = 'EpisodeGrid';
 
@@ -29,6 +31,7 @@ class EpisodeGrid extends StatefulWidget {
     required this.readWeiter,
     super.key,
     this.showEpisodeTitles = false,
+    this.latestFirst = false,
   });
 
   final List<db.TileItem> episodes;
@@ -42,6 +45,9 @@ class EpisodeGrid extends StatefulWidget {
   final PlayerGridState player;
   final void Function(db.TileItem card) onCardTap;
   final bool showEpisodeTitles;
+
+  /// The tile's latest episodes come first (see `Groups.latestFirst`).
+  final bool latestFirst;
 
   /// Called when an unavailable card is tapped. Shows an explanation.
   final VoidCallback onUnavailableTap;
@@ -126,6 +132,25 @@ class _EpisodeGridState extends State<EpisodeGrid>
     _pulseController.forward(from: 0);
   }
 
+  /// An ARD Sounds show has labels below its pictures. A tile that mixes
+  /// providers doesn't, since album covers already name their episode.
+  bool get _hasLabels => widget.episodes.every(
+    (e) => e.provider == ProviderType.ardAudiothek.value,
+  );
+
+  int _columns(double width) =>
+      _hasLabels ? labelledGridColumns(width) : kidGridColumns(width);
+
+  double get _labelHeight => _hasLabels ? TitleLabel.height : 0;
+
+  /// The label colour of the episode at [index]. Counted from the show's
+  /// oldest episode, so the others keep theirs when a new one comes out.
+  Color _labelColor(int index) {
+    final fromOldest =
+        widget.latestFirst ? widget.episodes.length - 1 - index : index;
+    return labelColors[fromOldest % labelColors.length];
+  }
+
   /// Scroll so the Weiter card sits in the upper third of the viewport.
   /// Runs after the next frame, when the grid has its layout.
   void _scrollToWeiter(String targetId, {required bool animate}) {
@@ -138,8 +163,9 @@ class _EpisodeGridState extends State<EpisodeGrid>
       if (index < 0) return;
       final offset = weiterScrollOffset(
         index: index,
-        columns: kidGridColumns(constraints.maxWidth),
+        columns: _columns(constraints.maxWidth),
         width: constraints.maxWidth,
+        labelHeight: _labelHeight,
         viewportHeight: constraints.maxHeight,
       ).clamp(0.0, _scrollController.position.maxScrollExtent);
       Log.debug(
@@ -167,10 +193,12 @@ class _EpisodeGridState extends State<EpisodeGrid>
       _scrollToWeiter(weiterId, animate: false);
     }
 
+    final titles = _hasLabels ? _labelTitles(widget.episodes) : null;
+
     return LayoutBuilder(
       builder: (context, constraints) {
         _constraints = constraints;
-        final columns = kidGridColumns(constraints.maxWidth);
+        final columns = _columns(constraints.maxWidth);
 
         return GridView.builder(
           controller: _scrollController,
@@ -179,6 +207,8 @@ class _EpisodeGridState extends State<EpisodeGrid>
             crossAxisCount: columns,
             crossAxisSpacing: _crossAxisSpacing,
             mainAxisSpacing: _mainAxisSpacing,
+            mainAxisExtent:
+                _pictureSize(constraints.maxWidth, columns) + _labelHeight,
           ),
           itemCount: widget.episodes.length,
           itemBuilder: (context, index) {
@@ -188,14 +218,25 @@ class _EpisodeGridState extends State<EpisodeGrid>
               player: widget.player,
               weiterId: widget.weiterId,
             );
+            final title = titles?[index] ?? card.customTitle ?? card.title;
             final tile = AudioTile(
               key: ValueKey(card.id),
-              title: card.customTitle ?? card.title,
+              title: title,
               coverUrl: card.coverUrl,
               indicator: indicator,
               kidMode: true,
               episodeNumber: card.episodeNumber,
               showEpisodeTitles: widget.showEpisodeTitles,
+              label:
+                  titles == null
+                      ? null
+                      : TitleLabel(
+                        title: title,
+                        color:
+                            indicator.status == CardStatus.unavailable
+                                ? AppColors.textSecondary
+                                : _labelColor(index),
+                      ),
               onTap:
                   indicator.status == CardStatus.unavailable
                       ? widget.onUnavailableTap
@@ -277,21 +318,44 @@ class _EpisodeGridState extends State<EpisodeGrid>
   }
 }
 
+/// The titles for the labels of [episodes]. ARD Sounds gives the parts of
+/// a story one title, so those that repeat name their part.
+List<String> _labelTitles(List<db.TileItem> episodes) {
+  final titles = [for (final e in episodes) e.customTitle ?? e.title];
+  final counts = <String, int>{};
+  for (final title in titles) {
+    counts[title] = (counts[title] ?? 0) + 1;
+  }
+  return [
+    for (final (i, title) in titles.indexed)
+      if (counts[title]! > 1 && episodes[i].partNumber != null)
+        '$title, Teil ${episodes[i].partNumber}'
+      else
+        title,
+  ];
+}
+
+/// Side of the square picture when [columns] of them share [width].
+double _pictureSize(double width, int columns) =>
+    (width -
+        _EpisodeGridState._gridPadding.horizontal -
+        (columns - 1) * _EpisodeGridState._crossAxisSpacing) /
+    columns;
+
 /// Scroll offset that puts the card at [index] in the upper third of a
-/// [viewportHeight] tall grid of square cards, [columns] wide in [width].
-/// Negative for cards near the top, which the caller clamps to 0.
+/// [viewportHeight] tall grid, [columns] wide in [width]. A card is a
+/// square picture with [labelHeight] below it. Negative for cards near the
+/// top, which the caller clamps to 0.
 double weiterScrollOffset({
   required int index,
   required int columns,
   required double width,
   required double viewportHeight,
+  double labelHeight = 0,
 }) {
-  const padding = _EpisodeGridState._gridPadding;
-  const spacing = _EpisodeGridState._crossAxisSpacing;
-  final itemHeight =
-      (width - padding.horizontal - (columns - 1) * spacing) / columns;
+  final itemHeight = _pictureSize(width, columns) + labelHeight;
   final row = index ~/ columns;
-  return padding.top +
+  return _EpisodeGridState._gridPadding.top +
       row * (itemHeight + _EpisodeGridState._mainAxisSpacing) -
       viewportHeight * 0.3;
 }

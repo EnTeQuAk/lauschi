@@ -68,6 +68,11 @@ abstract final class AppSpacing {
 /// Caps at 3 even on large landscape tablets to keep tiles recognizable.
 int kidGridColumns(double width) => width < 600 ? 2 : 3;
 
+/// Column count for kid-facing episode tiles with a title label. The label
+/// makes them taller, so tablets fit one or two more in a row.
+int labelledGridColumns(double width) =>
+    width < 600 ? 2 : (width ~/ 200).clamp(3, 5);
+
 /// Column count for parent-facing grids of tiles and shows. Parents read
 /// titles rather than tap for small fingers, so more fit per row.
 int parentGridColumns(double width) =>

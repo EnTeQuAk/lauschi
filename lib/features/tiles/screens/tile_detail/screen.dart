@@ -174,6 +174,7 @@ class TileDetailScreen extends ConsumerWidget {
                         readWeiter: readWeiter,
                         player: playerState,
                         showEpisodeTitles: showTitles,
+                        latestFirst: groupAsync.value?.latestFirst ?? false,
                         onUnavailableTap: () => showUnavailableDialog(context),
                         onCardTap:
                             (card) => playCardAndOpenPlayer(

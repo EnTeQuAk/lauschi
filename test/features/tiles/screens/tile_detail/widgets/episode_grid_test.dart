@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lauschi/core/database/app_database.dart' as db;
@@ -5,6 +6,8 @@ import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/features/player/player_provider.dart';
 import 'package:lauschi/features/tiles/screens/tile_detail/widgets/episode_grid.dart';
+import 'package:lauschi/features/tiles/widgets/audio_tile.dart';
+import 'package:lauschi/features/tiles/widgets/title_label.dart';
 
 db.TileItem _episode(int n, {bool unavailable = false}) => db.TileItem(
   id: 'ep$n',
@@ -22,6 +25,16 @@ db.TileItem _episode(int n, {bool unavailable = false}) => db.TileItem(
   episodeNumber: n,
   markedUnavailable: unavailable ? DateTime(2026) : null,
 );
+
+db.TileItem _ardEpisode(String id, {String? title, int? part}) =>
+    _episode(1).copyWith(
+      id: id,
+      title: title ?? 'Geschichte $id',
+      provider: 'ard_audiothek',
+      providerUri: 'ard:item:$id',
+      episodeNumber: const Value(null),
+      partNumber: Value(part),
+    );
 
 final _episodes = [for (var n = 1; n <= 40; n++) _episode(n)];
 
@@ -47,6 +60,8 @@ class _Harness extends StatelessWidget {
     required this.episodes,
     required this.stored,
     this.onUnavailableTap,
+    this.latestFirst = false,
+    this.size = _gridSize,
   });
 
   final GlobalKey<NavigatorState> navigatorKey;
@@ -57,6 +72,8 @@ class _Harness extends StatelessWidget {
   /// the grid is covered (Riverpod pauses covered screens).
   final ValueNotifier<String?> stored;
   final VoidCallback? onUnavailableTap;
+  final bool latestFirst;
+  final Size size;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +85,7 @@ class _Harness extends StatelessWidget {
         body: Align(
           alignment: Alignment.topLeft,
           child: SizedBox.fromSize(
-            size: _gridSize,
+            size: size,
             child: ListenableBuilder(
               listenable: Listenable.merge([weiter, episodes]),
               builder:
@@ -76,6 +93,7 @@ class _Harness extends StatelessWidget {
                     episodes: episodes.value,
                     weiterId: weiter.value,
                     player: _idle,
+                    latestFirst: latestFirst,
                     onCardTap: (_) {},
                     onUnavailableTap: onUnavailableTap ?? () {},
                     readWeiter: () async => stored.value,
@@ -101,7 +119,12 @@ void main() {
     stored = ValueNotifier('ep25');
   });
 
-  Future<void> pumpGrid(WidgetTester tester, {VoidCallback? onTap}) async {
+  Future<void> pumpGrid(
+    WidgetTester tester, {
+    VoidCallback? onTap,
+    bool latestFirst = false,
+    Size size = _gridSize,
+  }) async {
     await tester.pumpWidget(
       _Harness(
         navigatorKey: navigatorKey,
@@ -109,6 +132,8 @@ void main() {
         episodes: episodes,
         stored: stored,
         onUnavailableTap: onTap,
+        latestFirst: latestFirst,
+        size: size,
       ),
     );
     await tester.pump();
@@ -229,5 +254,103 @@ void main() {
     await tester.tap(find.bySemanticsLabel(RegExp('nicht mehr verfügbar')));
 
     expect(explained, 1);
+  });
+
+  group('ARD Sounds episodes', () {
+    TitleLabel label(WidgetTester tester, String title) => tester.widget(
+      find.byWidgetPredicate((w) => w is TitleLabel && w.title == title),
+    );
+
+    testWidgets('carry their full title on a label', (tester) async {
+      episodes.value = [_ardEpisode('a', title: 'Der Geist'), _ardEpisode('b')];
+      await pumpGrid(tester);
+
+      expect(find.text('Der Geist'), findsOneWidget);
+      expect(find.byType(TitleLabel), findsNWidgets(2));
+    });
+
+    testWidgets('get no label in a tile with other providers', (tester) async {
+      episodes.value = [_ardEpisode('a'), _episode(2)];
+      await pumpGrid(tester);
+
+      expect(find.byType(TitleLabel), findsNothing);
+    });
+
+    testWidgets('name their part only when titles repeat', (tester) async {
+      episodes.value = [
+        _ardEpisode('a', title: 'Der Schatz', part: 1),
+        _ardEpisode('b', title: 'Der Schatz', part: 2),
+        _ardEpisode('c', title: 'Die Insel', part: 3),
+      ];
+      await pumpGrid(tester, size: const Size(400, 800));
+
+      expect(find.text('Der Schatz, Teil 1'), findsOneWidget);
+      expect(find.text('Der Schatz, Teil 2'), findsOneWidget);
+      expect(find.text('Die Insel'), findsOneWidget);
+      expect(find.bySemanticsLabel('Der Schatz, Teil 2'), findsOneWidget);
+    });
+
+    testWidgets('keep their colour when a new episode comes first', (
+      tester,
+    ) async {
+      final known = [for (final id in 'abc'.split('')) _ardEpisode(id)];
+      episodes.value = known;
+      await pumpGrid(tester, latestFirst: true, size: const Size(400, 800));
+      final before = label(tester, 'Geschichte a').color;
+
+      episodes.value = [_ardEpisode('neu'), ...known];
+      await tester.pump();
+
+      expect(label(tester, 'Geschichte a').color, before);
+      expect(label(tester, 'Geschichte neu').color, isNot(before));
+    });
+
+    testWidgets('keep their colour when a new episode comes last', (
+      tester,
+    ) async {
+      final known = [for (final id in 'abc'.split('')) _ardEpisode(id)];
+      episodes.value = known;
+      await pumpGrid(tester, size: const Size(400, 800));
+      final before = label(tester, 'Geschichte a').color;
+
+      episodes.value = [...known, _ardEpisode('neu')];
+      await tester.pump();
+
+      expect(label(tester, 'Geschichte a').color, before);
+    });
+
+    testWidgets('open at the Weiter card, label height included', (
+      tester,
+    ) async {
+      episodes.value = [for (var n = 0; n < 40; n++) _ardEpisode('$n')];
+      weiter.value = '25';
+      await pumpGrid(tester);
+
+      final card = tester.getTopLeft(find.byKey(const ValueKey('25')));
+      expect(card.dy, moreOrLessEquals(_gridSize.height * 0.3));
+    });
+
+    testWidgets('stand in four columns on an upright iPad', (tester) async {
+      tester.view.physicalSize = const Size(820, 1180);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      weiter.value = null;
+      episodes.value = [for (var n = 0; n < 8; n++) _ardEpisode('$n')];
+      await pumpGrid(tester, size: const Size(820, 1180));
+
+      double top(String id) => tester.getTopLeft(find.byKey(ValueKey(id))).dy;
+      expect(top('3'), top('0'));
+      expect(top('4'), greaterThan(top('0')));
+    });
+
+    testWidgets('keep a square picture above the label', (tester) async {
+      episodes.value = [_ardEpisode('a')];
+      weiter.value = null;
+      await pumpGrid(tester);
+
+      final tile = tester.getRect(find.byType(AudioTile));
+      final picture = tester.getRect(find.byType(TitleLabel)).top - tile.top;
+      expect(picture, moreOrLessEquals(tile.width));
+    });
   });
 }

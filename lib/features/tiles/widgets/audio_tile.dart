@@ -18,6 +18,7 @@ class AudioTile extends StatefulWidget {
     this.kidMode = false,
     this.episodeNumber,
     this.showEpisodeTitles = false,
+    this.label,
   });
 
   final String title;
@@ -37,6 +38,10 @@ class AudioTile extends StatefulWidget {
 
   /// Whether to show cleaned title alongside episode number in kid mode.
   final bool showEpisodeTitles;
+
+  /// Joined to the bottom of the picture in kid mode, in place of the
+  /// episode label on it.
+  final Widget? label;
 
   @override
   State<AudioTile> createState() => _AudioTileState();
@@ -116,8 +121,8 @@ class _AudioTileState extends State<AudioTile>
     );
   }
 
-  Widget _artWithOverlays() {
-    final progress = widget.indicator.progress;
+  /// Rounded card with the status border around [child].
+  Widget _frame({required Widget child}) {
     final borderColor = switch (_status) {
       CardStatus.playing => AppColors.primary,
       CardStatus.starting || CardStatus.paused => AppColors.primarySoft,
@@ -132,56 +137,74 @@ class _AudioTileState extends State<AudioTile>
                 : null,
       ),
       clipBehavior: Clip.antiAlias,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (_isUnavailable)
-            UnavailableWash(child: CoverImage(url: widget.coverUrl))
-          else
-            CoverImage(url: widget.coverUrl),
-          if (_status == CardStatus.heard) const _HeardOverlay(),
-          switch (_status) {
-            CardStatus.unavailable => const _UnavailableBadge(),
-            CardStatus.starting => const _StartingBadge(),
-            CardStatus.playing => const _PlayBadge(),
-            CardStatus.paused => const _PauseBadge(),
-            CardStatus.heard => const _HeardBadge(),
-            CardStatus.fresh => const SizedBox.shrink(),
-          },
-          if (progress > 0)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: _ProgressBar(progress: progress),
+      child: child,
+    );
+  }
+
+  Widget _artWithOverlays() {
+    final progress = widget.indicator.progress;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (_isUnavailable)
+          UnavailableWash(child: CoverImage(url: widget.coverUrl))
+        else
+          CoverImage(url: widget.coverUrl),
+        if (_status == CardStatus.heard) const _HeardOverlay(),
+        switch (_status) {
+          CardStatus.unavailable => const _UnavailableBadge(),
+          CardStatus.starting => const _StartingBadge(),
+          CardStatus.playing => const _PlayBadge(),
+          CardStatus.paused => const _PauseBadge(),
+          CardStatus.heard => const _HeardBadge(),
+          CardStatus.fresh => const SizedBox.shrink(),
+        },
+        if (progress > 0)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: _ProgressBar(progress: progress),
+          ),
+        // Episode label in kid mode — number + cleaned title.
+        if (widget.kidMode && widget.label == null)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: progress > 0 ? 4 : 0,
+            child: _EpisodeLabel(
+              number: widget.episodeNumber,
+              title: widget.title,
+              showTitle: widget.showEpisodeTitles,
             ),
-          // Episode label in kid mode — number + cleaned title.
-          if (widget.kidMode)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: progress > 0 ? 4 : 0,
-              child: _EpisodeLabel(
-                number: widget.episodeNumber,
-                title: widget.title,
-                showTitle: widget.showEpisodeTitles,
-              ),
-            ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 
   Widget _buildCard() {
     if (widget.kidMode) {
-      // Image-only: the art IS the card.
-      return _artWithOverlays();
+      final label = widget.label;
+      return _frame(
+        child:
+            label == null
+                // Image-only: the art IS the card.
+                ? _artWithOverlays()
+                : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  // The title is in the card's own semantic label.
+                  children: [
+                    Expanded(child: _artWithOverlays()),
+                    ExcludeSemantics(child: label),
+                  ],
+                ),
+      );
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AspectRatio(aspectRatio: 1, child: _artWithOverlays()),
+        AspectRatio(aspectRatio: 1, child: _frame(child: _artWithOverlays())),
         const SizedBox(height: 6),
         Expanded(
           child: Text(
