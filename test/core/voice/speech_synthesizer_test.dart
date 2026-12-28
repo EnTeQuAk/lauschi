@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lauschi/core/voice/piper_voice.dart';
@@ -15,8 +16,38 @@ String _libraryPath() {
   return '${Uri.parse(package['rootUri'] as String).toFilePath()}/linux/x64';
 }
 
+/// The longest quiet stretch in a mono 16-bit file, in seconds.
+double _longestPause(String path) {
+  final samples = File(path).readAsBytesSync().buffer.asInt16List(44);
+  var longest = 0;
+  var quiet = 0;
+  for (final sample in samples) {
+    quiet = sample.abs() < 330 ? quiet + 1 : 0;
+    longest = max(longest, quiet);
+  }
+  return longest / 22050;
+}
+
 /// Runs the real voice from `assets/voice/` (see `tool/fetch_voice.sh`).
 void main() {
+  group('spokenParts', () {
+    for (final (title, parts) in [
+      ('Der Geist', ['Der Geist']),
+      (
+        'Der Hut des Zauberers: Der Rubin der Morra',
+        ['Der Hut des Zauberers:', 'Der Rubin der Morra'],
+      ),
+      ('Märchen – Frau Holle', ['Märchen', 'Frau Holle']),
+      ('Halt! Wer da? Ich.', ['Halt!', 'Wer da?', 'Ich.']),
+      ('Der 11. April', ['Der 11. April']),
+      ('Kautzerl-Kinder um 10:30 Uhr', ['Kautzerl-Kinder um 10:30 Uhr']),
+      ('Was reimt sich auf … ?', ['Was reimt sich auf … ?']),
+      ('Mut ... ?', ['Mut ...']),
+    ]) {
+      test('of "$title"', () => expect(spokenParts(title), parts));
+    }
+  });
+
   group('SpeechSynthesizer', skip: !Platform.isLinux, () {
     late Directory output;
 
@@ -41,6 +72,17 @@ void main() {
       );
 
       expect(seconds(path), inInclusiveRange(1, 5));
+    });
+
+    test('pauses after a colon', () async {
+      final synthesizer = await start();
+      addTearDown(synthesizer.dispose);
+
+      final path = await synthesizer.synthesize(
+        'Der Hut des Zauberers: Der Rubin der Morra',
+      );
+
+      expect(_longestPause(path), inInclusiveRange(0.3, 0.9));
     });
 
     test('says a title once and keeps the file', () async {

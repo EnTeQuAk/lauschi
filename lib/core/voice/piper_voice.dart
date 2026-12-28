@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert' show utf8;
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' show sha1;
 import 'package:flutter/services.dart' show rootBundle;
@@ -15,6 +16,10 @@ const _tag = 'PiperVoice';
 
 /// Slower than the voice's own pace, so kids can follow.
 const _lengthScale = 1.15;
+
+/// Quiet between two parts of a title, on top of the 0.1 to 0.3 seconds the
+/// voice leaves at their ends.
+const _pauseSeconds = 0.3;
 
 const _model = 'de_DE-thorsten-medium.onnx';
 const _tokens = 'tokens.txt';
@@ -228,17 +233,33 @@ void _run(_Start start) {
   });
 }
 
+/// [text] split where a person reading it aloud would pause. The voice
+/// itself hardly stops at a colon. The dot in "11. April" ends nothing.
+List<String> spokenParts(String text) => [
+  for (final part in text.split(_pauses))
+    if (part.contains(_letterOrDigit)) part,
+];
+
+final _pauses = RegExp(r'(?<=[:!?]|(?<!\d)\.)\s+|\s+[-–—]\s+');
+final _letterOrDigit = RegExp(r'[\p{L}\d]', unicode: true);
+
 /// Keeps every spoken text as a file, so it is there at once next time.
 String _write(sherpa.OfflineTts tts, String text, String outputDir) {
   final path = '$outputDir/${sha1.convert(utf8.encode(text))}.wav';
   if (File(path).existsSync()) return path;
 
-  final audio = tts.generate(text: text);
-  if (audio.samples.isEmpty) throw VoiceException('no sound for "$text"');
+  final samples = <double>[];
+  for (final part in spokenParts(text)) {
+    if (samples.isNotEmpty) {
+      samples.addAll(Float32List((_pauseSeconds * tts.sampleRate).round()));
+    }
+    samples.addAll(tts.generate(text: part).samples);
+  }
+  if (samples.isEmpty) throw VoiceException('no sound for "$text"');
   final written = sherpa.writeWave(
     filename: '$path.part',
-    samples: audio.samples,
-    sampleRate: audio.sampleRate,
+    samples: Float32List.fromList(samples),
+    sampleRate: tts.sampleRate,
   );
   if (!written) throw VoiceException('could not write $path');
   File('$path.part').renameSync(path);
