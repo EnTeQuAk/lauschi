@@ -65,7 +65,12 @@ class PiperVoice implements Voice {
     final file = await _synthesize(text, request);
     if (file == null || request != _request) return;
 
-    await _player.setFilePath(file);
+    try {
+      await _player.setFilePath(file);
+    } on ja.PlayerInterruptedException {
+      // The title was cut off while the player opened its file.
+      return;
+    }
     if (request != _request) return;
     await _player.play();
     // The player counts as playing until it is stopped, also at the end.
