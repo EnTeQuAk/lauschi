@@ -34,7 +34,7 @@ class TitleLabel extends StatelessWidget {
   final String title;
   final Color color;
 
-  /// Reads the title aloud on a tap. Null hides the speaker, and a tap then
+  /// Reads the title aloud on a tap. Null hides the speech bubble, and a tap then
   /// goes to the tile.
   final VoidCallback? onRead;
   final bool isReading;
@@ -79,7 +79,7 @@ class TitleLabel extends StatelessWidget {
           children: [
             Expanded(child: text),
             const SizedBox(width: 2),
-            _Speaker(color: color, isReading: isReading),
+            _SpeechBubble(color: color, isReading: isReading),
           ],
         ),
       ),
@@ -87,9 +87,10 @@ class TitleLabel extends StatelessWidget {
   }
 }
 
-/// The speaker lights up while the title is read.
-class _Speaker extends StatelessWidget {
-  const _Speaker({required this.color, required this.isReading});
+/// Lights up while the title is read. A speaker would look like it plays
+/// the story.
+class _SpeechBubble extends StatelessWidget {
+  const _SpeechBubble({required this.color, required this.isReading});
 
   final Color color;
   final bool isReading;
@@ -104,7 +105,7 @@ class _Speaker extends StatelessWidget {
         shape: BoxShape.circle,
       ),
       child: Icon(
-        Icons.volume_up_rounded,
+        Icons.chat_rounded,
         size: 22,
         color: isReading ? color : AppColors.textOnPrimary,
       ),

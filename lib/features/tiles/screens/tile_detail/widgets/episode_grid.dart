@@ -2,6 +2,7 @@ import 'dart:async' show unawaited;
 import 'dart:math' show pi, sin;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:lauschi/core/database/app_database.dart' as db;
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
@@ -223,7 +224,9 @@ class _EpisodeGridState extends State<EpisodeGrid>
               weiterId: widget.weiterId,
             );
             final title = titles?[index] ?? card.customTitle ?? card.title;
-            final tile = AudioTile(
+            final read = titles == null ? null : widget.onReadTitle;
+            final onRead = read == null ? null : () => read(title);
+            Widget tile = AudioTile(
               key: ValueKey(card.id),
               title: title,
               coverUrl: card.coverUrl,
@@ -241,16 +244,21 @@ class _EpisodeGridState extends State<EpisodeGrid>
                                 ? AppColors.textSecondary
                                 : _labelColor(index),
                         isReading: widget.readingTitle == title,
-                        onRead: switch (widget.onReadTitle) {
-                          final read? => () => read(title),
-                          null => null,
-                        },
+                        onRead: onRead,
                       ),
               onTap:
                   indicator.status == CardStatus.unavailable
                       ? widget.onUnavailableTap
                       : () => widget.onCardTap(card),
             );
+            if (onRead != null) {
+              // The label is no element of its own for assistive tech, so
+              // each card stays a single stop.
+              tile = Semantics(
+                customSemanticsActions: {_readAction: onRead},
+                child: tile,
+              );
+            }
             return indicator.isWeiter ? _weiterDecoration(tile) : tile;
           },
         );
@@ -305,14 +313,25 @@ class _EpisodeGridState extends State<EpisodeGrid>
                           ),
                         ],
                       ),
-                      child: const Text(
-                        '▶ Weiter',
-                        style: TextStyle(
-                          fontFamily: 'Nunito',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textOnPrimary,
-                        ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.play_arrow_rounded,
+                            size: 18,
+                            color: AppColors.textOnPrimary,
+                          ),
+                          SizedBox(width: 2),
+                          Text(
+                            'Weiter',
+                            style: TextStyle(
+                              fontFamily: 'Nunito',
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.textOnPrimary,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -326,6 +345,8 @@ class _EpisodeGridState extends State<EpisodeGrid>
     );
   }
 }
+
+const _readAction = CustomSemanticsAction(label: 'Titel vorlesen');
 
 /// An ARD Sounds show has labels below its pictures. A tile that mixes
 /// providers doesn't, since album covers already name their episode.

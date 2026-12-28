@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lauschi/core/database/app_database.dart' as db;
 import 'package:lauschi/core/router/app_router.dart';
@@ -177,7 +178,7 @@ void main() {
     await pumpGrid(tester);
 
     expect(offset(tester), expectedOffset('ep25'));
-    expect(find.text('▶ Weiter'), findsOneWidget);
+    expect(find.text('Weiter'), findsOneWidget);
   });
 
   testWidgets('a Weiter change while visible does not move the grid', (
@@ -251,7 +252,7 @@ void main() {
     await pumpGrid(tester);
 
     expect(offset(tester), 0);
-    expect(find.text('▶ Weiter'), findsNothing);
+    expect(find.text('Weiter'), findsNothing);
   });
 
   testWidgets('an unavailable card explains itself on tap', (tester) async {
@@ -373,7 +374,7 @@ void main() {
         onCardTap: (card) => played.add(card.id),
       );
 
-      await tester.tap(find.byIcon(Icons.volume_up_rounded));
+      await tester.tap(find.byIcon(Icons.chat_rounded));
       await tester.tap(find.text('Der Geist'));
       expect(read, ['Der Geist', 'Der Geist']);
       expect(played, isEmpty);
@@ -384,13 +385,29 @@ void main() {
       expect(read, hasLength(2));
     });
 
+    testWidgets('are read by a screen reader action too', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final read = <String>[];
+      weiter.value = null;
+      episodes.value = [_ardEpisode('a', title: 'Der Geist')];
+      await pumpGrid(tester, onReadTitle: read.add);
+
+      const action = CustomSemanticsAction(label: 'Titel vorlesen');
+      final card = find.semantics.byLabel('Der Geist');
+      expect(card, findsOne);
+      tester.semantics.customAction(card, action);
+
+      expect(read, ['Der Geist']);
+      semantics.dispose();
+    });
+
     testWidgets('play on the label too when there is no voice', (tester) async {
       final played = <String>[];
       weiter.value = null;
       episodes.value = [_ardEpisode('a', title: 'Der Geist')];
       await pumpGrid(tester, onCardTap: (card) => played.add(card.id));
 
-      expect(find.byIcon(Icons.volume_up_rounded), findsNothing);
+      expect(find.byIcon(Icons.chat_rounded), findsNothing);
       await tester.tap(find.text('Der Geist'));
       expect(played, ['a']);
     });

@@ -145,7 +145,7 @@ void main() {
       isFalse,
       reason: 'the grid did not jump to the bottom',
     );
-    expect(find.text('▶ Weiter'), findsOneWidget);
+    expect(find.text('Weiter'), findsOneWidget);
 
     await stopPlayback($);
   });
