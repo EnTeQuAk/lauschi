@@ -27,8 +27,10 @@ import 'package:lauschi/features/parent/screens/browse_catalog/widgets/playlist_
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/playlist_result_tile.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/widgets/search_result_tile.dart';
 import 'package:lauschi/features/parent/widgets/catalog_search_field.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 const _tag = 'BrowseCatalog';
+const _contactAddress = 'hallo@lauschi.app';
 
 // ── Unified browse + search screen ──────────────────────────────────────────
 
@@ -137,6 +139,8 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
                 : null,
       );
       if (mounted) setState(() => _isMatchingExpanded = false);
+    } on SpotifyAccountNotAllowedException {
+      if (mounted) _showAccountNotAllowed();
     } on Exception catch (e) {
       Log.error(_tag, 'Search failed', exception: e);
       if (mounted) {
@@ -148,6 +152,35 @@ class _BrowseCatalogScreenState extends ConsumerState<BrowseCatalogScreen>
         );
       }
     }
+  }
+
+  /// Stays until it's closed, so there's time to write the address down.
+  void _showAccountNotAllowed() {
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text(
+            'Dein Spotify-Konto ist für den Test noch nicht freigeschaltet. '
+            'Schreib mir gern an $_contactAddress, damit ich dich '
+            'freischalten kann.',
+          ),
+          behavior: SnackBarBehavior.floating,
+          persist: true,
+          showCloseIcon: true,
+          action: SnackBarAction(
+            label: 'Mail schreiben',
+            onPressed:
+                () => unawaited(
+                  launchUrl(
+                    Uri.parse(
+                      'mailto:$_contactAddress?subject=Spotify%20in%20lauschi',
+                    ),
+                  ),
+                ),
+          ),
+        ),
+      );
   }
 
   void _setSearchMode(CatalogSearchMode mode) {

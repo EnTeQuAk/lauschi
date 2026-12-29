@@ -128,6 +128,42 @@ void main() {
     );
   });
 
+  group('SpotifyApi refused with 403', () {
+    Future<void> search(Object body) => _apiWith(
+      FakeHttpAdapter((_) => body, statusCode: 403),
+    ).searchAlbums('bibi');
+
+    const notRegistered =
+        'The user is not registered for this application. Please check your '
+        'settings on https://developer.spotify.com/dashboard';
+
+    for (final (shape, body) in <(String, Object)>[
+      ('plain text', notRegistered),
+      (
+        'JSON',
+        {
+          'error': {'status': 403, 'message': notRegistered},
+        },
+      ),
+    ]) {
+      test('tells an account that is not allowed, sent as $shape', () async {
+        await expectLater(
+          search(body),
+          throwsA(isA<SpotifyAccountNotAllowedException>()),
+        );
+      });
+    }
+
+    test('is a lost device for any other reason', () async {
+      await expectLater(
+        search({
+          'error': {'status': 403, 'message': 'Restriction violated'},
+        }),
+        throwsA(isA<SpotifyDeviceNotFoundException>()),
+      );
+    });
+  });
+
   group('SpotifyAlbum artwork', () {
     test('imageUrl is the largest rendition', () {
       const album = SpotifyAlbum(

@@ -8,9 +8,10 @@ import 'package:dio/dio.dart';
 /// (SpotifyApi, AppleMusicApi) so base URL and interceptors stay
 /// production-owned and only the transport is faked.
 class FakeHttpAdapter implements HttpClientAdapter {
-  FakeHttpAdapter(this.handler);
+  FakeHttpAdapter(this.handler, {this.statusCode = 200});
 
-  final Map<String, dynamic> Function(RequestOptions options) handler;
+  final Object Function(RequestOptions options) handler;
+  final int statusCode;
   final List<RequestOptions> requests = [];
 
   @override
@@ -22,7 +23,7 @@ class FakeHttpAdapter implements HttpClientAdapter {
     requests.add(options);
     return ResponseBody.fromString(
       jsonEncode(handler(options)),
-      200,
+      statusCode,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],
       },

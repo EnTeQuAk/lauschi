@@ -199,6 +199,9 @@ class CatalogSearch extends _$CatalogSearch {
         );
         state = state.copyWith(playlists: result.playlists);
       }
+    } on SpotifyAccountNotAllowedException {
+      // The screen tells the parent, so it's no error to report.
+      rethrow;
     } on Exception catch (e) {
       Log.error(_tag, 'Search failed', exception: e);
       rethrow;

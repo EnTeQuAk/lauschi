@@ -18,6 +18,17 @@ class SpotifyDeviceNotFoundException implements Exception {
   String toString() => 'SpotifyDeviceNotFoundException: $message';
 }
 
+/// Thrown when Spotify refuses the logged-in account.
+///
+/// Our Spotify app is in development mode, where only accounts added in the
+/// developer dashboard can use the API.
+/// See https://developer.spotify.com/documentation/web-api/concepts/quota-modes
+class SpotifyAccountNotAllowedException implements Exception {
+  const SpotifyAccountNotAllowedException();
+  @override
+  String toString() => 'SpotifyAccountNotAllowedException';
+}
+
 /// Spotify Web API client.
 ///
 /// Handles playback control and catalog search. Token management is external —
@@ -413,19 +424,25 @@ class SpotifyApi {
         return null;
       }
 
+      final body = e.response?.data;
+      final message =
+          body is Map ? '${(body['error'] as Map?)?['message']}' : '$body';
+
+      if (status == 403 &&
+          message.contains('not registered for this application')) {
+        Log.warn(_tag, 'Account not allowed in development mode');
+        throw const SpotifyAccountNotAllowedException();
+      }
+
       Log.error(
         _tag,
         'API error',
-        data: {'status': '$status', 'body': '${e.response?.data}'},
+        data: {'status': '$status', 'body': '$body'},
       );
 
       // Stale device_id — Spotify returns 404, sometimes 400 with
       // "Device not found", or 403 when the device session expired
       // (device is registered but Spotify's playback session moved on).
-      final body = e.response?.data;
-      final message =
-          body is Map ? '${(body['error'] as Map?)?['message']}' : '$body';
-
       if (status == 403 ||
           status == 404 ||
           (status == 400 &&
