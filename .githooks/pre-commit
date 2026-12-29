@@ -17,6 +17,12 @@ if command -v mise &>/dev/null; then
   FLUTTER="$(mise which flutter 2>/dev/null || echo flutter)"
 fi
 
+# Git sets these for hooks in a worktree. Flutter reads its version from its
+# own repository and would look into this one instead.
+without_git_env() {
+  env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE "$@"
+}
+
 # Format the staged files and stage them again. A file with unstaged
 # changes as well is left alone, since staging it again would commit those
 # changes too. CI's format check still sees it.
@@ -28,14 +34,14 @@ if [ -n "$partly_staged" ]; then
   echo "$partly_staged"
 fi
 if [ -n "$to_format" ]; then
-  echo "$to_format" | xargs "$DART" format
+  echo "$to_format" | without_git_env xargs "$DART" format
   echo "$to_format" | xargs git add
 fi
 
 # The whole project, not just the staged files: a change in one file can
 # break another.
 echo "Running flutter analyze --fatal-infos..."
-if ! analysis=$("$FLUTTER" analyze --fatal-infos 2>&1); then
+if ! analysis=$(without_git_env "$FLUTTER" analyze --fatal-infos 2>&1); then
   echo "$analysis"
   echo "❌ Analysis failed. Fix issues before committing."
   exit 1
