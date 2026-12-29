@@ -133,6 +133,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   .read(showEpisodeTitlesProvider.notifier)
                   .set(value: value),
         ),
+        const Divider(indent: 56),
+        _SwitchTile(
+          icon: Icons.chat_rounded,
+          title: 'ARD-Titel zum Vorlesen (Experiment)',
+          subtitle:
+              'Zeigt den Titel farbig unter jeder Folge von ARD Sounds. '
+              'Ein Tipp darauf liest ihn vor.',
+          value: ref.watch(ardTitleLabelsProvider).value ?? false,
+          onChanged:
+              (value) =>
+                  ref.read(ardTitleLabelsProvider.notifier).set(value: value),
+        ),
 
         const SizedBox(height: AppSpacing.lg),
 

@@ -28,4 +28,17 @@ void main() {
     await container.read(showEpisodeTitlesProvider.notifier).set(value: false);
     expect(container.read(showEpisodeTitlesProvider).value, isFalse);
   });
+
+  test('ARD title labels stay off until a parent turns them on', () async {
+    SharedPreferences.setMockInitialValues({});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    expect(await container.read(ardTitleLabelsProvider.future), isFalse);
+
+    await container.read(ardTitleLabelsProvider.notifier).set(value: true);
+
+    expect(container.read(ardTitleLabelsProvider).value, isTrue);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('kid.ard_title_labels'), isTrue);
+  });
 }

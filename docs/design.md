@@ -124,7 +124,7 @@ The entire kid experience is one screen. No tabs, no navigation hierarchy, no me
 - 3 columns phone, 4 large phone, 5 tablet
 - Gap: 12dp horizontal, 16dp vertical (tight — the art is the star)
 - Card = image only (rounded), title below in regular weight
-- ARD Sounds episodes carry a coloured title label below the picture, since ARD gives many of them the same picture and never prints the title on it. The colours have no meaning, they only tell neighbours apart
+- With "ARD-Titel zum Vorlesen" on in the parent settings, ARD Sounds episodes carry a coloured title label below the picture, since ARD gives many of them the same picture and never prints the title on it. The colours have no meaning, they only tell neighbours apart
 - Padding: 20dp horizontal, generous top padding for "Meine Hörspiele"
 
 **Card visual treatment:**

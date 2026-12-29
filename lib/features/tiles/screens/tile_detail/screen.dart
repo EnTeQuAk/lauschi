@@ -53,6 +53,7 @@ class TileDetailScreen extends ConsumerWidget {
             .whenOrNull(data: (s) => s.nfcEnabled) ??
         false;
     final showTitles = ref.watch(showEpisodeTitlesProvider).value ?? false;
+    final titleLabels = ref.watch(ardTitleLabelsProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -170,13 +171,21 @@ class TileDetailScreen extends ConsumerWidget {
                       if (episodes.isEmpty) {
                         return const _EmptyGroupState();
                       }
-                      final readsTitles = hasTitleLabels(episodes);
+                      // The grid scrolls to Weiter once as it opens, and
+                      // labels change where that is.
+                      if (titleLabels.isLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      final showLabels = titleLabels.value ?? false;
+                      final readsTitles =
+                          showLabels && hasTitleLabels(episodes);
                       return EpisodeGrid(
                         episodes: episodes,
                         weiterId: weiter?.id,
                         readWeiter: readWeiter,
                         player: playerState,
                         showEpisodeTitles: showTitles,
+                        showTitleLabels: showLabels,
                         latestFirst: groupAsync.value?.latestFirst ?? false,
                         readingTitle:
                             readsTitles ? ref.watch(titleReaderProvider) : null,

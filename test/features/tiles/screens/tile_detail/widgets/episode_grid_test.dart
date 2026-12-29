@@ -98,6 +98,7 @@ class _Harness extends StatelessWidget {
                     episodes: episodes.value,
                     weiterId: weiter.value,
                     player: _idle,
+                    showTitleLabels: true,
                     latestFirst: latestFirst,
                     onCardTap: onCardTap ?? (_) {},
                     onReadTitle: onReadTitle,

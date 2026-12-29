@@ -32,6 +32,7 @@ class EpisodeGrid extends StatefulWidget {
     required this.readWeiter,
     super.key,
     this.showEpisodeTitles = false,
+    this.showTitleLabels = false,
     this.latestFirst = false,
     this.onReadTitle,
     this.readingTitle,
@@ -48,6 +49,9 @@ class EpisodeGrid extends StatefulWidget {
   final PlayerGridState player;
   final void Function(db.TileItem card) onCardTap;
   final bool showEpisodeTitles;
+
+  /// Puts the title on a coloured label where [hasTitleLabels] allows it.
+  final bool showTitleLabels;
 
   /// The tile's latest episodes come first (see `Groups.latestFirst`).
   final bool latestFirst;
@@ -141,7 +145,8 @@ class _EpisodeGridState extends State<EpisodeGrid>
     _pulseController.forward(from: 0);
   }
 
-  bool get _hasLabels => hasTitleLabels(widget.episodes);
+  bool get _hasLabels =>
+      widget.showTitleLabels && hasTitleLabels(widget.episodes);
 
   int _columns(double width) =>
       _hasLabels ? labelledGridColumns(width) : kidGridColumns(width);
@@ -348,7 +353,7 @@ class _EpisodeGridState extends State<EpisodeGrid>
 
 const _readAction = CustomSemanticsAction(label: 'Titel vorlesen');
 
-/// An ARD Sounds show has labels below its pictures. A tile that mixes
+/// An ARD Sounds show can have labels below its pictures. A tile that mixes
 /// providers doesn't, since album covers already name their episode.
 bool hasTitleLabels(List<db.TileItem> episodes) =>
     episodes.every((e) => e.provider == ProviderType.ardAudiothek.value);

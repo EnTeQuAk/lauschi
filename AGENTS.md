@@ -425,8 +425,9 @@ its search covers everything from Netflix podcasts to the news. The API is
 documented at https://api.ardaudiothek.de/docs/, and you can read its GraphQL
 schema at https://api.ardaudiothek.de/graphiql.
 
-**Reading titles aloud**: A tap on an ARD episode's label reads its title
-(`TitleReader`). `PiperVoice` speaks on the device with sherpa-onnx, without
+**Reading titles aloud**: With "ARD-Titel zum Vorlesen" on in the parent
+settings (`ardTitleLabelsProvider`, off by default), ARD episodes carry a
+coloured label, and a tap on it reads the title (`TitleReader`). `PiperVoice` speaks on the device with sherpa-onnx, without
 internet. The voice is 19 MB and not in git: `tool/fetch_voice.sh` downloads
 it to `assets/voice/`, and `mise run setup` and `mise run codegen` run it.
 
