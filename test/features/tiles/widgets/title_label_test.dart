@@ -52,6 +52,13 @@ void main() {
     expect(size(title, scale: 1.6), lessThan(size(title)));
   });
 
+  test('a colour comes back two rows later at the earliest', () {
+    expect(
+      labelColors.toSet().length,
+      greaterThan(2 * maxLabelledGridColumns - 1),
+    );
+  });
+
   test('white text is readable on every label colour', () {
     for (final color in labelColors) {
       final contrast = 1.05 / (color.computeLuminance() + 0.05);

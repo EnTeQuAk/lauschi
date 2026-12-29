@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 
-/// Label colours, warm and dark enough for white text. Neighbours in a
-/// grid of up to five columns never share one.
+/// Label colours, warm and dark enough for white text. In a grid of up to
+/// [maxLabelledGridColumns] columns a colour stays at least two rows away from
+/// itself, and similar ones such as blue and teal stand apart.
 const labelColors = [
   AppColors.primary,
-  Color(0xFFB4552D),
+  Color(0xFFB03A5B),
   Color(0xFF356A92),
   Color(0xFF8F6410),
+  Color(0xFF7A55B0),
+  Color(0xFFB4552D),
+  Color(0xFF3D4A8A),
+  Color(0xFF5F6F1E),
   Color(0xFF7B4A73),
   Color(0xFF23777C),
+  Color(0xFF6B4230),
 ];
 
 const maxLabelFontSize = 17.0;
