@@ -48,7 +48,7 @@ workflows:
           ENABLE_SENTRY=true
           ENABLE_SAMPLE_TILES=true
           SENTRY_DSN=$SENTRY_DSN
-          SENTRY_ENVIRONMENT=$SENTRY_ENVIRONMENT
+          SENTRY_ENVIRONMENT=testing
           EOF
 
       # Flutter at the version mise.toml pins, the same as the GitHub

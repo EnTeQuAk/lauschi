@@ -51,7 +51,7 @@ jobs:
           ENABLE_SENTRY=true
           ENABLE_SAMPLE_TILES=true
           SENTRY_DSN=${{ secrets.SENTRY_DSN }}
-          SENTRY_ENVIRONMENT=production
+          SENTRY_ENVIRONMENT=testing
           EOF
 
       - name: Set up signing

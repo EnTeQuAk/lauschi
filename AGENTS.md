@@ -546,7 +546,8 @@ Triggers:
 - **GitHub Actions** `android-release.yml` → APK → Firebase App Distribution
 - **Codemagic** `ios-release` → IPA → TestFlight
 
-Both build with `ENABLE_SPOTIFY=true`, `ENABLE_SENTRY=true`, `ENABLE_SAMPLE_TILES=true`.
+Both build with `ENABLE_SPOTIFY=true`, `ENABLE_SENTRY=true`, `ENABLE_SAMPLE_TILES=true`
+and report to Sentry as environment `testing`.
 
 ### 2. Store build (GitHub Release)
 
