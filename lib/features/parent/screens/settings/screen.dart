@@ -139,7 +139,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           title: 'ARD-Titel zum Vorlesen (Experiment)',
           subtitle:
               'Zeigt den Titel farbig unter jeder Folge von ARD Sounds. '
-              'Ein Tipp darauf liest ihn vor.',
+              'Beim Antippen wird er vorgelesen.',
           value: ref.watch(ardTitleLabelsProvider).value ?? false,
           onChanged:
               (value) =>
