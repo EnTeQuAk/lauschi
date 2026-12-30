@@ -52,6 +52,38 @@ void main() {
     expect(size(title, scale: 1.6), lessThan(size(title)));
   });
 
+  for (final scale in [1.0, 2.0, 3.0]) {
+    testWidgets('a long title at text size $scale ends inside the label', (
+      tester,
+    ) async {
+      const width = 110.0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: const Align(
+              child: SizedBox(
+                width: width,
+                child: TitleLabel(
+                  title:
+                      'Ein Glücksschwein für Paulo: Ein Geschenk des Himmels',
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final text = tester.renderObject<RenderParagraph>(find.byType(RichText));
+      expect(
+        text.textSize.height,
+        lessThanOrEqualTo(text.constraints.maxHeight),
+      );
+      if (scale == 1) expect(text.didExceedMaxLines, isFalse);
+    });
+  }
+
   test('a colour comes back two rows later at the earliest', () {
     expect(
       labelColors.toSet().length,

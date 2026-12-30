@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'package:flutter/material.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 
@@ -20,6 +22,7 @@ const labelColors = [
 
 const maxLabelFontSize = 17.0;
 const minLabelFontSize = 11.0;
+const _lineHeight = 1.18;
 
 /// An episode's title on a coloured strip, joined to the bottom of its
 /// picture like the label of a cassette. ARD Sounds often gives many
@@ -49,43 +52,35 @@ class TitleLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final onRead = this.onRead;
     final text = LayoutBuilder(
-      builder:
-          (context, constraints) => Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              title,
-              maxLines: 4,
-              overflow: TextOverflow.ellipsis,
-              style: labelTextStyle(
-                labelFontSize(
-                  title,
-                  box: constraints.biggest,
-                  textScaler: MediaQuery.textScalerOf(context),
-                ),
-              ),
-            ),
+      builder: (context, constraints) {
+        final textScaler = MediaQuery.textScalerOf(context);
+        final box = constraints.biggest;
+        final size = labelFontSize(title, box: box, textScaler: textScaler);
+        final lineHeight = textScaler.scale(size) * _lineHeight;
+        return Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            title,
+            maxLines: max(1, box.height ~/ lineHeight),
+            overflow: TextOverflow.ellipsis,
+            style: labelTextStyle(size),
           ),
+        );
+      },
     );
-    if (onRead == null) {
-      return Container(
-        height: height,
-        color: color,
-        padding: _padding,
-        child: text,
-      );
-    }
     return GestureDetector(
-      behavior: HitTestBehavior.opaque,
       onTap: onRead,
       child: Container(
         height: height,
         color: color,
-        padding: _padding.copyWith(right: 6),
+        padding: onRead == null ? _padding : _padding.copyWith(right: 6),
         child: Row(
           children: [
             Expanded(child: text),
-            const SizedBox(width: 2),
-            _SpeechBubble(color: color, isReading: isReading),
+            if (onRead != null) ...[
+              const SizedBox(width: 2),
+              _SpeechBubble(color: color, isReading: isReading),
+            ],
           ],
         ),
       ),
@@ -125,7 +120,7 @@ TextStyle labelTextStyle(double fontSize) => TextStyle(
   fontFamily: 'Nunito',
   fontWeight: FontWeight.w800,
   fontSize: fontSize,
-  height: 1.18,
+  height: _lineHeight,
   letterSpacing: 0,
   color: AppColors.textOnPrimary,
 );
@@ -142,7 +137,7 @@ double labelFontSize(
     textScaler: textScaler,
   );
   try {
-    for (var size = maxLabelFontSize; size > minLabelFontSize; size -= 0.5) {
+    for (var size = maxLabelFontSize; size > minLabelFontSize; size--) {
       painter
         ..text = TextSpan(text: title, style: labelTextStyle(size))
         ..layout();
