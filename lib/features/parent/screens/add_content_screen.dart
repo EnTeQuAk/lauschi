@@ -10,6 +10,7 @@ import 'package:lauschi/core/spotify/spotify_catalog_source.dart';
 import 'package:lauschi/core/spotify/spotify_session.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/core/ui/centered_scroll_view.dart';
+import 'package:lauschi/core/ui/connect_consent_note.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/screen.dart';
 import 'package:lauschi/features/parent/screens/discover_screen.dart';
 
@@ -417,6 +418,8 @@ class _ProviderConnectPrompt extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: AppSpacing.md),
+            const ConnectConsentNote(),
           ],
         ),
       ),

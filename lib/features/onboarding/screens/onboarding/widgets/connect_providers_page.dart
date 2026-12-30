@@ -7,6 +7,7 @@ import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/spotify/spotify_session.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/core/ui/centered_scroll_view.dart';
+import 'package:lauschi/core/ui/connect_consent_note.dart';
 
 /// The fox thinking of the providers a build offers. This page only shows
 /// when a streaming provider is enabled, and every build that has Spotify
@@ -80,6 +81,7 @@ class ConnectProvidersPage extends ConsumerWidget {
             const _SpotifyCard(),
             const SizedBox(height: AppSpacing.sm),
           ],
+          const ConnectConsentNote(),
           const SizedBox(height: AppSpacing.md),
           SizedBox(
             width: double.infinity,

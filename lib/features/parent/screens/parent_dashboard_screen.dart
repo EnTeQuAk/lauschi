@@ -14,6 +14,7 @@ import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/settings/debug_settings.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
+import 'package:lauschi/core/ui/connect_consent_note.dart';
 import 'package:lauschi/features/parent/widgets/parent_section_header.dart';
 
 const _tag = 'ParentDashboard';
@@ -94,6 +95,17 @@ class ParentDashboardScreen extends ConsumerWidget {
           // Provider tiles -- driven by registry
           for (final provider in providers)
             ..._providerTile(context, ref, provider),
+          // A tap on a disconnected provider starts its login right away.
+          if (providers.any(
+            (p) => p.authState == ProviderAuthState.unauthenticated,
+          ))
+            const Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacing.screenH,
+                vertical: AppSpacing.sm,
+              ),
+              child: ConnectConsentNote(),
+            ),
 
           const SizedBox(height: AppSpacing.lg),
 

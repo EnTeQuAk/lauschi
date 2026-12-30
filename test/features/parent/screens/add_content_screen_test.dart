@@ -7,6 +7,7 @@ import 'package:lauschi/core/providers/provider_auth.dart';
 import 'package:lauschi/core/providers/provider_registry.dart';
 import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
+import 'package:lauschi/core/ui/connect_consent_note.dart';
 import 'package:lauschi/features/parent/screens/add_content_screen.dart';
 
 class _DisconnectedAppleMusic extends AppleMusicSession {
@@ -41,6 +42,13 @@ Future<void> _pumpDisconnectedAppleMusic(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('the connect button comes with the consent note', (tester) async {
+    await _pumpDisconnectedAppleMusic(tester);
+
+    expect(find.text('Mit Apple Music verbinden'), findsOneWidget);
+    expect(find.byType(ConnectConsentNote), findsOneWidget);
+  });
+
   testWidgets('the connect button can be scrolled to on a short screen', (
     tester,
   ) async {
