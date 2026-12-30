@@ -23,8 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The app bundles the branding images, which live in LFS.
-      - run: git lfs pull --include "assets/images/branding/*"
+      # The app bundles the branding images and the voice, which live in LFS.
+      - run: git lfs pull --include "assets/images/branding/*,assets/voice/*"
 
       # Flutter and Java at the versions mise.toml pins, so CI runs the
       # same toolchain and tasks as a local `mise run check`. The cache is

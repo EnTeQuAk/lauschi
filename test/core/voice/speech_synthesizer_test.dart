@@ -28,7 +28,7 @@ double _longestPause(String path) {
   return longest / 22050;
 }
 
-/// Runs the real voice from `assets/voice/` (see `tool/fetch_voice.sh`).
+/// Runs the real voice from `assets/voice/`.
 void main() {
   group('spokenParts', () {
     for (final (title, parts) in [

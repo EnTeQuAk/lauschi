@@ -427,9 +427,15 @@ schema at https://api.ardaudiothek.de/graphiql.
 
 **Reading titles aloud**: With "ARD-Titel zum Vorlesen" on in the parent
 settings (`ardTitleLabelsProvider`, off by default), ARD episodes carry a
-coloured label, and a tap on it reads the title (`TitleReader`). `PiperVoice` speaks on the device with sherpa-onnx, without
-internet. The voice is 19 MB and not in git: `tool/fetch_voice.sh` downloads
-it to `assets/voice/`, and `mise run setup` and `mise run codegen` run it.
+coloured label, and a tap on it reads the title (`TitleReader`).
+`PiperVoice` speaks on the device with sherpa-onnx, without internet. The
+voice in `assets/voice/` is
+[Thorsten CC0](https://huggingface.co/Thorsten-Voice/Piper-Thorsten-CC0),
+prepared for sherpa-onnx as in
+[its Piper guide](https://k2-fsa.github.io/sherpa/onnx/tts/piper.html) and
+made smaller with onnxruntime's `quantize_dynamic` (int8). The model is 19 MB
+and lives in Git LFS. `espeak-ng-data/` is the part of eSpeak NG (GPLv3) that
+German titles need, English words included.
 
 **PIN-Gated Parent Mode**: Parent routes (`/parent/*`) are protected by PIN. The router's `_globalRedirect` checks `parentAuthProvider` state.
 

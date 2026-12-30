@@ -17,18 +17,14 @@ AUDIO_SESSION_MICROPHONE = "0"
 description = "Install deps, run codegen, verify analysis"
 run = """
 git config core.hooksPath .githooks
-tool/fetch_voice.sh
 flutter pub get
 dart run build_runner build
 flutter analyze --fatal-infos
 """
 
 [tasks.codegen]
-description = "Run build_runner (Riverpod + Drift) and download the voice for titles"
-run = """
-tool/fetch_voice.sh
-dart run build_runner build
-"""
+description = "Run build_runner (Riverpod + Drift)"
+run = "dart run build_runner build"
 
 [tasks.watch]
 description = "Run build_runner in watch mode"

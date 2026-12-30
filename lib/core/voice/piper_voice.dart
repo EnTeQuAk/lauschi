@@ -21,11 +21,12 @@ const _lengthScale = 1.15;
 /// voice leaves at their ends.
 const _pauseSeconds = 0.3;
 
-const _model = 'de_DE-thorsten-medium.onnx';
+const _voice = 'de_DE-thorsten_cc0-medium';
+const _model = '$_voice.onnx';
 const _tokens = 'tokens.txt';
 const _espeakData = 'espeak-ng-data';
 
-/// What `tool/fetch_voice.sh` puts into `assets/voice/`.
+/// The files in `assets/voice/`.
 const _voiceFiles = [
   _model,
   _tokens,
@@ -45,11 +46,14 @@ class PiperVoice implements Voice {
 
   static Future<PiperVoice> load() async {
     final cache = await getApplicationCacheDirectory();
-    final voiceDir = await _installVoice(Directory('${cache.path}/voice'));
+    // A folder per voice, so an update with another voice doesn't mix with
+    // the files and spoken titles of the one before.
+    final dir = '${cache.path}/$_voice';
+    final voiceDir = await _installVoice(Directory('$dir/voice'));
     return PiperVoice._(
       await SpeechSynthesizer.start(
         voiceDir: voiceDir,
-        outputDir: Directory('${cache.path}/spoken'),
+        outputDir: Directory('$dir/spoken'),
       ),
     );
   }
