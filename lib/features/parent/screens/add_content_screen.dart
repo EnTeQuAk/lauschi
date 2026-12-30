@@ -9,6 +9,7 @@ import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/spotify/spotify_catalog_source.dart';
 import 'package:lauschi/core/spotify/spotify_session.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
+import 'package:lauschi/core/ui/centered_scroll_view.dart';
 import 'package:lauschi/features/parent/screens/browse_catalog/screen.dart';
 import 'package:lauschi/features/parent/screens/discover_screen.dart';
 
@@ -347,79 +348,76 @@ class _ProviderConnectPrompt extends StatelessWidget {
 
     return ColoredBox(
       color: AppColors.parentBackground,
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.screenH),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (logo != null)
-                logo
-              else
-                Icon(type.icon, size: 56, color: type.color),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                '${type.displayName} verbinden',
-                style: const TextStyle(
-                  fontFamily: 'Nunito',
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
+      child: CenteredScrollView(
+        padding: const EdgeInsets.all(AppSpacing.screenH),
+        child: Column(
+          children: [
+            if (logo != null)
+              logo
+            else
+              Icon(type.icon, size: 56, color: type.color),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              '${type.displayName} verbinden',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'Nunito',
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
               ),
-              const SizedBox(height: AppSpacing.sm),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              description,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'Nunito',
+                fontSize: 14,
+                color: AppColors.textSecondary,
+                height: 1.4,
+              ),
+            ),
+            if (requirement != null) ...[
+              const SizedBox(height: AppSpacing.xs),
               Text(
-                description,
+                requirement!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: 'Nunito',
-                  fontSize: 14,
+                  fontSize: 13,
                   color: AppColors.textSecondary,
-                  height: 1.4,
-                ),
-              ),
-              if (requirement != null) ...[
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  requirement!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 13,
-                    color: AppColors.textSecondary,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-              ],
-              const SizedBox(height: AppSpacing.lg),
-              FilledButton.icon(
-                onPressed: onConnect,
-                icon:
-                    logo != null
-                        ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child:
-                              _providerLogo(type) ?? Icon(type.icon, size: 20),
-                        )
-                        : Icon(type.icon),
-                label: Text('Mit ${type.displayName} verbinden'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: type.color,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 14,
-                  ),
-                  textStyle: const TextStyle(
-                    fontFamily: 'Nunito',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  fontStyle: FontStyle.italic,
                 ),
               ),
             ],
-          ),
+            const SizedBox(height: AppSpacing.lg),
+            FilledButton.icon(
+              onPressed: onConnect,
+              icon:
+                  logo != null
+                      ? SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: _providerLogo(type) ?? Icon(type.icon, size: 20),
+                      )
+                      : Icon(type.icon),
+              label: Text('Mit ${type.displayName} verbinden'),
+              style: FilledButton.styleFrom(
+                backgroundColor: type.color,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 14,
+                ),
+                textStyle: const TextStyle(
+                  fontFamily: 'Nunito',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
