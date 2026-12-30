@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert' show utf8;
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math' show max;
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' show sha1;
@@ -20,6 +21,10 @@ const _lengthScale = 1.15;
 /// Quiet between two parts of a title, on top of the 0.1 to 0.3 seconds the
 /// voice leaves at their ends.
 const _pauseSeconds = 0.3;
+
+/// The loudest moment of a title, where 1 is the maximum. The voice alone is
+/// clearly quieter than ARD's stories.
+const _peak = 0.9;
 
 const _voice = 'de_DE-thorsten_cc0-medium';
 const _model = '$_voice.onnx';
@@ -238,13 +243,17 @@ void _run(_Start start) {
 }
 
 /// [text] split where a person reading it aloud would pause. The voice
-/// itself hardly stops at a colon. The dot in "11. April" ends nothing.
+/// itself hardly stops at a colon. The dots in "11. April" and "Dr. Hamster"
+/// end nothing.
 List<String> spokenParts(String text) => [
   for (final part in text.split(_pauses))
     if (part.contains(_letterOrDigit)) part,
 ];
 
-final _pauses = RegExp(r'(?<=[:!?]|(?<!\d)\.)\s+|\s+[-–—]\s+');
+final _pauses = RegExp(
+  r'(?<=[:!?]|(?<!\d|\b\p{L}|\b(?:Dr|Fr|Hr|Nr|Prof|St))\.)\s+|\s+[-–—]\s+',
+  unicode: true,
+);
 final _letterOrDigit = RegExp(r'[\p{L}\d]', unicode: true);
 
 /// Keeps every spoken text as a file, so it is there at once next time.
@@ -260,9 +269,11 @@ String _write(sherpa.OfflineTts tts, String text, String outputDir) {
     samples.addAll(tts.generate(text: part).samples);
   }
   if (samples.isEmpty) throw VoiceException('no sound for "$text"');
+  final peak = samples.fold<double>(0, (peak, s) => max(peak, s.abs()));
+  final gain = peak == 0 ? 1.0 : _peak / peak;
   final written = sherpa.writeWave(
     filename: '$path.part',
-    samples: Float32List.fromList(samples),
+    samples: Float32List.fromList([for (final s in samples) s * gain]),
     sampleRate: tts.sampleRate,
   );
   if (!written) throw VoiceException('could not write $path');

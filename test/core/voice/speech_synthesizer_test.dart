@@ -5,6 +5,10 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lauschi/core/voice/piper_voice.dart';
 
+/// The voice writes mono 16-bit WAV files.
+const _headerBytes = 44;
+const _sampleRate = 22050;
+
 /// The folder with the engine's library in the pub cache.
 String _libraryPath() {
   final config =
@@ -16,16 +20,16 @@ String _libraryPath() {
   return '${Uri.parse(package['rootUri'] as String).toFilePath()}/linux/x64';
 }
 
-/// The longest quiet stretch in a mono 16-bit file, in seconds.
+/// The longest quiet stretch in a file, in seconds.
 double _longestPause(String path) {
-  final samples = File(path).readAsBytesSync().buffer.asInt16List(44);
+  final samples = File(path).readAsBytesSync().buffer.asInt16List(_headerBytes);
   var longest = 0;
   var quiet = 0;
   for (final sample in samples) {
     quiet = sample.abs() < 330 ? quiet + 1 : 0;
     longest = max(longest, quiet);
   }
-  return longest / 22050;
+  return longest / _sampleRate;
 }
 
 /// Runs the real voice from `assets/voice/`.
@@ -40,6 +44,9 @@ void main() {
       ('Märchen – Frau Holle', ['Märchen', 'Frau Holle']),
       ('Halt! Wer da? Ich.', ['Halt!', 'Wer da?', 'Ich.']),
       ('Der 11. April', ['Der 11. April']),
+      ('Ein Tag bei Dr. Hamster', ['Ein Tag bei Dr. Hamster']),
+      ('St. Martin. Ein Lied', ['St. Martin.', 'Ein Lied']),
+      ('Von E. T. A. Hoffmann', ['Von E. T. A. Hoffmann']),
       ('Kautzerl-Kinder um 10:30 Uhr', ['Kautzerl-Kinder um 10:30 Uhr']),
       ('Was reimt sich auf … ?', ['Was reimt sich auf … ?']),
       ('Mut ... ?', ['Mut ...']),
@@ -60,8 +67,8 @@ void main() {
       libraryPath: _libraryPath(),
     );
 
-    /// Length of a mono 16-bit file at the voice's 22,050 samples a second.
-    double seconds(String path) => (File(path).lengthSync() - 44) / 2 / 22050;
+    double seconds(String path) =>
+        (File(path).lengthSync() - _headerBytes) / 2 / _sampleRate;
 
     test('says a title with a name and a compound word', () async {
       final synthesizer = await start();
@@ -83,6 +90,19 @@ void main() {
       );
 
       expect(_longestPause(path), inInclusiveRange(0.3, 0.9));
+    });
+
+    test('is as loud as it can be without distortion', () async {
+      final synthesizer = await start();
+      addTearDown(synthesizer.dispose);
+
+      final path = await synthesizer.synthesize('Der Geist');
+
+      final samples = File(
+        path,
+      ).readAsBytesSync().buffer.asInt16List(_headerBytes);
+      final peak = samples.map((s) => s.abs()).reduce(max) / 32768;
+      expect(peak, inInclusiveRange(0.85, 0.95));
     });
 
     test('says a title once and keeps the file', () async {
