@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lauschi/core/connectivity/connectivity_provider.dart';
+import 'package:lauschi/core/database/app_database.dart' as db;
 import 'package:lauschi/core/database/tile_repository.dart';
 import 'package:lauschi/core/log.dart';
 import 'package:lauschi/core/nfc/nfc_pair_dialog.dart';
+import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/settings/debug_settings.dart';
 import 'package:lauschi/core/settings/kid_settings.dart';
@@ -176,31 +178,30 @@ class TileDetailScreen extends ConsumerWidget {
                       if (titleLabels.isLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      final showLabels = titleLabels.value ?? false;
-                      final readsTitles =
-                          showLabels && hasTitleLabels(episodes);
+                      final hasLabels =
+                          (titleLabels.value ?? false) &&
+                          _canHaveLabels(episodes);
                       return EpisodeGrid(
                         episodes: episodes,
                         weiterId: weiter?.id,
                         readWeiter: readWeiter,
                         player: playerState,
                         showEpisodeTitles: showTitles,
-                        showTitleLabels: showLabels,
+                        showTitleLabels: hasLabels,
                         latestFirst: groupAsync.value?.latestFirst ?? false,
-                        readingTitle:
-                            readsTitles ? ref.watch(titleReaderProvider) : null,
+                        readingId:
+                            hasLabels ? ref.watch(titleReaderProvider) : null,
                         onReadTitle:
-                            readsTitles &&
-                                    !ref.watch(titleVoiceProvider).hasError
-                                ? (title) => unawaited(
+                            hasLabels && !ref.watch(titleVoiceProvider).hasError
+                                ? (cardId, title) => unawaited(
                                   ref
                                       .read(titleReaderProvider.notifier)
-                                      .read(title),
+                                      .read(cardId, title),
                                 )
                                 : null,
                         onUnavailableTap: () => showUnavailableDialog(context),
                         onCardTap: (card) {
-                          if (readsTitles) {
+                          if (hasLabels) {
                             unawaited(
                               ref
                                   .read(titleReaderProvider.notifier)
@@ -263,7 +264,16 @@ class TileDetailScreen extends ConsumerWidget {
                         key: const ValueKey('now-playing'),
                         track: playerState.track!,
                         isPlaying: playerState.isPlaying,
-                        onTap: () => context.push(AppRoutes.player),
+                        onTap: () {
+                          // The player can't tell the title to be quiet,
+                          // since Riverpod pauses this screen below it.
+                          if (ref.exists(titleReaderProvider)) {
+                            unawaited(
+                              ref.read(titleReaderProvider.notifier).stop(),
+                            );
+                          }
+                          unawaited(context.push(AppRoutes.player));
+                        },
                         onTogglePlay: playerNotifier.togglePlay,
                       )
                       : const SizedBox.shrink(),
@@ -274,6 +284,11 @@ class TileDetailScreen extends ConsumerWidget {
     );
   }
 }
+
+/// An ARD Sounds show can have labels below its pictures. A tile that mixes
+/// providers doesn't, since album covers already name their episode.
+bool _canHaveLabels(List<db.TileItem> episodes) =>
+    episodes.every((e) => e.provider == ProviderType.ardAudiothek.value);
 
 // ── Inline widgets ──────────────────────────────────────────────────────
 

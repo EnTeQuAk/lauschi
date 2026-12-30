@@ -7,9 +7,9 @@ part 'title_voice.g.dart';
 
 /// A voice that says short texts, one at a time.
 abstract interface class Voice {
-  /// Says [text] and completes when it is said, or when [hush] or another
-  /// [say] cuts it off.
-  Future<void> say(String text);
+  /// Says [text]. False when something cut it off: [hush], another [say], a
+  /// call, or headphones that were unplugged.
+  Future<bool> say(String text);
 
   Future<void> hush();
 
@@ -17,7 +17,7 @@ abstract interface class Voice {
 }
 
 /// The voice for titles. It takes memory a small phone needs elsewhere, so
-/// it is loaded only while something on screen can be read aloud.
+/// it is loaded only while a grid with titles is open, also behind the player.
 @Riverpod(retry: _never)
 Future<Voice> titleVoice(Ref ref) async {
   final voice = await PiperVoice.load();

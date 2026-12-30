@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:lauschi/core/database/app_database.dart' as db;
 import 'package:lauschi/core/log.dart';
-import 'package:lauschi/core/providers/provider_type.dart';
 import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/features/player/player_provider.dart'
@@ -35,7 +34,7 @@ class EpisodeGrid extends StatefulWidget {
     this.showTitleLabels = false,
     this.latestFirst = false,
     this.onReadTitle,
-    this.readingTitle,
+    this.readingId,
   });
 
   final List<db.TileItem> episodes;
@@ -50,17 +49,17 @@ class EpisodeGrid extends StatefulWidget {
   final void Function(db.TileItem card) onCardTap;
   final bool showEpisodeTitles;
 
-  /// Puts the title on a coloured label where [hasTitleLabels] allows it.
+  /// Puts each title on a coloured label below its picture.
   final bool showTitleLabels;
 
   /// The tile's latest episodes come first (see `Groups.latestFirst`).
   final bool latestFirst;
 
   /// Reads a labelled episode's title aloud. Null when there is no voice.
-  final void Function(String title)? onReadTitle;
+  final void Function(String cardId, String title)? onReadTitle;
 
-  /// The title being read.
-  final String? readingTitle;
+  /// The card whose title is being read.
+  final String? readingId;
 
   /// Called when an unavailable card is tapped. Shows an explanation.
   final VoidCallback onUnavailableTap;
@@ -145,13 +144,12 @@ class _EpisodeGridState extends State<EpisodeGrid>
     _pulseController.forward(from: 0);
   }
 
-  bool get _hasLabels =>
-      widget.showTitleLabels && hasTitleLabels(widget.episodes);
-
   int _columns(double width) =>
-      _hasLabels ? labelledGridColumns(width) : kidGridColumns(width);
+      widget.showTitleLabels
+          ? labelledGridColumns(width)
+          : kidGridColumns(width);
 
-  double get _labelHeight => _hasLabels ? TitleLabel.height : 0;
+  double get _labelHeight => widget.showTitleLabels ? TitleLabel.height : 0;
 
   /// The label colour of the episode at [index]. Counted from the show's
   /// oldest episode, so the others keep theirs when a new one comes out.
@@ -203,7 +201,8 @@ class _EpisodeGridState extends State<EpisodeGrid>
       _scrollToWeiter(weiterId, animate: false);
     }
 
-    final titles = _hasLabels ? _labelTitles(widget.episodes) : null;
+    final titles =
+        widget.showTitleLabels ? _labelTitles(widget.episodes) : null;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -229,8 +228,8 @@ class _EpisodeGridState extends State<EpisodeGrid>
               weiterId: widget.weiterId,
             );
             final title = titles?[index] ?? card.customTitle ?? card.title;
-            final read = titles == null ? null : widget.onReadTitle;
-            final onRead = read == null ? null : () => read(title);
+            final read = widget.onReadTitle;
+            final onRead = read == null ? null : () => read(card.id, title);
             Widget tile = AudioTile(
               key: ValueKey(card.id),
               title: title,
@@ -248,7 +247,7 @@ class _EpisodeGridState extends State<EpisodeGrid>
                             indicator.status == CardStatus.unavailable
                                 ? AppColors.textSecondary
                                 : _labelColor(index),
-                        isReading: widget.readingTitle == title,
+                        isReading: widget.readingId == card.id,
                         onRead: onRead,
                       ),
               onTap:
@@ -353,11 +352,6 @@ class _EpisodeGridState extends State<EpisodeGrid>
 
 const _readAction = CustomSemanticsAction(label: 'Titel vorlesen');
 
-/// An ARD Sounds show can have labels below its pictures. A tile that mixes
-/// providers doesn't, since album covers already name their episode.
-bool hasTitleLabels(List<db.TileItem> episodes) =>
-    episodes.every((e) => e.provider == ProviderType.ardAudiothek.value);
-
 /// The titles for the labels of [episodes]. ARD Sounds gives the parts of
 /// a story one title, so those that repeat name their part.
 List<String> _labelTitles(List<db.TileItem> episodes) {
@@ -391,7 +385,7 @@ double weiterScrollOffset({
   required int columns,
   required double width,
   required double viewportHeight,
-  double labelHeight = 0,
+  required double labelHeight,
 }) {
   final itemHeight = _pictureSize(width, columns) + labelHeight;
   final row = index ~/ columns;

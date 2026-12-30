@@ -61,9 +61,11 @@ class _Harness extends StatelessWidget {
     required this.episodes,
     required this.stored,
     this.onUnavailableTap,
+    this.labels = false,
     this.latestFirst = false,
     this.onCardTap,
     this.onReadTitle,
+    this.readingId,
     this.size = _gridSize,
   });
 
@@ -75,9 +77,11 @@ class _Harness extends StatelessWidget {
   /// the grid is covered (Riverpod pauses covered screens).
   final ValueNotifier<String?> stored;
   final VoidCallback? onUnavailableTap;
+  final bool labels;
   final bool latestFirst;
   final void Function(db.TileItem)? onCardTap;
-  final void Function(String)? onReadTitle;
+  final void Function(String, String)? onReadTitle;
+  final String? readingId;
   final Size size;
 
   @override
@@ -98,10 +102,11 @@ class _Harness extends StatelessWidget {
                     episodes: episodes.value,
                     weiterId: weiter.value,
                     player: _idle,
-                    showTitleLabels: true,
+                    showTitleLabels: labels,
                     latestFirst: latestFirst,
                     onCardTap: onCardTap ?? (_) {},
                     onReadTitle: onReadTitle,
+                    readingId: readingId,
                     onUnavailableTap: onUnavailableTap ?? () {},
                     readWeiter: () async => stored.value,
                   ),
@@ -129,9 +134,11 @@ void main() {
   Future<void> pumpGrid(
     WidgetTester tester, {
     VoidCallback? onTap,
+    bool labels = false,
     bool latestFirst = false,
     void Function(db.TileItem)? onCardTap,
-    void Function(String)? onReadTitle,
+    void Function(String, String)? onReadTitle,
+    String? readingId,
     Size size = _gridSize,
   }) async {
     await tester.pumpWidget(
@@ -141,9 +148,11 @@ void main() {
         episodes: episodes,
         stored: stored,
         onUnavailableTap: onTap,
+        labels: labels,
         latestFirst: latestFirst,
         onCardTap: onCardTap,
         onReadTitle: onReadTitle,
+        readingId: readingId,
         size: size,
       ),
     );
@@ -160,6 +169,7 @@ void main() {
       columns: 2,
       width: _gridSize.width,
       viewportHeight: _gridSize.height,
+      labelHeight: 0,
     );
   }
 
@@ -274,17 +284,10 @@ void main() {
 
     testWidgets('carry their full title on a label', (tester) async {
       episodes.value = [_ardEpisode('a', title: 'Der Geist'), _ardEpisode('b')];
-      await pumpGrid(tester);
+      await pumpGrid(tester, labels: true);
 
       expect(find.text('Der Geist'), findsOneWidget);
       expect(find.byType(TitleLabel), findsNWidgets(2));
-    });
-
-    testWidgets('get no label in a tile with other providers', (tester) async {
-      episodes.value = [_ardEpisode('a'), _episode(2)];
-      await pumpGrid(tester);
-
-      expect(find.byType(TitleLabel), findsNothing);
     });
 
     testWidgets('name their part only when titles repeat', (tester) async {
@@ -293,7 +296,7 @@ void main() {
         _ardEpisode('b', title: 'Der Schatz', part: 2),
         _ardEpisode('c', title: 'Die Insel', part: 3),
       ];
-      await pumpGrid(tester, size: const Size(400, 800));
+      await pumpGrid(tester, labels: true, size: const Size(400, 800));
 
       expect(find.text('Der Schatz, Teil 1'), findsOneWidget);
       expect(find.text('Der Schatz, Teil 2'), findsOneWidget);
@@ -306,7 +309,12 @@ void main() {
     ) async {
       final known = [for (final id in 'abc'.split('')) _ardEpisode(id)];
       episodes.value = known;
-      await pumpGrid(tester, latestFirst: true, size: const Size(400, 800));
+      await pumpGrid(
+        tester,
+        labels: true,
+        latestFirst: true,
+        size: const Size(400, 800),
+      );
       final before = label(tester, 'Geschichte a').color;
 
       episodes.value = [_ardEpisode('neu'), ...known];
@@ -321,7 +329,7 @@ void main() {
     ) async {
       final known = [for (final id in 'abc'.split('')) _ardEpisode(id)];
       episodes.value = known;
-      await pumpGrid(tester, size: const Size(400, 800));
+      await pumpGrid(tester, labels: true, size: const Size(400, 800));
       final before = label(tester, 'Geschichte a').color;
 
       episodes.value = [...known, _ardEpisode('neu')];
@@ -335,7 +343,7 @@ void main() {
     ) async {
       episodes.value = [for (var n = 0; n < 40; n++) _ardEpisode('$n')];
       weiter.value = '25';
-      await pumpGrid(tester);
+      await pumpGrid(tester, labels: true);
 
       final card = tester.getTopLeft(find.byKey(const ValueKey('25')));
       expect(card.dy, moreOrLessEquals(_gridSize.height * 0.3));
@@ -347,7 +355,7 @@ void main() {
       addTearDown(tester.view.reset);
       weiter.value = null;
       episodes.value = [for (var n = 0; n < 8; n++) _ardEpisode('$n')];
-      await pumpGrid(tester, size: const Size(820, 1180));
+      await pumpGrid(tester, labels: true, size: const Size(820, 1180));
 
       double top(String id) => tester.getTopLeft(find.byKey(ValueKey(id))).dy;
       expect(top('3'), top('0'));
@@ -357,7 +365,7 @@ void main() {
     testWidgets('keep a square picture above the label', (tester) async {
       episodes.value = [_ardEpisode('a')];
       weiter.value = null;
-      await pumpGrid(tester);
+      await pumpGrid(tester, labels: true);
 
       final tile = tester.getRect(find.byType(AudioTile));
       final picture = tester.getRect(find.byType(TitleLabel)).top - tile.top;
@@ -371,7 +379,8 @@ void main() {
       episodes.value = [_ardEpisode('a', title: 'Der Geist')];
       await pumpGrid(
         tester,
-        onReadTitle: read.add,
+        labels: true,
+        onReadTitle: (_, title) => read.add(title),
         onCardTap: (card) => played.add(card.id),
       );
 
@@ -386,12 +395,34 @@ void main() {
       expect(read, hasLength(2));
     });
 
+    testWidgets('light up one bubble when two titles are the same', (
+      tester,
+    ) async {
+      episodes.value = [
+        _ardEpisode('a', title: 'Das Buchstabenmonster'),
+        _ardEpisode('b', title: 'Das Buchstabenmonster'),
+      ];
+      await pumpGrid(
+        tester,
+        labels: true,
+        onReadTitle: (_, _) {},
+        readingId: 'b',
+      );
+
+      final labels = tester.widgetList<TitleLabel>(find.byType(TitleLabel));
+      expect([for (final l in labels) l.isReading], [false, true]);
+    });
+
     testWidgets('are read by a screen reader action too', (tester) async {
       final semantics = tester.ensureSemantics();
       final read = <String>[];
       weiter.value = null;
       episodes.value = [_ardEpisode('a', title: 'Der Geist')];
-      await pumpGrid(tester, onReadTitle: read.add);
+      await pumpGrid(
+        tester,
+        labels: true,
+        onReadTitle: (_, title) => read.add(title),
+      );
 
       const action = CustomSemanticsAction(label: 'Titel vorlesen');
       final card = find.semantics.byLabel('Der Geist');
@@ -406,7 +437,11 @@ void main() {
       final played = <String>[];
       weiter.value = null;
       episodes.value = [_ardEpisode('a', title: 'Der Geist')];
-      await pumpGrid(tester, onCardTap: (card) => played.add(card.id));
+      await pumpGrid(
+        tester,
+        labels: true,
+        onCardTap: (card) => played.add(card.id),
+      );
 
       expect(find.byIcon(Icons.chat_rounded), findsNothing);
       await tester.tap(find.text('Der Geist'));

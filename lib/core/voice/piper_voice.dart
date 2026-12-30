@@ -47,23 +47,26 @@ const _voiceFiles = [
 
 /// Piper's German voice Thorsten, spoken on the device, without internet.
 class PiperVoice implements Voice {
-  PiperVoice._(this._synthesizer);
+  PiperVoice._(this._synthesizer, this._voiceDir);
 
   static Future<PiperVoice> load() async {
     final cache = await getApplicationCacheDirectory();
     // A folder per voice, so an update with another voice doesn't mix with
     // the files and spoken titles of the one before.
     final dir = '${cache.path}/$_voice';
-    final voiceDir = await _installVoice(Directory('$dir/voice'));
+    final voiceDir = Directory('$dir/voice');
+    await installVoice(voiceDir);
     return PiperVoice._(
       await SpeechSynthesizer.start(
         voiceDir: voiceDir,
         outputDir: Directory('$dir/spoken'),
       ),
+      voiceDir,
     );
   }
 
   final SpeechSynthesizer _synthesizer;
+  final Directory _voiceDir;
   final _player = ja.AudioPlayer();
 
   /// Counts [say] and [hush] calls, so a text that took a while to
@@ -72,23 +75,36 @@ class PiperVoice implements Voice {
   Future<void> _lastSynthesis = Future.value();
 
   @override
-  Future<void> say(String text) async {
+  Future<bool> say(String text) async {
     final request = ++_request;
     await _player.stop();
 
     final file = await _synthesize(text, request);
-    if (file == null || request != _request) return;
+    if (file == null || request != _request) return false;
 
     try {
       await _player.setFilePath(file);
     } on ja.PlayerInterruptedException {
       // The title was cut off while the player opened its file.
-      return;
+      return false;
     }
-    if (request != _request) return;
-    await _player.play();
+    if (request != _request) return false;
+    await _playToEnd();
+    if (request != _request) return false;
     // The player counts as playing until it is stopped, also at the end.
-    if (request == _request) await _player.stop();
+    // Unplugged headphones and calls pause it.
+    final said = _player.playing;
+    await _player.stop();
+    return said;
+  }
+
+  /// `play()` alone never completes when the system refuses the sound, for
+  /// example during a call. The player only stops playing then.
+  Future<void> _playToEnd() async {
+    final paused = _player.playingStream
+        .skipWhile((playing) => !playing)
+        .firstWhere((playing) => !playing, orElse: () => false);
+    await Future.any([paused, _player.play()]);
   }
 
   @override
@@ -114,6 +130,9 @@ class PiperVoice implements Voice {
     try {
       await previous;
       if (request != _request) return null;
+      // The engine opens some files for every text, and without them it
+      // makes a very short sound and reports no error.
+      await installVoice(_voiceDir);
       return await _synthesizer.synthesize(text);
     } finally {
       done.complete();
@@ -121,22 +140,27 @@ class PiperVoice implements Voice {
   }
 }
 
+int _copies = 0;
+
 /// Copies the voice out of the app bundle, since the engine reads it from
-/// files. The system may clear the cache, so every start checks for all.
-Future<Directory> _installVoice(Directory dir) async {
+/// files. The system may clear the cache at any time. An update that changes
+/// a file needs another [_voice], since files that exist stay as they are.
+Future<void> installVoice(Directory dir) async {
   for (final name in _voiceFiles) {
     final file = File('${dir.path}/$name');
-    final asset = 'assets/voice/$name';
     if (file.existsSync()) continue;
     await file.parent.create(recursive: true);
-    final data = await rootBundle.load(asset);
-    final partial = File('${file.path}.part');
+    final data = await rootBundle.load('assets/voice/$name');
+    // Its own name for each copy, since two shows opened quickly copy at
+    // the same time.
+    final partial = File('${file.path}.${_copies++}.part');
     await partial.writeAsBytes(
       data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      // On disk before the rename, or a power cut leaves half a file.
+      flush: true,
     );
     await partial.rename(file.path);
   }
-  return dir;
 }
 
 /// Turns text into sound files in an isolate of its own, since it keeps the
@@ -260,6 +284,9 @@ final _letterOrDigit = RegExp(r'[\p{L}\d]', unicode: true);
 String _write(sherpa.OfflineTts tts, String text, String outputDir) {
   final path = '$outputDir/${sha1.convert(utf8.encode(text))}.wav';
   if (File(path).existsSync()) return path;
+
+  // The system may have cleared the cache since the start.
+  Directory(outputDir).createSync(recursive: true);
 
   final samples = <double>[];
   for (final part in spokenParts(text)) {
