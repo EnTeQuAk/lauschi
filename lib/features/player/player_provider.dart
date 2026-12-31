@@ -1033,20 +1033,6 @@ class PlayerNotifier extends _$PlayerNotifier {
         elapsedMs: current.elapsedMs,
         durationMs: current.durationMs,
       );
-      Log.debug(
-        _tag,
-        'Resume point saved',
-        data: {
-          'cardId': session.card.id,
-          'trackNumber': '${current.trackNumber}',
-          'lastTrack': '${current.isLastTrack}',
-          'positionMs': '${current.positionMs}',
-          'elapsedMs': '${current.elapsedMs}',
-          'durationMs': '${current.durationMs}',
-          'coveredMs': '${current.coveredMs}',
-          'playTimeMs': '${playTime.inMilliseconds}',
-        },
-      );
     } on Exception catch (e) {
       Log.error(
         _tag,
