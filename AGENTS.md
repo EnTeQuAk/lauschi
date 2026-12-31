@@ -435,7 +435,8 @@ prepared for sherpa-onnx as in
 [its Piper guide](https://k2-fsa.github.io/sherpa/onnx/tts/piper.html) and
 made smaller with onnxruntime's `quantize_dynamic` (int8). The model is 19 MB
 and lives in Git LFS. `espeak-ng-data/` is the part of eSpeak NG (GPLv3) that
-German titles need, English words included.
+German titles need, English words included. `licenses/espeak-ng.txt` puts its
+license and a link to its source code on the app's license page.
 
 **PIN-Gated Parent Mode**: Parent routes (`/parent/*`) are protected by PIN. The router's `_globalRedirect` checks `parentAuthProvider` state.
 

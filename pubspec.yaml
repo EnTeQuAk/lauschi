@@ -40,6 +40,9 @@ dependencies:
   # Reads titles aloud. Pinned below 2.0, which dropped eSpeak NG, and
   # without it the voice can't say names and compounds like Pumuckl or
   # Schlossgespenst. See https://github.com/k2-fsa/sherpa-onnx/issues/3731
+  # `licenses/espeak-ng.txt` links the eSpeak NG source this version is built
+  # from, so update the link together with the version. You find it in
+  # https://github.com/k2-fsa/sherpa-onnx/blob/v1.13.8/cmake/espeak-ng-for-piper.cmake
   sherpa_onnx: 1.13.8
   shimmer: ^4.0.0
   url_launcher: ^6.3.1
@@ -73,6 +76,9 @@ flutter:
     - assets/voice/
     - assets/voice/espeak-ng-data/
     - assets/voice/espeak-ng-data/lang/gmw/
+  # Shown under "Open-Source-Lizenzen" next to the licenses of our packages.
+  licenses:
+    - licenses/espeak-ng.txt
   fonts:
     - family: Nunito
       fonts:
