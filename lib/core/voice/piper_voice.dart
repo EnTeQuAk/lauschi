@@ -18,9 +18,14 @@ const _tag = 'PiperVoice';
 /// Slower than the voice's own pace, so kids can follow.
 const _lengthScale = 1.15;
 
-/// Quiet between two parts of a title, on top of the 0.1 to 0.3 seconds the
-/// voice leaves at their ends.
+/// Quiet between two sentences, on top of the 0.2 to 0.4 seconds the voice
+/// leaves at their ends.
 const _pauseSeconds = 0.3;
+
+/// How much the voice varies its sound and its rhythm. Less than its own 0.667
+/// and 0.8, since short titles are easier to understand that way.
+const _noiseScale = 0.5;
+const _noiseScaleW = 0.333;
 
 /// The loudest moment of a title, where 1 is the maximum. The voice alone is
 /// clearly quieter than ARD's stories.
@@ -236,6 +241,8 @@ void _run(_Start start) {
             model: '${start.voiceDir}/$_model',
             tokens: '${start.voiceDir}/$_tokens',
             dataDir: '${start.voiceDir}/$_espeakData',
+            noiseScale: _noiseScale,
+            noiseScaleW: _noiseScaleW,
             lengthScale: _lengthScale,
           ),
           numThreads: 2,
@@ -266,36 +273,50 @@ void _run(_Start start) {
   });
 }
 
-/// [text] split where a person reading it aloud would pause. The voice
-/// itself hardly stops at a colon. The dots in "11. April" and "Dr. Hamster"
-/// end nothing.
-List<String> spokenParts(String text) => [
-  for (final part in text.split(_pauses))
-    if (part.contains(_letterOrDigit)) part,
+/// [title] as the sentences the voice says, with a pause after each. The voice
+/// itself hardly stops at a colon.
+///
+/// Every sentence ends with a full stop, since the voice often swallows the
+/// last syllable otherwise and "Riesenotter" sounds like "Riesenot". In
+/// "11. April" the lower case makes it say "elfte" instead of "elf" and a
+/// pause.
+List<String> spokenSentences(String title) => [
+  for (final sentence in title
+      .trim()
+      .replaceAllMapped(_ordinal, (m) => '${m[1]} ${m[2]!.toLowerCase()}')
+      .split(_pause))
+    if (sentence.contains(_letterOrDigit))
+      if (sentence.contains(_sentenceEnd)) sentence else '$sentence.',
 ];
 
-final _pauses = RegExp(
-  r'(?<=[:!?]|(?<!\d|\b\p{L}|\b(?:Dr|Fr|Hr|Nr|Prof|St))\.)\s+|\s+[-–—]\s+',
+final _ordinal = RegExp(
+  r'\b0?([1-9]\d*\.)\s+(\p{Lu})(?=\p{Ll})',
   unicode: true,
 );
+final _pause = RegExp(r':\s+|\s+[-–—]\s+|(?<=[!?]|(?<!\d)\.)\s+');
 final _letterOrDigit = RegExp(r'[\p{L}\d]', unicode: true);
+final _sentenceEnd = RegExp(r'[.!?]$');
 
 /// Keeps every spoken text as a file, so it is there at once next time.
-String _write(sherpa.OfflineTts tts, String text, String outputDir) {
-  final path = '$outputDir/${sha1.convert(utf8.encode(text))}.wav';
+String _write(sherpa.OfflineTts tts, String title, String outputDir) {
+  final sentences = spokenSentences(title);
+  // Named after what the voice says, so a change to that isn't hidden by a
+  // file from before.
+  final name = sha1.convert(utf8.encode(sentences.join('\n')));
+  final path = '$outputDir/$name.wav';
   if (File(path).existsSync()) return path;
 
   // The system may have cleared the cache since the start.
   Directory(outputDir).createSync(recursive: true);
 
   final samples = <double>[];
-  for (final part in spokenParts(text)) {
+  for (final sentence in sentences) {
     if (samples.isNotEmpty) {
       samples.addAll(Float32List((_pauseSeconds * tts.sampleRate).round()));
     }
-    samples.addAll(tts.generate(text: part).samples);
+    samples.addAll(tts.generate(text: sentence).samples);
   }
-  if (samples.isEmpty) throw VoiceException('no sound for "$text"');
+  if (samples.isEmpty) throw VoiceException('no sound for "$title"');
   final peak = samples.fold<double>(0, (peak, s) => max(peak, s.abs()));
   final gain = peak == 0 ? 1.0 : _peak / peak;
   final written = sherpa.writeWave(

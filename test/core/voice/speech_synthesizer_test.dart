@@ -34,24 +34,29 @@ double _longestPause(String path) {
 
 /// Runs the real voice from `assets/voice/`.
 void main() {
-  group('spokenParts', () {
-    for (final (title, parts) in [
-      ('Der Geist', ['Der Geist']),
+  group('spokenSentences', () {
+    for (final (title, sentences) in [
+      ('Der Geist', ['Der Geist.']),
       (
         'Der Hut des Zauberers: Der Rubin der Morra',
-        ['Der Hut des Zauberers:', 'Der Rubin der Morra'],
+        ['Der Hut des Zauberers.', 'Der Rubin der Morra.'],
       ),
-      ('Märchen – Frau Holle', ['Märchen', 'Frau Holle']),
+      ('Märchen – Frau Holle', ['Märchen.', 'Frau Holle.']),
+      ('Wer da? - Ich', ['Wer da?', 'Ich.']),
       ('Halt! Wer da? Ich.', ['Halt!', 'Wer da?', 'Ich.']),
-      ('Der 11. April', ['Der 11. April']),
-      ('Ein Tag bei Dr. Hamster', ['Ein Tag bei Dr. Hamster']),
-      ('St. Martin. Ein Lied', ['St. Martin.', 'Ein Lied']),
-      ('Von E. T. A. Hoffmann', ['Von E. T. A. Hoffmann']),
-      ('Kautzerl-Kinder um 10:30 Uhr', ['Kautzerl-Kinder um 10:30 Uhr']),
+      ('Luftpiraten - : Kaspar', ['Luftpiraten.', 'Kaspar.']),
+      ('Kautzerl-Kinder um 10:30 Uhr', ['Kautzerl-Kinder um 10:30 Uhr.']),
+      ('Buchtipp ab 10: Dodo', ['Buchtipp ab 10.', 'Dodo.']),
+      ('Zimmer 1-1-0. Der Fluch', ['Zimmer 1-1-0. Der Fluch.']),
+      ('Der 11. April', ['Der 11. april.']),
+      (
+        'Nachrichten vom 02. Oktober 2026',
+        ['Nachrichten vom 2. oktober 2026.'],
+      ),
       ('Was reimt sich auf … ?', ['Was reimt sich auf … ?']),
       ('Mut ... ?', ['Mut ...']),
     ]) {
-      test('of "$title"', () => expect(spokenParts(title), parts));
+      test('of "$title"', () => expect(spokenSentences(title), sentences));
     }
   });
 
@@ -90,6 +95,15 @@ void main() {
       );
 
       expect(_longestPause(path), inInclusiveRange(0.3, 0.9));
+    });
+
+    test('says a date without a pause', () async {
+      final synthesizer = await start();
+      addTearDown(synthesizer.dispose);
+
+      final path = await synthesizer.synthesize('Der 11. April');
+
+      expect(_longestPause(path), lessThan(0.3));
     });
 
     test('is as loud as it can be without distortion', () async {
