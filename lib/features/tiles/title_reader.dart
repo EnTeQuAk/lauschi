@@ -61,6 +61,7 @@ class TitleReader extends _$TitleReader {
       await stop();
       return;
     }
+    Log.info(_tag, 'Title tapped', data: {'cardId': cardId, 'title': title});
     final request = ++_request;
     state = cardId;
     var said = true;

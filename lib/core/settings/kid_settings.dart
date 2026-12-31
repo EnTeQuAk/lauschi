@@ -1,7 +1,10 @@
+import 'package:lauschi/core/log.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 part 'kid_settings.g.dart';
+
+const _tag = 'KidSettings';
 
 const _keyShowEpisodeTitles = 'kid.show_episode_titles';
 const _keyArdTitleLabels = 'kid.ard_title_labels';
@@ -34,12 +37,15 @@ class ArdTitleLabels extends _$ArdTitleLabels {
   @override
   Future<bool> build() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(_keyArdTitleLabels) ?? false;
+    final enabled = prefs.getBool(_keyArdTitleLabels) ?? false;
+    Log.info(_tag, 'ARD title labels', data: {'on': enabled});
+    return enabled;
   }
 
   Future<void> set({required bool value}) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keyArdTitleLabels, value);
+    Log.info(_tag, 'ARD title labels', data: {'on': value});
     state = AsyncData(value);
   }
 }

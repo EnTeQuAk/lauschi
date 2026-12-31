@@ -108,6 +108,32 @@ void main() {
 
   TitleReader reader() => container.read(titleReaderProvider.notifier);
 
+  test('a tapped title is logged with its episode', () async {
+    final lines = <String>[];
+    await runZoned(
+      () async {
+        final reading = reader().read('a', 'Der Fischotter');
+        await pumpEventQueue();
+        voice.finish();
+        await reading;
+      },
+      zoneSpecification: ZoneSpecification(
+        print: (_, _, _, line) => lines.add(line),
+      ),
+    );
+
+    expect(
+      lines,
+      contains(
+        allOf(
+          contains('Title tapped'),
+          contains('cardId: a'),
+          contains('title: Der Fischotter'),
+        ),
+      ),
+    );
+  });
+
   /// Reads a title whose card has the title as its id too.
   Future<void> read(String title) => reader().read(title, title);
 
