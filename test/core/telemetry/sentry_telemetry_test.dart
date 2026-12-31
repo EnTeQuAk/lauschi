@@ -46,4 +46,15 @@ void main() {
     );
     expect(navigation.last.data?['to'], '/');
   });
+
+  testWidgets('the app runs inside the replay widget before Sentry starts', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      SentryWidget(child: const MaterialApp(home: Text('lauschi'))),
+    );
+
+    expect(Sentry.isEnabled, isFalse);
+    expect(find.text('lauschi'), findsOneWidget);
+  });
 }

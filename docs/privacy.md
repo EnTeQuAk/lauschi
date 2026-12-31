@@ -1,7 +1,8 @@
 # Privacy & Data Protection
 
 lauschi is designed as a privacy-first app. No analytics, no tracking, no cloud
-services beyond Spotify's streaming API.
+services beyond Spotify's streaming API. That holds for the store builds. The
+tester builds can send reports, see [Tester builds](#tester-builds).
 
 ## Data inventory
 
@@ -28,6 +29,25 @@ no cloud sync.
 | Spotify CDN (images) | HTTP request (no user data) | Album cover art |
 
 lauschi does not send any user data to its own servers (it has none).
+
+### Tester builds
+
+The builds for TestFlight and Firebase testers can report to Sentry, on its
+servers in the EU. The store builds don't contain the Sentry SDK at all.
+
+Tester builds ask once in the parent area, behind the PIN, and you can change
+your answer at any time under "Über lauschi" with "Berichte an Chris schicken".
+The reports contain:
+
+- errors, network requests and the screens that were opened
+- what happens in the app, with the time: tiles and episodes that were tapped,
+  titles that were read aloud, how long an episode played, and search words
+- the device model, the system version and the app version
+- on errors, a random ID that Sentry gives each installation
+
+They contain no account, name or email address. The titles you give your tiles
+are sent as you typed them. Screen recordings have a switch of their own, which
+is off by default in these builds.
 
 ### What the Spotify SDK may collect
 
@@ -56,9 +76,12 @@ Spotify acts as a separate data controller for its streaming service.
 
 ### Children's data (GDPR Art. 8 / GDPR-K)
 
-lauschi does not collect, store, or transmit any data about the child user.
+The store builds do not collect or transmit any data about the child user.
 The child interacts with a local card grid and playback controls. No child
 profile, no usage analytics, no behavioral data.
+
+Tester builds have no child profile either, but they send what was tapped and
+played once a parent agrees (see [Tester builds](#tester-builds)).
 
 The Spotify account belongs to the parent. The child does not log in, does not
 have a Spotify account, and does not interact with Spotify directly.

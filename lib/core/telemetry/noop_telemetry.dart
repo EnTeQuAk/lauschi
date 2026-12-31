@@ -19,6 +19,9 @@ final class NoopTelemetry implements TelemetryBackend {
   }
 
   @override
+  Future<void> applySettings(DebugSettings settings) async {}
+
+  @override
   List<NavigatorObserver> get navigatorObservers => const [];
 
   @override

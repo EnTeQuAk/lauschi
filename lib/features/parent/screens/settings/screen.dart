@@ -55,6 +55,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Widget _buildBody(BuildContext context, DebugSettings settings) {
+    final reportsEnabled = settings.reportsEnabled ?? false;
     return ListView(
       children: [
         // ── Restart banner ──────────────────────────────────────────────────
@@ -159,9 +160,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         const SupportCard(),
 
         // ── Sentry / Diagnostics (testers only) ────────────────────────────
-        if (FeatureFlags.enableSentry) ...[
+        if (ref.watch(isTesterBuildProvider)) ...[
           const SizedBox(height: AppSpacing.lg),
-          const ParentSectionHeader(title: 'Diagnose & Datenschutz'),
+          const ParentSectionHeader(title: 'Testversion & Datenschutz'),
           const Padding(
             padding: EdgeInsets.fromLTRB(
               AppSpacing.screenH,
@@ -170,9 +171,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               AppSpacing.sm,
             ),
             child: Text(
-              'Sentry ist ein externer Dienst zur Fehler-Diagnose. Falls '
-              'aktiviert, werden anonymisierte Berichte an Sentry-Server '
-              'in der EU gesendet.',
+              'Die Berichte helfen mir, lauschi besser zu machen. Sie gehen '
+              'an Sentry, einen externen Dienst mit Servern in der EU.',
               style: TextStyle(
                 fontFamily: 'Nunito',
                 fontSize: 12,
@@ -182,44 +182,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           _SwitchTile(
+            icon: Icons.bug_report_outlined,
+            title: 'Berichte an Chris schicken',
+            subtitle:
+                'Fehler und was in der App passiert, zum Beispiel welche '
+                'Folgen gehört werden. Ohne Namen und E-Mail-Adresse.',
+            value: reportsEnabled,
+            onChanged:
+                (v) => _update(
+                  settings.copyWith(reportsEnabled: v),
+                  requiresRestart: false,
+                ),
+          ),
+          const Divider(indent: 56),
+          _SwitchTile(
             icon: Icons.videocam_outlined,
             title: 'Session-Aufzeichnungen',
             subtitle:
                 'Sentry zeichnet Bildschirminhalte zur Fehleranalyse auf. '
                 '${settings.replayEnabled ? "Aktiv" : "Inaktiv"}.',
             value: settings.replayEnabled,
-            onChanged: (v) async {
-              if (v) {
-                // Show consent dialog before enabling screen recording.
-                final confirmed = await showDialog<bool>(
-                  context: context,
-                  builder:
-                      (ctx) => AlertDialog(
-                        title: const Text('Fehlerdiagnose aktivieren?'),
-                        content: const Text(
-                          'Bei Fehlern wird eine anonymisierte '
-                          'Bildschirmaufzeichnung erstellt und an Sentry '
-                          'gesendet, einen externen Diagnose-Dienst mit '
-                          'Servern in der EU. Texte und Bilder werden '
-                          'standardmäßig maskiert.\n\n'
-                          'Du kannst dies jederzeit wieder deaktivieren.',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx, false),
-                            child: const Text('Abbrechen'),
-                          ),
-                          FilledButton(
-                            onPressed: () => Navigator.pop(ctx, true),
-                            child: const Text('Aktivieren'),
-                          ),
-                        ],
-                      ),
-                );
-                if (confirmed != true || !mounted) return;
-              }
-              await _update(settings.copyWith(replayEnabled: v));
-            },
+            onChanged:
+                reportsEnabled ? (v) => _setReplay(settings, enabled: v) : null,
           ),
           const Divider(indent: 56),
           _SwitchTile(
@@ -228,7 +212,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             subtitle: 'Ersetzt alle Texte in Aufzeichnungen durch Blöcke.',
             value: settings.maskAllText,
             onChanged:
-                settings.replayEnabled
+                reportsEnabled && settings.replayEnabled
                     ? (v) => _update(settings.copyWith(maskAllText: v))
                     : null,
           ),
@@ -239,7 +223,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             subtitle: 'Ersetzt Album-Cover in Aufzeichnungen durch Blöcke.',
             value: settings.maskAllImages,
             onChanged:
-                settings.replayEnabled
+                reportsEnabled && settings.replayEnabled
                     ? (v) => _update(settings.copyWith(maskAllImages: v))
                     : null,
           ),
@@ -344,10 +328,45 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     await ref.read(onboardingCompleteProvider.notifier).markIncomplete();
   }
 
+  /// Asks before screen recording goes on.
+  Future<void> _setReplay(
+    DebugSettings settings, {
+    required bool enabled,
+  }) async {
+    if (enabled) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder:
+            (ctx) => AlertDialog(
+              title: const Text('Fehlerdiagnose aktivieren?'),
+              content: const Text(
+                'Bei Fehlern wird eine Bildschirmaufzeichnung erstellt und '
+                'an Sentry gesendet, einen externen Diagnose-Dienst mit '
+                'Servern in der EU. Texte und Bilder werden standardmäßig '
+                'maskiert.\n\n'
+                'Du kannst dies jederzeit wieder deaktivieren.',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(ctx, false),
+                  child: const Text('Abbrechen'),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const Text('Aktivieren'),
+                ),
+              ],
+            ),
+      );
+      if (confirmed != true || !mounted) return;
+    }
+    await _update(settings.copyWith(replayEnabled: enabled));
+  }
+
   /// Persists a settings change. [requiresRestart] gates the "Neustart
-  /// erforderlich" banner: it's true for the Sentry toggles (read once in
-  /// main.dart before SentryFlutter.init) and false for settings that
-  /// apply live, like NFC (NfcListener reacts to the provider immediately).
+  /// erforderlich" banner: it's true for the recording toggles (read once
+  /// when Sentry starts) and false for settings that apply live, like NFC
+  /// (NfcListener reacts to the provider immediately).
   Future<void> _update(
     DebugSettings updated, {
     bool requiresRestart = true,

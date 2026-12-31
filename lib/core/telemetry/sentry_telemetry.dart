@@ -13,59 +13,77 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 /// The app's telemetry in tester builds.
 const TelemetryBackend telemetry = SentryTelemetry();
 
-/// Reports to Sentry when `ENABLE_SENTRY` is set and a `SENTRY_DSN` given.
+/// Reports to Sentry when `ENABLE_SENTRY` is set, a `SENTRY_DSN` given and
+/// the parent agreed ([DebugSettings.reportsEnabled]).
 ///
 /// Logs and breadcrumbs go to the Sentry SDK either way, which drops them
 /// while it isn't initialized.
 final class SentryTelemetry implements TelemetryBackend {
   const SentryTelemetry();
 
+  static const _dsn = String.fromEnvironment('SENTRY_DSN');
+  static const _isAvailable = FeatureFlags.enableSentry && _dsn != '';
+
   @override
   Future<void> runApp(Widget app, {required DebugSettings settings}) async {
-    const dsn = String.fromEnvironment('SENTRY_DSN');
-
-    if (!FeatureFlags.enableSentry || dsn.isEmpty) {
+    if (!_isAvailable) {
       Log.debug('App', 'Starting without Sentry');
       widgets.runApp(app);
       return;
     }
 
+    // SentryWidget is required for session replay. It wraps the app without
+    // reports too, since the parent can turn them on while it runs.
+    void run() => widgets.runApp(SentryWidget(child: app));
+    if (settings.reportsEnabled ?? false) {
+      await _start(settings, appRunner: run);
+    } else {
+      run();
+    }
+  }
+
+  @override
+  Future<void> applySettings(DebugSettings settings) async {
+    final enabled = settings.reportsEnabled ?? false;
+    if (!_isAvailable || enabled == Sentry.isEnabled) return;
+    if (enabled) {
+      await _start(settings);
+    } else {
+      await Sentry.close();
+    }
+  }
+
+  Future<void> _start(DebugSettings settings, {AppRunner? appRunner}) async {
     const env = String.fromEnvironment(
       'SENTRY_ENVIRONMENT',
       defaultValue: 'development',
     );
     const isDev = env == 'development';
 
-    await SentryFlutter.init(
-      (options) {
-        options
-          ..dsn = dsn
-          ..environment = env
-          // TODO(#211): reduce to 0.2 once iOS OAuth is stable
-          ..tracesSampleRate = 1.0
-          // Structured logs, visible in Sentry Logs tab.
-          ..enableLogs = true
-          // Session replay, respects user preference; error captures always on.
-          ..replay.sessionSampleRate =
-              settings.replayEnabled ? (isDev ? 1.0 : 0.0) : 0.0
-          ..replay.onErrorSampleRate = settings.replayEnabled ? 1.0 : 0.0
-          // Privacy masking lives on options.privacy, not options.replay.
-          ..privacy.maskAllText = settings.maskAllText
-          ..privacy.maskAllImages = settings.maskAllImages;
-      },
-      appRunner: () {
-        Log.info(
-          'App',
-          'Starting',
-          data: {
-            'env': env,
-            'replay': settings.replayEnabled,
-            'maskText': settings.maskAllText,
-            'maskImages': settings.maskAllImages,
-          },
-        );
-        // SentryWidget is required for session replay.
-        widgets.runApp(SentryWidget(child: app));
+    await SentryFlutter.init((options) {
+      options
+        ..dsn = _dsn
+        ..environment = env
+        // TODO(#211): reduce to 0.2 once iOS OAuth is stable
+        ..tracesSampleRate = 1.0
+        // Structured logs, visible in Sentry Logs tab.
+        ..enableLogs = true
+        // Session replay, respects user preference; error captures always on.
+        ..replay.sessionSampleRate =
+            settings.replayEnabled ? (isDev ? 1.0 : 0.0) : 0.0
+        ..replay.onErrorSampleRate = settings.replayEnabled ? 1.0 : 0.0
+        // Privacy masking lives on options.privacy, not options.replay.
+        ..privacy.maskAllText = settings.maskAllText
+        ..privacy.maskAllImages = settings.maskAllImages;
+    }, appRunner: appRunner);
+    Log.info(
+      'App',
+      'Reports on',
+      data: {
+        'env': env,
+        'replay': settings.replayEnabled,
+        'maskText': settings.maskAllText,
+        'maskImages': settings.maskAllImages,
       },
     );
   }

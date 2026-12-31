@@ -560,7 +560,9 @@ Triggers:
 - **Codemagic** `ios-release` → IPA → TestFlight
 
 Both build with `ENABLE_SPOTIFY=true`, `ENABLE_SENTRY=true`, `ENABLE_SAMPLE_TILES=true`
-and report to Sentry as environment `testing`.
+and report to Sentry as environment `testing`, once a parent has agreed to it in
+the parent area (`TesterNoteScreen`). `docs/privacy.md` lists what they send, so
+update it when you log something new about how families use the app.
 
 ### 2. Store build (GitHub Release)
 

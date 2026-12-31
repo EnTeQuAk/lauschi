@@ -15,6 +15,7 @@ import 'package:lauschi/core/router/app_router.dart';
 import 'package:lauschi/core/settings/debug_settings.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
 import 'package:lauschi/core/ui/connect_consent_note.dart';
+import 'package:lauschi/features/parent/screens/tester_note_screen.dart';
 import 'package:lauschi/features/parent/widgets/parent_section_header.dart';
 
 const _tag = 'ParentDashboard';
@@ -25,6 +26,8 @@ class ParentDashboardScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(asksForReportsProvider)) return const TesterNoteScreen();
+
     final providers = ref.watch(providerRegistryProvider);
     final tilesAsync = ref.watch(allTilesProvider);
     final tileCount = tilesAsync.whenOrNull(data: (tiles) => tiles.length) ?? 0;

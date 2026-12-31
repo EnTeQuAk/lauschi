@@ -1,9 +1,7 @@
-import 'dart:async' show unawaited;
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:lauschi/core/theme/app_theme.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:lauschi/core/ui/legal_links.dart';
 
 /// Small print for the buttons that connect a streaming provider.
 ///
@@ -17,15 +15,8 @@ class ConnectConsentNote extends StatefulWidget {
 }
 
 class _ConnectConsentNoteState extends State<ConnectConsentNote> {
-  final _terms =
-      TapGestureRecognizer()..onTap = () => _open('https://lauschi.app/terms/');
-  final _privacy =
-      TapGestureRecognizer()
-        ..onTap = () => _open('https://lauschi.app/privacy/');
-
-  static void _open(String url) => unawaited(
-    launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-  );
+  final _terms = TapGestureRecognizer()..onTap = openTerms;
+  final _privacy = TapGestureRecognizer()..onTap = openPrivacyPolicy;
 
   @override
   void dispose() {
@@ -36,25 +27,19 @@ class _ConnectConsentNoteState extends State<ConnectConsentNote> {
 
   @override
   Widget build(BuildContext context) {
-    const linkStyle = TextStyle(
-      color: AppColors.primary,
-      decoration: TextDecoration.underline,
-      decorationColor: AppColors.primary,
-    );
-
     return Text.rich(
       TextSpan(
         children: [
           const TextSpan(text: 'Mit dem Verbinden stimmst du den '),
           TextSpan(
             text: 'Nutzungsbedingungen',
-            style: linkStyle,
+            style: legalLinkStyle,
             recognizer: _terms,
           ),
           const TextSpan(text: ' zu. Infos zu deinen Daten findest du in der '),
           TextSpan(
             text: 'Datenschutzerklärung',
-            style: linkStyle,
+            style: legalLinkStyle,
             recognizer: _privacy,
           ),
           const TextSpan(text: '.'),

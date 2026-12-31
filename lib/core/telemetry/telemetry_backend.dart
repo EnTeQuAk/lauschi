@@ -11,8 +11,12 @@ enum LogLevel { debug, info, warning, error }
 /// collect nothing: `tool/strip_sentry.sh` switches them to
 /// `NoopTelemetry` and removes the Sentry SDK from the app.
 abstract interface class TelemetryBackend {
-  /// Starts [app], with error reporting set up first where it is enabled.
+  /// Starts [app], with error reporting set up first where the parent
+  /// agreed to it.
   Future<void> runApp(Widget app, {required DebugSettings settings});
+
+  /// Starts or stops reporting when the parent changed their mind.
+  Future<void> applySettings(DebugSettings settings);
 
   /// Observers that record navigation, for the router.
   List<NavigatorObserver> get navigatorObservers;
